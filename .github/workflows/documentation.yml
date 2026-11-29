@@ -1,26 +1,60 @@
 name: documentation
 
+# Bouwt de documentatie van ALLE jaarversies en publiceert ze samen op GitHub Pages:
+#   .../AdvancedVisionWithPythonOpdrachten/2026/   (standaard, de startpagina verwijst hierheen)
+#   .../AdvancedVisionWithPythonOpdrachten/2025/
+# Een push naar een van de versiebranches bouwt de hele site opnieuw.
+# Nieuwe versie toevoegen: zet de branch in VERSIONS en in DEFAULT_VERSION,
+# en voeg het jaar toe aan documentation/_static/versions.js.
+
 on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  VERSIONS: "2026 2025"
+  DEFAULT_VERSION: "2026"
 
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
       - name: Install dependencies
         run: pip install sphinx sphinx_rtd_theme myst_parser sphinx-copybutton sphinx_design
-      - name: Sphinx build
+      - name: Sphinx build (alle versies)
         run: |
-          sphinx-build documentation _build
+          mkdir -p site
+          for v in $VERSIONS; do
+            if ! git rev-parse --verify -q "origin/$v" > /dev/null; then
+              echo "Branch $v bestaat (nog) niet, overgeslagen"
+              continue
+            fi
+            git worktree add "src_$v" "origin/$v"
+            sphinx-build "src_$v/documentation" "site/$v"
+          done
+          cat > site/index.html <<EOF
+          <!DOCTYPE html>
+          <html><head><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=$DEFAULT_VERSION/">
+          <link rel="canonical" href="$DEFAULT_VERSION/">
+          <title>Advanced Vision With Python opdrachten</title></head>
+          <body><a href="$DEFAULT_VERSION/">Ga naar de documentatie ($DEFAULT_VERSION)</a></body></html>
+          EOF
+          touch site/.nojekyll
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/2026' }}
+        if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/2026' || github.ref == 'refs/heads/2025') }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: _build/
+          publish_dir: site/
           force_orphan: true
