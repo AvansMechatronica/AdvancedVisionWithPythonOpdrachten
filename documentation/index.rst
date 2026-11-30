@@ -34,7 +34,6 @@ Welkom bij de Advanced Vision With Python opdrachten
 
    documentation/lu2_theorie_opdrachten.md
    documentation/lu2_practicum_opdrachten.md
-   documentation/daheng.md
 
 .. toctree::
    :maxdepth: 3
