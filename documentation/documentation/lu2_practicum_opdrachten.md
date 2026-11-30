@@ -39,7 +39,14 @@ Opdrachten met **(extra)** zijn voor als je eerder klaar bent. Voor het aftekene
 
 **Voorwerpen.** Alle opdrachten doe je met **alledaagse voorwerpen**: pen, telefoon, sleutel, munten, paperclips, schaar, USB-stick, batterij, elastiekjes, post-its, kleurpotloden, bankpas. Neem zelf een paar spullen mee.
 
-**Eén groeiend script.** In practicum 1 maak je `opname.py`: live beeld, sliders voor ExposureTime en Gain, live histogram en opslaan met een toets. In elk volgend practicum bouw je daarop verder.
+## Je schrijft zelf de code
+
+In het practicum schrijf je **zelf** de Python-code voor elke opdracht. Je begint elke keer met de [practicum template](practicum_template.md): een script dat de camera opent, het live beeld toont, sliders heeft voor ExposureTime en Gain, en met toets **s** beelden opslaat. Kopieer de template aan het begin van het practicum (bijvoorbeeld naar `practicum_2.py`) en schrijf je eigen code in twee functies:
+
+- `maak_sliders()`: de sliders die je voor de opdracht nodig hebt;
+- `verwerk(beeld)`: je beeldbewerking. Het resultaat verschijnt in het venster *Resultaat*.
+
+Bij elke opdracht staat een **tip** met de OpenCV-functies die je kunt gebruiken. Hoe je ze precies aanroept, zoek je op in de notebooks van het werkcollege of in de [OpenCV-documentatie](https://docs.opencv.org/4.x/).
 
 **Van Colab naar je eigen laptop.** De code uit de notebooks werkt lokaal bijna hetzelfde. De verschillen: `cv2.imshow` in plaats van `cv2_imshow`, `cv2.waitKey` in een lus, en `camera.grab_frame()` in plaats van `cv2.imread`.
 
@@ -48,6 +55,7 @@ Opdrachten met **(extra)** zijn voor als je eerder klaar bent. Voor het aftekene
 ```{toctree}
 :maxdepth: 1
 
+practicum_template.md
 practicum_1_daheng_histogram.md
 practicum_2_morfologie.md
 practicum_3_filters_segmentatie.md

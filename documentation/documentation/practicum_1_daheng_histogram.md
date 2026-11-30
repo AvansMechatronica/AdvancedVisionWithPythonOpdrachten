@@ -1,6 +1,6 @@
 # Practicum 1: Kennismaken met de DahengLibrary; histogram en contrast
 
-Dit practicum heeft twee delen. In deel A leer je de Avans DahengLibrary kennen. In deel B werk je aan het eerste thema: histogram en contrast.
+Dit practicum heeft twee delen. In deel A leer je de Avans DahengLibrary kennen door zelf een klein script te schrijven. In deel B werk je met de [practicum template](practicum_template.md) aan het eerste thema: histogram en contrast.
 
 **Hoort bij:** werkcollege 1 (Python en OpenCV) en werkcollege 2 (Histogram en contrast). Notebooks *Introductie demonstratie OpenCV* en *Gamma Correctie*.
 
@@ -26,15 +26,21 @@ Sluit de camera aan en draai `DahengStreamExample.py`. Stel scherp. Noteer in je
 
 ### Opdracht 2: Eerste eigen script (20 min)
 
-Schrijf `eerste_beeld.py`. Gebruik de functies uit [BibliotheekFuncties](https://avansmechatronica.github.io/DahengPython/documentation/BibliotheekFuncties.html):
+Schrijf zelf het script `eerste_beeld.py` dat:
 
-1. Open de camera met `dahengCamera(1)` en controleer met `isOpen()` of dat gelukt is.
-2. Vraag van `ExposureTime`, `Gain`, `BinningHorizontal` en `BinningVertical` het bereik (`get_range()`) en de huidige waarde (`get()`) op en print ze. Wat kan jouw camera?
-3. Stel binning en ExposureTime in met `set()`. Kies waarden binnen het bereik dat je net hebt opgevraagd.
-4. Start de stream met `startStream()`, haal één beeld op met `grab_frame()` en print `shape` en `dtype`. Herken je dit uit werkcollege 1?
-5. Toon het beeld, sla het op als PNG en sluit af met `stopStream()` en `close()`.
+1. de camera opent en controleert of dat gelukt is;
+2. van `ExposureTime`, `Gain`, `BinningHorizontal` en `BinningVertical` het bereik en de huidige waarde print. Wat kan jouw camera?
+3. binning en ExposureTime instelt op een waarde binnen dat bereik;
+4. de stream start, één beeld ophaalt en de `shape` en het `dtype` van dat beeld print. Herken je dit uit werkcollege 1?
+5. het beeld toont, opslaat als PNG en de camera netjes afsluit.
 
-Kijk tot slot in `dahengFeatureList.py`: welke features zijn er al? Hoe zou je er een toevoegen? (Dat doe je in practicum 5.)
+Kijk daarna in `dahengFeatureList.py`: welke features zijn er al? Hoe zou je er een toevoegen? (Dat doe je in practicum 5.)
+
+:::{tip}
+DahengLibrary (zie [BibliotheekFuncties](https://avansmechatronica.github.io/DahengPython/documentation/BibliotheekFuncties.html)): `dahengCamera(1)`, `isOpen()`, `camera.<feature>.get_range()`, `camera.<feature>.get()`, `camera.<feature>.set()`, `startStream()`, `grab_frame()`, `stopStream()`, `close()`.
+
+OpenCV: `cv2.imshow()`, `cv2.waitKey()`, `cv2.imwrite()`, `cv2.destroyAllWindows()`.
+:::
 
 :::{note}
 Vraag altijd eerst het bereik op met `get_range()` voordat je een waarde instelt. Een MER-132 en een MER-133 hebben niet dezelfde mogelijkheden.
@@ -42,79 +48,46 @@ Vraag altijd eerst het bereik op met `get_range()` voordat je een waarde instelt
 
 ## Deel B: histogram en contrast
 
-### Opdracht 3: Maak opname.py af (15 min)
+Kopieer de [practicum template](practicum_template.md) naar `practicum_1.py`. Alle opdrachten hieronder schrijf je in `maak_sliders()` en `verwerk()`.
 
-Begin met deze startversie. Hij toont het live beeld met sliders voor ExposureTime en Gain.
+### Opdracht 3: Live histogram (15 min)
 
-```python
-from DahengAvansLibrary.dahengCameraLibrary import dahengCamera
-import cv2
+Schrijf code die naast het live beeld een histogram van de grijswaarden toont, dat meebeweegt als je ExposureTime of Gain verandert.
 
-VENSTER = "Live"
-
-def niets(waarde):
-    pass
-
-def main():
-    camera = dahengCamera(1)
-    if not camera.isOpen():
-        print("Geen camera gevonden.")
-        return
-
-    camera.BinningHorizontal.set(2)   # controleer eerst met get_range()
-    camera.BinningVertical.set(2)
-    camera.startStream()
-
-    cv2.namedWindow(VENSTER)
-    exp = camera.ExposureTime.get_range()
-    gain = camera.Gain.get_range()
-    cv2.createTrackbar("ExposureTime", VENSTER, int(camera.ExposureTime.get()), int(exp["max"]), niets)
-    cv2.createTrackbar("Gain", VENSTER, int(camera.Gain.get()), int(gain["max"]), niets)
-
-    while True:
-        camera.ExposureTime.set(float(max(cv2.getTrackbarPos("ExposureTime", VENSTER), exp["min"])))
-        camera.Gain.set(float(cv2.getTrackbarPos("Gain", VENSTER)))
-
-        beeld = camera.grab_frame()
-        if beeld is None:
-            break
-        cv2.imshow(VENSTER, beeld)
-
-        # TODO 1: toon een live histogram in een tweede venster (cv2.calcHist)
-
-        toets = cv2.waitKey(1) & 0xFF
-        # TODO 2: toets 's' slaat een PNG op met volgnummer en ExposureTime in de naam
-        if toets == ord("q"):
-            break
-
-    camera.stopStream()
-    camera.close()
-    cv2.destroyAllWindows()
-
-if __name__ == "__main__":
-    main()
-```
-
-Vul de twee TODO's in. Dit script gebruik je in alle volgende practica.
+:::{tip}
+`cv2.cvtColor()` met `cv2.COLOR_BGR2GRAY`, `cv2.calcHist()`, `cv2.normalize()`, en `cv2.line()` of `cv2.rectangle()` om de staven te tekenen op een leeg beeld (`np.zeros()`). Toon het met `cv2.imshow("Histogram", ...)`.
+:::
 
 ### Opdracht 4: Belichtingsreeks (10 min)
 
-Maak vijf opnames van dezelfde scène met oplopende ExposureTime. Zet ze met hun histogram naast elkaar.
+Sla met **s** vijf opnames op van dezelfde scène, met oplopende ExposureTime. Zet ze met hun histogram naast elkaar.
 
 - Waar zie je *clipping*: een piek tegen 0 of tegen 255?
 - Bereik je met Gain hetzelfde? Zoom in en vergelijk de ruis.
 
+:::{tip}
+Wil je het aantal geclipte pixels als getal zien? Gebruik `np.count_nonzero(grijs == 255)` en zet het in beeld met `cv2.putText()`.
+:::
+
 ### Opdracht 5: Drempel (10 min)
 
-Scheid de munten en de bankpas van de achtergrond. Gebruik eerst een vaste drempel met een slider, daarna Otsu. Verplaats nu de lamp. Welke methode blijft werken?
+Schrijf code die de munten en de bankpas scheidt van de achtergrond. Maak eerst een vaste drempel met een slider, en daarna een versie met Otsu. Verplaats de lamp. Welke methode blijft werken?
+
+:::{tip}
+`cv2.createTrackbar()` voor de slider, `cv2.threshold()` met `cv2.THRESH_BINARY`, en voor Otsu `cv2.threshold()` met `cv2.THRESH_BINARY + cv2.THRESH_OTSU`. De tweede returnwaarde geeft de drempel die Otsu kiest.
+:::
 
 ### Opdracht 6: Achteraf corrigeren (extra, 15 min)
 
-Neem je te donkere opname en verbeter hem met gamma-correctie en met `cv2.equalizeHist`. Vergelijk het resultaat met de opname die wél goed belicht was. Wat kan software niet meer terughalen?
+Schrijf code die een te donkere opname verbetert met gamma-correctie en met histogram-egalisatie. Vergelijk het resultaat met de opname die wél goed belicht was. Wat kan software niet meer terughalen?
+
+:::{tip}
+Gamma met een opzoektabel: `np.array([...], dtype=np.uint8)` en `cv2.LUT()`. Egalisatie: `cv2.equalizeHist()`. Een opgeslagen opname lees je in met `cv2.imread()`.
+:::
 
 ## Aftekenen
 
 - `eerste_beeld.py` print de bereiken van de features en slaat een beeld op.
-- `opname.py` werkt live met histogram.
+- `practicum_1.py` toont live het histogram en de drempel.
 - De belichtingsreeks met histogrammen.
 - Je logboekregel bij opdracht 5.

@@ -2,6 +2,8 @@
 
 **Hoort bij:** werkcollege 5 (Blobs en segmentatie). Notebook *Blobs/Contouren*.
 
+Kopieer de [practicum template](practicum_template.md) naar `practicum_4.py` en schrijf je code in `maak_sliders()` en `verwerk()`.
+
 ## Leerdoelen
 
 Na dit practicum kun je:
@@ -21,29 +23,47 @@ Na dit practicum kun je:
 
 ### Opdracht 1: Tellen (10 min)
 
-Gebruik `cv2.findContours` en `cv2.drawContours` op het live beeld. Geef elk voorwerp een nummer en toon het aantal in beeld.
+Schrijf code die de voorwerpen in het live beeld vindt, hun omtrek tekent, elk voorwerp een nummer geeft en het aantal in beeld zet. Negeer kleine vlekjes met een slider voor de minimale oppervlakte.
+
+:::{tip}
+`cv2.threshold()` met `cv2.THRESH_BINARY_INV`, `cv2.findContours()` met `cv2.RETR_EXTERNAL`, `cv2.contourArea()`, `cv2.drawContours()` en `cv2.putText()`.
+:::
 
 ### Opdracht 2: Eigenschappen (15 min)
 
-Toon per voorwerp in de overlay: oppervlakte (`contourArea`), omtrek (`arcLength`), zwaartepunt (via `moments`) en omschrijvende rechthoek (`boundingRect`).
+Breid je code uit: toon per voorwerp de oppervlakte, de omtrek, het zwaartepunt en de omschrijvende rechthoek.
+
+:::{tip}
+`cv2.contourArea()`, `cv2.arcLength()`, `cv2.moments()` (zwaartepunt: `cx = M["m10"] / M["m00"]`, `cy = M["m01"] / M["m00"]`), `cv2.boundingRect()`, `cv2.rectangle()` en `cv2.circle()`.
+:::
 
 ### Opdracht 3: Herkennen (20 min)
 
-Onderscheid pen, batterij, munt en sleutel met eenvoudige kenmerken:
+Schrijf code die pen, batterij, munt en sleutel onderscheidt met eenvoudige kenmerken en de naam bij elk voorwerp zet:
 
 - de verhouding lengte/breedte;
 - hoe rond het voorwerp is;
-- of er een gat in zit (gebruik de contourhiërarchie).
+- of er een gat in zit.
 
-Schrijf de naam bij elk voorwerp in beeld.
+:::{tip}
+Lengte en breedte van een gedraaid voorwerp: `cv2.minAreaRect()`. Rondheid: `4 * np.pi * oppervlakte / omtrek**2` (1 is een perfecte cirkel). Gaten vind je met `cv2.findContours()` en `cv2.RETR_CCOMP`: een contour met een ouder in `hierarchy` is een gat.
+:::
 
 ### Opdracht 4: Millimeters (15 min)
 
-Bepaal met de munt hoeveel millimeter één pixel is. Meet daarmee de lengte van de pen en de batterij en vergelijk met een liniaal. Wat gebeurt er als je de camera iets schuin zet of de hoogte verandert?
+Schrijf code die met de munt bepaalt hoeveel millimeter één pixel is, en daarmee de lengte van de pen en de batterij in millimeters in beeld zet. Vergelijk met een liniaal. Wat gebeurt er als je de camera iets schuin zet of de hoogte verandert?
+
+:::{tip}
+De diameter van de munt in pixels met `cv2.minEnclosingCircle()`. Dan `mm_per_pixel = 25.75 / diameter_pixels`. De lengte van een voorwerp uit `cv2.minAreaRect()`.
+:::
 
 ### Opdracht 5: Template matching (extra, 15 min)
 
-Maak een uitsnede van één voorwerp, bijvoorbeeld je eigen sleutel, en zoek die live terug met `cv2.matchTemplate`. Werkt het nog als je de sleutel draait?
+Schrijf code die één voorwerp, bijvoorbeeld je eigen sleutel, live terugvindt in het beeld. Maak eerst een uitsnede van de sleutel en sla die op. Werkt het nog als je de sleutel draait?
+
+:::{tip}
+Een uitsnede maken met NumPy-slicing en `cv2.imwrite()`, later inlezen met `cv2.imread()`. Zoeken met `cv2.matchTemplate()` en `cv2.TM_CCOEFF_NORMED`, de beste plek met `cv2.minMaxLoc()`.
+:::
 
 ## Aftekenen
 
