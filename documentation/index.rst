@@ -23,6 +23,7 @@ Welkom bij de Advanced Vision With Python opdrachten
    :maxdepth: 3
    :caption: LU1 Optica:
 
+   documentation/lu1_reader.md
    documentation/optica.md
    documentation/brandpuntsafstand.md
    documentation/brandpuntsafstand_extended.md
