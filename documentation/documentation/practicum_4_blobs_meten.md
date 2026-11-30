@@ -65,6 +65,8 @@ Schrijf code die één voorwerp, bijvoorbeeld je eigen sleutel, live terugvindt 
 Een uitsnede maken met NumPy-slicing en `cv2.imwrite()`, later inlezen met `cv2.imread()`. Zoeken met `cv2.matchTemplate()` en `cv2.TM_CCOEFF_NORMED`, de beste plek met `cv2.minMaxLoc()`.
 :::
 
-## Aftekenen
+## Check voor jezelf
 
-Een live overlay met per voorwerp de naam en de lengte in millimeters.
+Je hebt dit practicum afgerond als je dit hebt: een live overlay met per voorwerp de naam en de lengte in millimeters.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?

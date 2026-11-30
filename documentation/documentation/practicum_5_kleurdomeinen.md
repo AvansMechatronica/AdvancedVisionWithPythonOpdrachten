@@ -57,6 +57,8 @@ Schrijf code die dezelfde opname opslaat als PNG en als JPEG met kwaliteit 30, b
 `cv2.imwrite("beeld.jpg", beeld, [cv2.IMWRITE_JPEG_QUALITY, 30])`, `cv2.imread()`, en het verschil zichtbaar maken met `cv2.absdiff()` of `cv2.bitwise_xor()` op de twee maskers.
 :::
 
-## Aftekenen
+## Check voor jezelf
 
-Een live overlay met het aantal voorwerpen per kleur, en een logboekregel over BGR tegenover HSV bij weinig licht.
+Je hebt dit practicum afgerond als je dit hebt: een live overlay met het aantal voorwerpen per kleur, en een logboekregel over BGR tegenover HSV bij weinig licht.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?

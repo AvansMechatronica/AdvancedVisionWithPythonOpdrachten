@@ -85,9 +85,13 @@ Schrijf code die een te donkere opname verbetert met gamma-correctie en met hist
 Gamma met een opzoektabel: `np.array([...], dtype=np.uint8)` en `cv2.LUT()`. Egalisatie: `cv2.equalizeHist()`. Een opgeslagen opname lees je in met `cv2.imread()`.
 :::
 
-## Aftekenen
+## Check voor jezelf
+
+Je hebt dit practicum afgerond als je dit hebt:
 
 - `eerste_beeld.py` print de bereiken van de features en slaat een beeld op.
 - `practicum_1.py` toont live het histogram en de drempel.
 - De belichtingsreeks met histogrammen.
 - Je logboekregel bij opdracht 5.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?

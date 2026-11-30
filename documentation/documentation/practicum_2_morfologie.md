@@ -60,6 +60,8 @@ Voeg een slider toe voor het aantal iteraties. Tel hoeveel pixels wit zijn en ze
 De parameter `iterations` van `cv2.morphologyEx()`, `np.count_nonzero()` en `cv2.putText()`.
 :::
 
-## Aftekenen
+## Check voor jezelf
 
-Een binair beeld vóór en na het opschonen, met de gekozen operatie en kernel, en een logboekregel waarom je die koos.
+Je hebt dit practicum afgerond als je dit hebt: een binair beeld vóór en na het opschonen, met de gekozen operatie en kernel, en een logboekregel waarom je die koos.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?

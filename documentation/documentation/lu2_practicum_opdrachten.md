@@ -22,20 +22,21 @@ Een practicum duurt 90 minuten, waarvan je 75 minuten effectief werkt:
 |---|---|
 | Opstelling bouwen en belichting kiezen | 5 |
 | Kernopdrachten | 60 |
-| Logboek bijwerken en aftekenen | 10 |
+| Logboek bijwerken en terugblikken | 10 |
 
-Opdrachten met **(extra)** zijn voor als je eerder klaar bent. Voor het aftekenen heb je alleen de kernopdrachten nodig.
+Opdrachten met **(extra)** zijn verdieping. Je kiest zelf welke opdrachten je doet: ben je al thuis in een onderwerp, ga dan door naar een extra opdracht of een eigen experiment.
 
 **Werkwijze, elke keer hetzelfde**
 
-1. **Opstelling**: bouw je opstelling en kies de belichting. Maak een foto van je opstelling. Gebruik daarbij wat je in LU1 hebt geleerd over lens, spacers en verlichting.
-2. **Live kijken**: beoordeel eerst het ruwe camerabeeld en het histogram. Pas daarna ga je bewerken.
-3. **Parameters live draaien** met trackbars (sliders) in een OpenCV-venster.
-4. **Vastleggen**: sla beelden op als PNG, met de gebruikte parameters in de bestandsnaam.
-5. **Logboek**: schrijf per opdracht één regel: *beeld, parameters, wat zag ik, waarom*.
-6. **Aftekenen** bij de docent aan het eind.
+1. **Leervraag**: schrijf in je logboek wat je vandaag wilt leren en welke opdrachten je daarvoor kiest.
+2. **Opstelling**: bouw je opstelling en kies de belichting. Maak een foto van je opstelling. Gebruik daarbij wat je in LU1 hebt geleerd over lens, spacers en verlichting.
+3. **Live kijken**: beoordeel eerst het ruwe camerabeeld en het histogram. Pas daarna ga je bewerken.
+4. **Parameters live draaien** met trackbars (sliders) in een OpenCV-venster.
+5. **Vastleggen**: sla beelden op als PNG, met de gebruikte parameters in de bestandsnaam.
+6. **Logboek**: schrijf per opdracht één regel: *beeld, parameters, wat zag ik, waarom*. Gebruik de [logboek-template](logboek.md).
+7. **Terugblikken**: heb je antwoord op je leervraag, en wat neem je mee naar het volgende practicum?
 
-**Tweetallen.** Je werkt met z'n tweeën aan één opstelling. Wissel per opdracht van rol: de één bedient de opstelling (voorwerpen, licht, camera) en houdt het logboek bij, de ander programmeert. Jullie tekenen samen af, maar de docent kan ieder van jullie vragen een keuze uit te leggen.
+**Tweetallen.** Je werkt met z'n tweeën aan één opstelling. Wissel per opdracht van rol: de één bedient de opstelling (voorwerpen, licht, camera), de ander programmeert. Ieder van jullie houdt een eigen logboek bij en moet elke keuze zelf kunnen uitleggen.
 
 **Voorwerpen.** Alle opdrachten doe je met **alledaagse voorwerpen**: pen, telefoon, sleutel, munten, paperclips, schaar, USB-stick, batterij, elastiekjes, post-its, kleurpotloden, bankpas. Neem zelf een paar spullen mee.
 
@@ -56,6 +57,7 @@ Bij elke opdracht staat een **tip** met de OpenCV-functies die je kunt gebruiken
 :maxdepth: 1
 
 practicum_template.md
+logboek.md
 practicum_1_daheng_histogram.md
 practicum_2_morfologie.md
 practicum_3_filters_segmentatie.md

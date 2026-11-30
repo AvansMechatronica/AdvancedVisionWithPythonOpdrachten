@@ -57,6 +57,8 @@ Schrijf code die de scène segmenteert met K-means, met een slider voor K (2, 3 
 
 Schrijf in je logboek welk filter, welke kernel en welke segmentatie je voor deze scène kiest, en waarom.
 
-## Aftekenen
+## Check voor jezelf
 
-Gescheiden munten in een overlay, met je gekozen keten in het logboek.
+Je hebt dit practicum afgerond als je dit hebt: gescheiden munten in een overlay, met je gekozen keten in het logboek.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?

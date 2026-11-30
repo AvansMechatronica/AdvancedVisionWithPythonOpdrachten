@@ -60,6 +60,8 @@ Schrijf code die de telefoon of het boek vindt, omlijnt en de draaihoek live in 
 `cv2.Canny()`, daarna `cv2.dilate()` om onderbroken randen te sluiten, `cv2.findContours()`, de grootste contour met `max(contouren, key=cv2.contourArea)`, `cv2.approxPolyDP()` met `cv2.arcLength()` om 4 hoekpunten te vinden, en `cv2.minAreaRect()` voor de hoek. Tekenen met `cv2.boxPoints()` en `cv2.drawContours()`.
 :::
 
-## Aftekenen
+## Check voor jezelf
 
-Een live overlay met het omlijnde voorwerp en de hoek in graden, en een logboekregel over je gekozen Canny-drempels.
+Je hebt dit practicum afgerond als je dit hebt: een live overlay met het omlijnde voorwerp en de hoek in graden, en een logboekregel over je gekozen Canny-drempels.
+
+Vergeet niet terug te blikken in je [logboek](logboek.md): heb je antwoord op je leervraag?
