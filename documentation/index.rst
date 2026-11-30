@@ -32,14 +32,8 @@ Welkom bij de Advanced Vision With Python opdrachten
    :maxdepth: 3
    :caption: LU2 Machine Vision:
 
-   documentation/basis_beeld_verwerking.md
-   documentation/contrast_verbetering.md
-   documentation/morphology.md
-   documentation/filters.md
-   documentation/blob_detectie.md
-   documentation/kleurdomeinen.md
-   documentation/edge_detectie.md
-   documentation/stappenplan.md
+   documentation/lu2_theorie_opdrachten.md
+   documentation/lu2_practicum_opdrachten.md
    documentation/daheng.md
 
 .. toctree::
