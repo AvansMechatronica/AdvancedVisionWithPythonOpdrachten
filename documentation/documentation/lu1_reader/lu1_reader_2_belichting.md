@@ -220,7 +220,8 @@ Zo kun je complementaire **kleuren** gebruiken om contrast te verhogen (voorbeel
 
 Wanneer een object wordt belicht met licht in een complementaire kleur, zal het object dit licht grotendeels absorberen en daardoor donker lijken. De achtergrond (als die deze kleur wel reflecteert) blijft juist lichter. Als je bijv. voor oppervlaktestructuur of glans wilt inspecteren kun je juist **dezelfde kleur** als het object gebruiken om reflectie te maximaliseren, en zo zijn er meer overwegingen. De kleurencirkel is in fig.14 getoond.
 
-<img src="../../images/lu1_reader/belichting_e050f45138aac82ec249e718f1852eceb375ea2e.png" width="306px" alt="figuur"/>  
+<img src="../../images/lu1_reader/belichting_image14.png" width="306px" alt="figuur"/>  
+
 Fig. 14: Kleurencirkel (https://fotografiebeginner.nl)
 
 ### Conclusie en meer informatie
