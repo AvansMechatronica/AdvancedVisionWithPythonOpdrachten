@@ -18,7 +18,7 @@
     box.style.cssText = "margin-top:8px;color:#fff;font-size:90%;";
 
     var label = document.createElement("label");
-    label.textContent = "Versie: ";
+    label.textContent = "Schooljaar: ";
     var select = document.createElement("select");
     select.style.cssText = "margin-left:4px;padding:2px 4px;border-radius:4px;";
     VERSIONS.forEach(function (v) {
