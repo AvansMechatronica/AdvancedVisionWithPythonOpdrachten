@@ -48,3 +48,35 @@ source_suffix = {
     '.rst': 'restructuredtext',
     '.md': 'markdown',
 }
+
+# -- Doorverwijzingen voor oude adressen --------------------------------------
+# In december 2026 zijn de pagina's verhuisd naar mappen per leeruitkomst.
+# Voor elk oud adres schrijven we een kleine HTML-pagina die doorstuurt naar
+# de nieuwe plek, zodat oude links (in presentaties, notebooks, mails) blijven werken.
+exclude_patterns += ['README.md', '_redirects.py']
+
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from _redirects import REDIRECTS as _REDIRECTS
+
+
+def _schrijf_doorverwijzingen(app, exception):
+    if exception or app.builder.format != 'html':
+        return
+    for oud, nieuw in _REDIRECTS.items():
+        pad = _os.path.join(app.outdir, oud + '.html')
+        doel = _os.path.relpath(_os.path.join(app.outdir, nieuw + '.html'),
+                                _os.path.dirname(pad)).replace('\\', '/')
+        _os.makedirs(_os.path.dirname(pad), exist_ok=True)
+        with open(pad, 'w', encoding='utf-8') as f:
+            f.write('<!DOCTYPE html><html><head><meta charset="utf-8">'
+                    f'<meta http-equiv="refresh" content="0; url={doel}">'
+                    f'<link rel="canonical" href="{doel}"><title>Verplaatst</title></head>'
+                    f'<body>Deze pagina is verplaatst: <a href="{doel}">{doel}</a></body></html>')
+
+
+def setup(app):
+    app.connect('build-finished', _schrijf_doorverwijzingen)
+
+html_css_files = ['custom.css']

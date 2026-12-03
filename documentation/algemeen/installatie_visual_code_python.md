@@ -15,7 +15,7 @@ Open een windows console of PowerShell en voer het volgende commando uit om Pyth
 ```powershell
 winget install --id Python.Python.3.12 --source winget --force
 ``` 
-![image](../images/cmd-install-python.png)
+![image](images/cmd-install-python.png)
 
 
 :::
@@ -28,7 +28,7 @@ Voer de installatie uit!
 >* Vink "Add Python to PATH" aan (belangrijk!)
 >* Onthoud de installatie-locatie 
 
-![image](../images/PythonPath.png)
+![image](images/PythonPath.png)
 
 
 :::
@@ -48,6 +48,6 @@ Visual Code moet correct worden geïnstalleerd om Python-programma's te kunnen o
 Installeer in Visual Code de Python-extensie om eenvoudig Python-programma's te kunnen ontwikkelen.
 
 Ga naar de extensies-sectie in Visual Code, zoek naar "Python" en klik op "Installeren".
-![image](../images/VisualCodePythonExtension.png)
+![image](images/VisualCodePythonExtension.png)
 
 

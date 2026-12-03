@@ -11,7 +11,7 @@ Voer de installatie uit!
 >* Vink "Add Python to PATH" aan (belangrijk!)
 >* Onthoud de installatie-locatie (PyCharm zal ernaar vragen)
 
-![image](../images/PythonPath.png)
+![image](images/PythonPath.png)
 
 ## Installatie PyCharm
 PyCharm is een Integrated Development Environment om eenvoudig Python programma's te ontwikkelen.

@@ -6,7 +6,7 @@ In de werkcolleges leer je een techniek in Colab, met testbeelden. In het practi
 
 De software moet geïnstalleerd zijn **voordat practicum 1 begint**. Tijdens het practicum is daar geen tijd voor. Installeer op je **eigen laptop**, ook als je met een medestudent werkt:
 
-- Python 3.12 en Visual Studio Code, met een virtuele omgeving voor je project (zie [Voorbereidingen](voorbereidingen.md)).
+- Python 3.12 en Visual Studio Code, met een virtuele omgeving voor je project (zie [Voorbereidingen](../../algemeen/voorbereidingen.md)).
 - De Daheng Galaxy-driver en de Avans DahengLibrary, volgens de [Avans Daheng Python documentatie](https://avansmechatronica.github.io/DahengPython/). Je weet vooraf niet of je een **MER-132** of een **MER-133** krijgt. Installeer de driver daarom met ondersteuning voor zowel de netwerk- (GigE) als de USB3-aansluiting.
 - `opencv-python` en `numpy`.
 

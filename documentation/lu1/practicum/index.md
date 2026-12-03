@@ -1,14 +1,14 @@
 # Practicum opdrachten LU1
 
-In de practica van LU1 werk je met een Daheng-camera, een lens en verschillende lichtbronnen. Je stelt de camera in met **Galaxy Viewer**, de software van Daheng; je hoeft in deze practica niet te programmeren. De theorie bij elk practicum staat in de [Reader LU1](lu1_reader.md).
+In de practica van LU1 werk je met een Daheng-camera, een lens en verschillende lichtbronnen. Je stelt de camera in met **Galaxy Viewer**, de software van Daheng; je hoeft in deze practica niet te programmeren. De theorie bij elk practicum staat in de [Reader LU1](../reader/index.md).
 
 Een practicum duurt 90 minuten, waarvan je **75 minuten effectief** werkt. Bij elke opdracht staat hoeveel tijd je ervoor hebt. Opdrachten met **(extra)** doe je als je tijd over hebt of thuis.
 
 | Les | Practicum | Hoort bij reader |
 |---|---|---|
-| 2 | [Practicum Licht](lu1_practicum_1_licht.md) | Hoofdstuk 2, belichting |
+| 2 | [Practicum Licht](licht.md) | Hoofdstuk 2, belichting |
 | 5 | Practicum cameraopstelling (volgt) | Hoofdstuk 3, lens |
-| 8 | [Practicum Camera en lens](lu1_practicum_2_camera_lens.md) | Hoofdstuk 3 en 4, lens en camera |
+| 8 | [Practicum Camera en lens](camera_lens.md) | Hoofdstuk 3 en 4, lens en camera |
 | 11 | Practicum ontwerp beeldvormingssysteem (volgt) | Hoofdstuk 5, selectie camera en lens |
 
 (logboek)=
@@ -16,7 +16,7 @@ Een practicum duurt 90 minuten, waarvan je **75 minuten effectief** werkt. Bij e
 
 Tijdens de practica houd je **één logboek** bij voor alle LU1-practica. Daarin staan per practicum de meettabellen, ruimte voor je observaties en de vragen die je beantwoordt. Download de Word-template aan het begin van het eerste practicum en vul hem steeds verder aan.
 
-{download}`Download logboek_practicum_LU1.docx <../../Workspace/LU1/logboek_practicum_LU1.docx>`
+{download}`Download logboek_practicum_LU1.docx <../../../Workspace/LU1/logboek_practicum_LU1.docx>`
 
 Tips:
 
@@ -29,6 +29,6 @@ Tips:
 ```{toctree}
 :maxdepth: 1
 
-lu1_practicum_1_licht.md
-lu1_practicum_2_camera_lens.md
+licht.md
+camera_lens.md
 ```

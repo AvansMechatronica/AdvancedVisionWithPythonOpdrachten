@@ -8,7 +8,7 @@ Een digitale camera zet invallend licht om in digitale beelddata. De kern van di
 
 Elke pixel zet licht om in een elektrisch signaal. Deze signalen worden vervolgens uitgelezen, versterkt en omgezet naar digitale waarden.
 
-<img src="../../images/lu1_reader/camera_image1.png" width="604px" alt="figuur"/>
+<img src="images/camera_image1.png" width="604px" alt="figuur"/>
 
 Fig.1: Proces dat een digitale camera uitvoert
 
@@ -22,7 +22,7 @@ Er zijn twee belangrijke sensortypen:
 
 In beide typen worden ruwweg hetzelfde proces uitgevoerd, maar de manier waarop is net iets anders. Het proces is in onderstaande figuur weergegeven
 
-<img src="../../images/lu1_reader/camera_image2.png" width="604px" alt="figuur"/>
+<img src="images/camera_image2.png" width="604px" alt="figuur"/>
 
 ### CCD (Charge-Coupled Device)
 
@@ -49,7 +49,7 @@ Een CCD-sensor zet licht om in elektrische lading en leest de spanning die het g
 6.  **Digitalisatie**  
     Dit analoge signaal wordt via een ADC omgezet naar digitale waarden (pixels in het beeld).
 
-<img src="../../images/lu1_reader/camera_image3.png" width="604px" alt="figuur"/>
+<img src="images/camera_image3.png" width="604px" alt="figuur"/>
 
 Alle pixels worden via dezelfde uitleesketen verwerkt, waardoor de beeldkwaliteit zeer uniform is. Het nadeel is dat vanwege het seriële karakter de uitlezing relatief traag is.
 
@@ -97,7 +97,7 @@ Sensoren kunnen een aantal verschillende standaardmaten hebben. De meest voorkom
 
 Deze veel voorkomende standaardmaten en de afmetingen van de sensoren zijn ook in de onderstaande figuur weergegeven.
 
-> <img src="../../images/lu1_reader/camera_image4.png" width="604px" alt="figuur"/>
+> <img src="images/camera_image4.png" width="604px" alt="figuur"/>
 >
 > Fig. Veel voorkomende sensorafmetingen
 
@@ -117,7 +117,7 @@ Beide werken eigenlijk met dezelfde sensoren/pixels, maar bij de kleurensensoren
 
 De meest gangbare verdeling van kleurfilters, is het zogenaamde Bayer-patroon. Dit patroon is in onderstaande figuur weergegeven.
 
-<img src="../../images/lu1_reader/camera_image5.png" width="138px" alt="figuur"/>
+<img src="images/camera_image5.png" width="138px" alt="figuur"/>
 
 Fig.: Bayer-patroon van kleurfilters op de pixels
 
@@ -141,19 +141,19 @@ Hierin zijn weer twee vormen te zien:
 
 Bij een rolling shutter wordt de belichting van de sensor rij na rij gedaan. Het totale beeld van de sensor wordt dus niet op hetzelfde moment verkregen. Er wordt steeds 1 rij belicht en daarna uitgelezen en daarna de volgende.
 
-<img src="../../images/lu1_reader/camera_image6.png" width="604px" alt="figuur"/>
+<img src="images/camera_image6.png" width="604px" alt="figuur"/>
 
 Fig. : werking rolling shutter
 
 Als het voorwerp dat je in beeld brengt, niet beweegt, is dit geen probleem. Als het echter wel beweegt, dan krijg je het soort effecten als in de onderstaande figuur.
 
-<img src="../../images/lu1_reader/camera_image7.png" width="604px" alt="figuur"/>
+<img src="images/camera_image7.png" width="604px" alt="figuur"/>
 
 Fig. : effecten van beweging op het beeld van een sensor met rolling shutter
 
 Dit soort problemen heb je niet (of in ieder geval minder)bij het gebruik van een global shutter. Bij een global shutter worden alle pixels tegelijkertijd belicht. En vervolgens uitgelezen. Voor het verschil in effect is hieronder hetzelfde beeld met een global shutter getoond.
 
-<img src="../../images/lu1_reader/camera_image8.png" width="604px" alt="figuur"/>
+<img src="images/camera_image8.png" width="604px" alt="figuur"/>
 
 Fig. : Zelfde objecten maar dan gemaakt met een global shutter
 

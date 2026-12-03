@@ -4,9 +4,9 @@ Tijdens de practica houd je een logboek bij. Het logboek wordt **niet afgetekend
 
 Download de Word-template aan het begin van practicum 1 en vul hem steeds verder aan. Er staat per practicum een vast blok in: je leervraag en keuze, de opstelling, per opdracht een invulvak, de *Check voor jezelf* en een terugblik.
 
-{download}`Download logboek_practica_LU2.docx <../../Workspace/LU2/logboek_practica_LU2.docx>`
+{download}`Download logboek_practica_LU2.docx <../../../Workspace/LU2/logboek_practica_LU2.docx>`
 
-Werk je liever in Visual Studio Code? Gebruik dan de {download}`Markdown-versie van de template <../../Workspace/LU2/logboek_template.md>`.
+Werk je liever in Visual Studio Code? Gebruik dan de {download}`Markdown-versie van de template <../../../Workspace/LU2/logboek_template.md>`.
 
 ## Jij bepaalt je leerpad
 

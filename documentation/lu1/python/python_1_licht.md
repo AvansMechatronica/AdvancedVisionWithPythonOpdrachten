@@ -10,7 +10,7 @@ Je leert in deze opdrachten:
 - functies uit de bibliotheek `math` gebruiken
 
 :::{note}
-Heb je Python en Visual Studio Code nog niet geïnstalleerd? Volg dan eerst [Installatie Python en Visual Code](installatie_visual_code_python.md) en [Voorbereidingen](voorbereidingen.md).
+Heb je Python en Visual Studio Code nog niet geïnstalleerd? Volg dan eerst [Installatie Python en Visual Code](../../algemeen/installatie_visual_code_python.md) en [Voorbereidingen](../../algemeen/voorbereidingen.md).
 :::
 
 ## Opdracht 1: Je eerste programma in VS Code

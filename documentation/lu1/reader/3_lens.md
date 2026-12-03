@@ -7,7 +7,7 @@ Om deze 2 vragen te beantwoorden, wordt eerst stilgestaan bij een camera die gee
 
 Een pinhole‑camera bestaat uit een vlak met een kleine opening (pinhole) en een beeldvlak. Als een voorwerp zich voor de opening bevindt, dan zal het afgebeeld worden op het beeldvlak door lichtstralen die weerkaatst worden door het voorwerp. De lichtstralen bewegen volgens een rechte lijn. De pinhole buigt of focust het licht niet, maar de opening laat alleen maar een beperkt aantal lichtstralen het beeldvlak bereiken, namelijk diegene die vanaf het voorwerpspunt in een rechte lijn het beeldvlak kunnen raken. In figuur 1 is dit geïllustreerd. Links in figuur 1 staat een verticale blauwe lijn die het voorwerp voorstelt dat voor de camera staat. De rode verticale, onderbroken lijn is het vlak met de kleine opening, de groene verticale lijn is het beeldvlak.
 
-<img src="../../images/lu1_reader/lens_image1.png" width="371px" alt="figuur"/>
+<img src="images/lens_image1.png" width="371px" alt="figuur"/>
 
 **Fig.1: Geometrische beeldvorming met een pinhole**
 
@@ -15,7 +15,7 @@ Elk voorwerpspunt wordt afgebeeld als een interval van beeldpunten (een beeldvle
 
 Hoe kleiner het gat (de pinhole), hoe kleiner de beeldvlek waarover het voorwerpspunt uitgesmeerd wordt in het beeldvlak. Een kleinere pinhole zorgt dus voor een scherper beeld. Dit is het best in te zien door een extreme situatie te bekijken. Als de pinhole zeer klein wordt dan krijgen we de situatie van figuur 2.
 
-<img src="../../images/lu1_reader/lens_image2.png" width="371px" alt="figuur"/>
+<img src="images/lens_image2.png" width="371px" alt="figuur"/>
 
 Fig.2: **Geometrische beeldvorming met een (oneindig) kleine pinhole**
 
@@ -47,7 +47,7 @@ Een lens maakt gebruik van breking aan twee gebogen oppervlakken om lichtstralen
 
 Een afbeelding van een convergerende lens is hieronder weergegeven:
 
-<img src="../../images/lu1_reader/lens_image3.png" width="230px" alt="figuur"/>
+<img src="images/lens_image3.png" width="230px" alt="figuur"/>
 
 Fig.4: afbeelding van een lens
 
@@ -55,7 +55,7 @@ Fig.4: afbeelding van een lens
 
 Een **convergerende (convexe) lens** is zo gevormd dat lichtstralen die evenwijdig aan de optische as en loodrecht op de lens invallen, na de lens door één vast punt lopen: het **brandpunt** $F$. De afstand van dit brandpunt tot de lens noemen we de brandpuntsafstand
 
-<img src="../../images/lu1_reader/lens_image4.png" width="279px" alt="figuur"/>
+<img src="images/lens_image4.png" width="279px" alt="figuur"/>
 
 **Figuur 5 – Evenwijdige stralen en het brandpunt**
 
@@ -91,7 +91,7 @@ Dit levert de volgende voorstelling op, waarbij:
 
 - De beeldafstand b
 
-<img src="../../images/lu1_reader/lens_image5.png" width="604px" alt="figuur"/>
+<img src="images/lens_image5.png" width="604px" alt="figuur"/>
 
 Fig. 6: Projectie van een voorwerp op een beeldvlak
 
@@ -275,7 +275,7 @@ Deze effecten treden dus op als licht in een grote hoek invalt en/of op de rande
 
 Een afbeelding van een diafragma is hieronder weergegeven
 
-<img src="../../images/lu1_reader/lens_image6.png" width="201px" alt="figuur"/>
+<img src="images/lens_image6.png" width="201px" alt="figuur"/>
 
 Fig.7: Schematische voorstelling van een diafragma
 
@@ -307,7 +307,7 @@ $$
 
 Het diafragma is trapsgewijs in te stellen (bij de meeste lenzen). Elke stap is een factor $\sqrt{2}$ groter. De diafragma-diameter neemt dus met een factor $\sqrt{2}$ af Dit is in de figuur hieronder weergegeven
 
-<img src="../../images/lu1_reader/lens_image7.png" width="467px" alt="figuur"/>
+<img src="images/lens_image7.png" width="467px" alt="figuur"/>
 
 Fig. : f-getal en diafragma-opening
 
@@ -321,7 +321,7 @@ $$
 
 De **beeldcirkel** is het ronde gebied op het beeldvlak waarop een lens een bruikbaar beeld projecteert. De lens verzamelt licht van het object en bundelt dit licht op het beeldvlak. Het beeld dat door de lens wordt gevormd, is echter niet onbeperkt groot. Dit is getoond in fig. 8
 
-<img src="../../images/lu1_reader/lens_image8.png" width="355px" alt="figuur"/>
+<img src="images/lens_image8.png" width="355px" alt="figuur"/>
 
 Fig. 8: Beeldcirkel
 

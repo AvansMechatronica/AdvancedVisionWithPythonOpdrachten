@@ -15,7 +15,7 @@ Na deze opdrachten kun je:
 
 ## Voorbereiding: van Colab naar lokaal
 
-1. Zorg dat Python en Visual Studio Code klaarstaan, zie [Voorbereidingen](voorbereidingen.md).
+1. Zorg dat Python en Visual Studio Code klaarstaan, zie [Voorbereidingen](../../algemeen/voorbereidingen.md).
 2. Installeer in je virtuele omgeving de bibliotheken:
    ```bash
    pip install opencv-python numpy matplotlib

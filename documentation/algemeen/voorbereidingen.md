@@ -23,7 +23,7 @@ Visual Code maakt gebruik van virtuele environments:
 
 Open de Python-environment selector in Visual Code om de virtuele omgeving te activeren. Kies voor Python 3.12 als je ook andere versies van Python op je systeem hebt geïnstalleerd.
 
-![image](../images/environmet-selector.png)
+![image](images/environmet-selector.png)
 
 :::{note}
 - Selecteer Python icoontje aan de linkerkant van Visual Code.

@@ -36,7 +36,7 @@ Een machine vision systeem bestaat in de basis uit vier essentiële onderdelen:
 
 - Beeldverwerking
 
-<img src="../../images/lu1_reader/inleiding_image1.png" width="516px" alt="figuur"/>
+<img src="images/inleiding_image1.png" width="516px" alt="figuur"/>
 
 Fig.1.: opbouw van een machine vision systeem
 

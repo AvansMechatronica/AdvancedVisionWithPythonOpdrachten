@@ -168,9 +168,9 @@ Nu vastgesteld is dat de sensor in staat is om het beeld met de juiste resolutie
 
 **MTF (Modulation Transfer Function)** beschrijft hoe goed een lens contrast overbrengt bij verschillende detailgroottes. Hiervoor wordt een patroon van witte en zwarte lijnen gebruikt als te inspecteren voorwerp. Dit contrast in het voorwerp is dan 100%. In het beeld zal het contrast dan minder zijn. Hoe smaller de lijntjes in het patroon (van het voorwerp), hoe kleiner het contrast zal zijn in het beeld. Hoe smal de lijntjes zijn (in het aangeboden patroon) wordt uitgedrukt in lijnparen per mm (lp/mm). Het verloop van contrast als functie van het aantal lp/mm vormt de MTF. Dit wordt meestal grafisch weergegeven. Deze MTF is niet constant over de gehele lens, meer naar de randen wordt deze kleiner dan meer in het centrum van de lens.
 
-<img src="../../images/lu1_reader/selectie_image1.png" width="582px" alt="figuur"/>
+<img src="images/selectie_image1.png" width="582px" alt="figuur"/>
 
-<img src="../../images/lu1_reader/selectie_image2.png" width="449px" alt="figuur"/>
+<img src="images/selectie_image2.png" width="449px" alt="figuur"/>
 
 Fig.1: MTF, contrast bij bepaalde lijndikte/ruimtelijke frequentie
 
@@ -206,7 +206,7 @@ De lens moet dus rond deze frequentie liefst nog minimaal 30% voldoende contrast
 
 Mocht het net niet voldoen, dan kan instellen van het diafragma nog enige uitkomst bieden. Dit is in fig.2. getoond.
 
-<img src="../../images/lu1_reader/selectie_image3.png" width="513px" alt="figuur"/>
+<img src="images/selectie_image3.png" width="513px" alt="figuur"/>
 
 Fig.2.: Invloed van diafragma op contrast
 

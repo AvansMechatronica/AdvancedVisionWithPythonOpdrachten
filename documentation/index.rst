@@ -1,65 +1,72 @@
-.. Example documentation master file, created by
-   sphinx-quickstart on Sat Sep 23 20:35:12 2023.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+Advanced Vision With Python
+===========================
 
-Welkom bij de Advanced Vision With Python opdrachten
-====================================================
+Op deze site vind je alle opdrachten, practica en de reader van de module **Advanced Vision**. De module bestaat uit drie leeruitkomsten. Kies in het menu links de leeruitkomst waar je mee bezig bent; elke leeruitkomst begint met een overzichtspagina.
 
-**Welkom bij de Python Vision-optica opdrachten** 
+.. list-table::
+   :header-rows: 1
+   :widths: 22 39 39
 
-.. note::
-   This project is under active development.
+   * - Leeruitkomst
+     - Waar gaat het over?
+     - Wat vind je hier?
+   * - :doc:`LU1 Optica <lu1/index>`
+     - Belichting, lens en camera kiezen voor een vision-systeem
+     - Reader, practica (met logboek) en Python-opdrachten
+   * - :doc:`LU2 Machine Vision <lu2/index>`
+     - Beeldverwerking met Python en OpenCV
+     - Opdrachten bij de werkcolleges en practica met de Daheng-camera (met logboek)
+   * - :doc:`LU3 Vision with AI <lu3/index>`
+     - Beeldherkenning met een neuraal netwerk
+     - Afbeeldingen verzamelen en labelen, netwerk trainen en uitrollen
 
-
-.. toctree::
-   :maxdepth: 3
-   :caption: Inhoudsopgave:
-
-   documentation/inleiding.md
-   documentation/voorbereidingen.md
-
-.. toctree::
-   :maxdepth: 3
-   :caption: LU1 Optica:
-
-   documentation/lu1_reader.md
-   documentation/lu1_practicum_opdrachten.md
-   documentation/optica.md
-   documentation/lu1_python_1_licht.md
-   documentation/brandpuntsafstand.md
-   documentation/brandpuntsafstand_extended.md
-   documentation/optica_rekentool.md
-
-.. toctree::
-   :maxdepth: 3
-   :caption: LU2 Machine Vision:
-
-   documentation/lu2_theorie_opdrachten.md
-   documentation/lu2_practicum_opdrachten.md
-
-.. toctree::
-   :maxdepth: 3
-   :caption: LU3 Vision with AI:
-
-   documentation/ai.md
-   documentation/ai_verzamelen_afbeeldingen.md
-   documentation/ai_labelen_afbeeldingen.md
-   documentation/ai_trainen_netwerk.md
-   documentation/ai_uitrollen_netwerk.md
+Begin je net? Lees dan eerst :doc:`algemeen/inleiding` en zorg dat je software klaarstaat met :doc:`algemeen/voorbereidingen`.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Referenties:
+   :hidden:
+   :caption: Algemeen
 
-   documentation/installatie_visual_code_python.md
-   documentation/referenties.md
-   documentation/internal_use.md
+   algemeen/inleiding.md
+   algemeen/voorbereidingen.md
+   algemeen/installatie_visual_code_python.md
+   algemeen/referenties.md
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: LU1 Optica
+
+   lu1/index.md
+   lu1/reader/index.md
+   lu1/practicum/index.md
+   lu1/python/index.md
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: LU2 Machine Vision
+
+   lu2/index.md
+   lu2/theorie/index.md
+   lu2/practicum/index.md
+
+.. toctree::
+   :maxdepth: 2
+   :hidden:
+   :caption: LU3 Vision with AI
+
+   lu3/index.md
+
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+   :caption: Voor docenten
+
+   intern/wiskunde_in_sphinx.md
 
 
 License
 -------
 
 `License CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`_
-
-

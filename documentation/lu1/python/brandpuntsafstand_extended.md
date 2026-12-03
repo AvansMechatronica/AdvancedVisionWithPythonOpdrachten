@@ -12,7 +12,7 @@ $$
 $$
 
 ## Opdracht 2: Sensorgrootte berekenen met functie
-Herschrijf de code van de [vorige opdracht](./brandpuntsafstand.md) zodat de berekening van de sensor_breedte in een functie wordt uitgevoerd. De functie moet drie parameters accepteren: beeld_breedte, werk_afstand en brandpunts_afstand. De functie moet de berekende sensorgrootte retourneren. De functie kan als volgt worden gedefinieerd:
+Herschrijf de code van de [vorige opdracht](brandpuntsafstand.md) zodat de berekening van de sensor_breedte in een functie wordt uitgevoerd. De functie moet drie parameters accepteren: beeld_breedte, werk_afstand en brandpunts_afstand. De functie moet de berekende sensorgrootte retourneren. De functie kan als volgt worden gedefinieerd:
 
 ```python
 def bereken_sensor_breedte(beeld_breedte, werk_afstand, brandpunts_afstand)

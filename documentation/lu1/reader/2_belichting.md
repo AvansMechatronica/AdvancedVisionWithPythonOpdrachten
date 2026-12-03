@@ -12,13 +12,13 @@ Licht is een vorm van elektromagnetische straling die zichtbaar is voor het mens
 
 Het zichtbare deel van het elektromagnetisch spectrum ligt ongeveer tussen 400 nm (violet) en 700 nm (rood).
 
-<img src="../../images/lu1_reader/belichting_image1.png" width="332px" alt="figuur"/>
+<img src="images/belichting_image1.png" width="332px" alt="figuur"/>
 
 Fig.1: Lichtgolf met golflengte λ
 
 De golflengte λ bepaalt de kleur en Het zichtbare deel van het elektromagnetisch spectrum ligt ongeveer tussen 400 nm (violet) en 700 nm (rood).
 
-<img src="../../images/lu1_reader/belichting_image2.png" width="455px" alt="figuur"/>
+<img src="images/belichting_image2.png" width="455px" alt="figuur"/>
 
 Fig.2: Zichtbaar licht, kleur en golflengte
 
@@ -26,7 +26,7 @@ Deze golf plant zich in een rechte lijn voort, vandaar dat we het ook wel hebben
 
 Wanneer licht een oppervlak raakt, dan worden deze lichtstralen gereflecteerd, geabsorbeerd of doorgelaten (of een combinatie hiervan). Dit is weergegeven in fig. 3. Hierin is de witte lijn de invallende lichtstraal. De groene pijl is de reflectie en de rode of de blauwe is het licht dat doorgelaten wordt.
 
-<img src="../../images/lu1_reader/belichting_image3.png" width="276px" alt="figuur"/>
+<img src="images/belichting_image3.png" width="276px" alt="figuur"/>
 
 Fig. 3: Licht kan gereflecteerd, opgenomen of doorgelaten worden
 
@@ -61,7 +61,7 @@ $$
 
 Hierin is n<sub>1</sub> de brekingsindex van het eerste medium, θ<sub>1</sub> is de hoek waaronder de straal van het eerste medium invalt op het tweede medium, n<sub>2</sub> is de brekingsindex van het tweede medium en θ<sub>2</sub> is de hoek waaronder de straal zich voorplant in het tweede medium. Je ziet dit weergegeven in fig.4.
 
-<img src="../../images/lu1_reader/belichting_image4.png" width="281px" alt="figuur"/>
+<img src="images/belichting_image4.png" width="281px" alt="figuur"/>
 
 Fig.4: Breking van licht bij de overgang van lucht naar glas
 
@@ -75,7 +75,7 @@ Wit licht bestaat uit licht van meerdere golflengtes. Het is dus als het ware ee
 
 Hiervan wordt gebruik gemaakt bij een zgn. prisma. Dit is een driehoekig stuk glas, waarmee een witte lichtbundel gesplitst kan worden in verschillende kleuren. Dit is weergegeven in Fig.5.
 
-<img src="../../images/lu1_reader/belichting_image5.png" width="375px" alt="figuur"/>
+<img src="images/belichting_image5.png" width="375px" alt="figuur"/>
 
 Fig.5: Prisma en opsplitsing van wit licht in verschillende kleuren
 
@@ -91,7 +91,7 @@ Bij reflectie kun je 2 hoofdvormen onderscheiden
 
 Wat bepaalt nu of er spiegelende of diffuse reflectie optreedt? En hoe zit dat dan met wat in paragraaf 1 was gesteld, dat de hoek van reflectie gelijk is aan de hoek van inval? Hoe kan dan diffuse reflectie optreden? Dat komt doordat bij een oppervlak dat niet helemaal vlak is, ruw is, de hoek van inval voor elk punt net wat anders is en dus is de hoek van reflectie ook anders. Dit heeft als resultaat dat licht alle kanten op wordt gereflecteerd. Dit is getoond in fig.6.
 
-<img src="../../images/lu1_reader/belichting_image6.png" width="512px" alt="figuur"/>
+<img src="images/belichting_image6.png" width="512px" alt="figuur"/>
 
 Fig.6 : diffuse reflectie
 
@@ -131,7 +131,7 @@ In deze paragraaf worden verschillende belichtingsconfiguraties getoond en kort 
 
 **Kenmerk:** weinig schaduw, egaal beeld
 
-<img src="../../images/lu1_reader/belichting_image7.png" width="246px" alt="figuur"/>
+<img src="images/belichting_image7.png" width="246px" alt="figuur"/>
 
 Fig.7: Bright Field belichting
 
@@ -143,7 +143,7 @@ Een uitvoeringsvorm hiervan is de ringverlichting
 
 **Toepassing:** standaard inspectietaken
 
-<img src="../../images/lu1_reader/belichting_image8.png" width="226px" alt="figuur"/>
+<img src="images/belichting_image8.png" width="226px" alt="figuur"/>
 
 Fig.11: Bright Field belichting
 
@@ -155,7 +155,7 @@ Fig.11: Bright Field belichting
 
 **Toepassing:** krassen, stof en defecten zichtbaar maken (leverancier hiervan)
 
-<img src="../../images/lu1_reader/belichting_image9.png" width="257px" alt="figuur"/>
+<img src="images/belichting_image9.png" width="257px" alt="figuur"/>
 
 Fig.8: Dark Field belichting
 
@@ -167,7 +167,7 @@ Fig.8: Dark Field belichting
 
 **Voordeel:** zeer nauwkeurige randdetectie en metingen (
 
-<img src="../../images/lu1_reader/belichting_image10.png" width="240px" alt="figuur"/>
+<img src="images/belichting_image10.png" width="240px" alt="figuur"/>
 
 Fig.9: Backlight
 
@@ -180,7 +180,7 @@ Fig.9: Backlight
 **Voordeel:** minimaliseert reflecties en schaduwen  
 **Ideaal voor:** glanzende of complexe oppervlakken
 
-<img src="../../images/lu1_reader/belichting_image11.png" width="251px" alt="figuur"/>
+<img src="images/belichting_image11.png" width="251px" alt="figuur"/>
 
 Fig.10: Dome belichting
 
@@ -198,13 +198,13 @@ Neem als voorbeeld eens een rood object dat op een wit oppervlak ligt. De waarne
 
 **Blauw licht**: Het rode object absorbeert blauw licht en is zeer donker, en et witte oppervlak reflecteert blauw licht en is dus helder. Het resultaat geeft dus een hoog contrast waardoor het object goed zichtbaar is.
 
-<img src="../../images/lu1_reader/belichting_image12.png" width="426px" alt="figuur"/>
+<img src="images/belichting_image12.png" width="426px" alt="figuur"/>
 
 Fig.12: Belichting van een rood object met rood/groen/blauw licht en hoe dit qua intensiteit/contrast door een camera wordt waargenomen.
 
 Nu is het niet zo dat de kleur alleen gekozen wordt o.b.v. de kleur van een object. Als illustratie hiervan zie je de invloed van verschillende kleuren op het beeld van het object in fig.13. Overigens zijn de beelden wel met een monochrome camera gemaakt (plat gezegd: zwart/wit, ziet alleen verschil in intensiteit van licht en geen onderscheid in kleur)
 
-<img src="../../images/lu1_reader/belichting_image13.png" width="604px" alt="figuur"/>
+<img src="images/belichting_image13.png" width="604px" alt="figuur"/>
 
 Fig.13: belichting van eenzelfde object met verschillende kleuren
 
@@ -220,7 +220,7 @@ Zo kun je complementaire **kleuren** gebruiken om contrast te verhogen (voorbeel
 
 Wanneer een object wordt belicht met licht in een complementaire kleur, zal het object dit licht grotendeels absorberen en daardoor donker lijken. De achtergrond (als die deze kleur wel reflecteert) blijft juist lichter. Als je bijv. voor oppervlaktestructuur of glans wilt inspecteren kun je juist **dezelfde kleur** als het object gebruiken om reflectie te maximaliseren, en zo zijn er meer overwegingen. De kleurencirkel is in fig.14 getoond.
 
-<img src="../../images/lu1_reader/belichting_image14.png" width="306px" alt="figuur"/>  
+<img src="images/belichting_image14.png" width="306px" alt="figuur"/>  
 
 Fig. 14: Kleurencirkel (https://fotografiebeginner.nl)
 

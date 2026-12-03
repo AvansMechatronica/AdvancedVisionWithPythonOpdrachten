@@ -2,7 +2,7 @@
 
 Elk practicum begin je met deze template. Hij regelt de camera, zodat jij je kunt richten op de beeldbewerking.
 
-{download}`Download practicum_template.py <../../Workspace/LU2/practicum_template.py>`
+{download}`Download practicum_template.py <../../../Workspace/LU2/practicum_template.py>`
 
 ## Zo gebruik je de template
 
@@ -17,6 +17,6 @@ Wil je meer dan één resultaat tonen, bijvoorbeeld ook een histogram? Gebruik d
 
 ## De template
 
-```{literalinclude} ../../Workspace/LU2/practicum_template.py
+```{literalinclude} ../../../Workspace/LU2/practicum_template.py
 :language: python
 ```

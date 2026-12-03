@@ -4,9 +4,9 @@
 
 Licht is een essentieel aspect bij beeldvorming. Goede verlichting is daarom een vereiste bij elk beeldvormingssysteem. In dit practicum ga je aan de slag met een Daheng camera en Galaxy Viewer, de Daheng software om camerainstellingen aan te passen.
 
-**Hoort bij:** [Reader LU1](lu1_reader.md), hoofdstuk 2 *Belichting in machine vision*.
+**Hoort bij:** [Reader LU1](../reader/index.md), hoofdstuk 2 *Belichting in machine vision*.
 
-**Logboek:** houd je metingen, observaties en antwoorden bij in het [logboek practicum LU1](lu1_practicum_opdrachten.md#logboek).
+**Logboek:** houd je metingen, observaties en antwoorden bij in het [logboek practicum LU1](index.md#logboek).
 
 **Tijd:** 75 minuten effectief: opstelling en camera-instellingen 10, opdracht 1 15, opdracht 2 15, opdracht 3 10, opdracht 4 10, opdracht 5 met eindopdracht 15.
 
@@ -235,7 +235,7 @@ Leg voorwerpen op verschillende achtergronden. Bijvoorbeeld:
 
 Gebruik de kleurencirkel.
 
-<img src="../images/lu1_practicum/kleurencirkel.png" width="250px" alt="Kleurencirkel met complementaire kleuren"/>
+<img src="images/kleurencirkel.png" width="250px" alt="Kleurencirkel met complementaire kleuren"/>
 
 *Figuur: kleurencirkel met complementaire kleuren*
 

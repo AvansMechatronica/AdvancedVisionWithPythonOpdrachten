@@ -5,9 +5,9 @@
 **Software:** Daheng Galaxy Viewer  
 **Hardware:** Daheng-camera, lens met instelbaar diafragma, statief, testobject, constante verlichting
 
-**Hoort bij:** [Reader LU1](lu1_reader.md), hoofdstuk 3 *Waarom een lens gebruiken* en hoofdstuk 4 *Hoe werkt een digitale camera*.
+**Hoort bij:** [Reader LU1](../reader/index.md), hoofdstuk 3 *Waarom een lens gebruiken* en hoofdstuk 4 *Hoe werkt een digitale camera*.
 
-**Logboek:** houd je metingen, observaties en antwoorden bij in het [logboek practicum LU1](lu1_practicum_opdrachten.md#logboek). Alle meettabellen hieronder staan ook in het logboek.
+**Logboek:** houd je metingen, observaties en antwoorden bij in het [logboek practicum LU1](index.md#logboek). Alle meettabellen hieronder staan ook in het logboek.
 
 ## Leerdoelen
 

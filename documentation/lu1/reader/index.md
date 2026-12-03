@@ -5,9 +5,9 @@ Deze reader hoort bij leeruitkomst 1. De hoofdstukken volgen de volgorde van de 
 ```{toctree}
 :maxdepth: 2
 
-lu1_reader/lu1_reader_1_inleiding.md
-lu1_reader/lu1_reader_2_belichting.md
-lu1_reader/lu1_reader_3_lens.md
-lu1_reader/lu1_reader_4_camera.md
-lu1_reader/lu1_reader_5_selectie.md
+1_inleiding.md
+2_belichting.md
+3_lens.md
+4_camera.md
+5_selectie.md
 ```
