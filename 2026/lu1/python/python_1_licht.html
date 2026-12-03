@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python 1: Licht en breking &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Rekentool brandpuntsafstand" href="brandpuntsafstand.html" />
+    <link rel="prev" title="Python-opdrachten LU1" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reader/index.html">Reader LU1: optica in een vision-systeem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Python-opdrachten LU1</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Python 1: Licht en breking</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht-1-je-eerste-programma-in-vs-code">Opdracht 1: Je eerste programma in VS Code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht-2-hoe-snel-gaat-licht-in-glas">Opdracht 2: Hoe snel gaat licht in glas?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht-3-de-gebruiker-kiest-het-materiaal">Opdracht 3: De gebruiker kiest het materiaal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht-4-de-wet-van-snellius">Opdracht 4: De wet van Snellius</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht-5-uitdaging-dispersie">Opdracht 5 (uitdaging): Dispersie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#uitwerkingen">Uitwerkingen</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="brandpuntsafstand.html">Rekentool brandpuntsafstand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="brandpuntsafstand_extended.html">Rekentool brandpuntsafstand 2.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="optica_rekentool.html">Rekentool optica</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Python-opdrachten LU1</a></li>
+      <li class="breadcrumb-item active">Python 1: Licht en breking</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/python/python_1_licht.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="python-1-licht-en-breking">
+<h1>Python 1: Licht en breking<a class="headerlink" href="#python-1-licht-en-breking" title="Link to this heading"></a></h1>
+<p>Bij deze opdrachten hoort de presentatie <strong>Python 1 - Introductie Python</strong>. Je rekent met Python aan licht en breking uit hoofdstuk 2 van de reader (<em>Belichting in Machine Vision</em>). Je begint in de les en maakt de opdrachten in je eigen tijd af. Ze worden niet afgetekend: bij elke opdracht staat een <strong>controlewaarde</strong>, zodat je zelf kunt zien of je uitkomst klopt.</p>
+<p>Je leert in deze opdrachten:</p>
+<ul class="simple">
+<li><p>een Python-programma maken en starten in Visual Studio Code</p></li>
+<li><p>tekst en getallen afdrukken met <code class="docutils literal notranslate"><span class="pre">print()</span></code> en f-strings</p></li>
+<li><p>rekenen met variabelen</p></li>
+<li><p>invoer vragen met <code class="docutils literal notranslate"><span class="pre">input()</span></code> en omzetten naar een getal met <code class="docutils literal notranslate"><span class="pre">float()</span></code></p></li>
+<li><p>functies uit de bibliotheek <code class="docutils literal notranslate"><span class="pre">math</span></code> gebruiken</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>Heb je Python en Visual Studio Code nog niet geïnstalleerd? Volg dan eerst <a class="reference internal" href="../../algemeen/installatie_visual_code_python.html"><span class="std std-doc">Installatie Python en Visual Code</span></a> en <a class="reference internal" href="../../algemeen/voorbereidingen.html"><span class="std std-doc">Voorbereidingen</span></a>.</p>
+</div>
+<section id="opdracht-1-je-eerste-programma-in-vs-code">
+<h2>Opdracht 1: Je eerste programma in VS Code<a class="headerlink" href="#opdracht-1-je-eerste-programma-in-vs-code" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Maak een map <code class="docutils literal notranslate"><span class="pre">python_1</span></code> in je projectmap en open die in VS Code (<em>File &gt; Open Folder</em>).</p></li>
+<li><p>Kies rechtsonder de Python-omgeving <code class="docutils literal notranslate"><span class="pre">.venv</span></code> (Python 3.12).</p></li>
+<li><p>Maak een nieuw bestand <code class="docutils literal notranslate"><span class="pre">opdracht_1.py</span></code> en typ:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hallo, ik ben klaar voor Advanced Vision!&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Python rekent ook:&quot;</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Start het programma met de <strong>Run</strong>-knop rechtsboven of met <code class="docutils literal notranslate"><span class="pre">Ctrl</span> <span class="pre">+</span> <span class="pre">F5</span></code>.</p></li>
+</ol>
+<p><strong>Controle:</strong> in de terminal onderin staat <code class="docutils literal notranslate"><span class="pre">Python</span> <span class="pre">rekent</span> <span class="pre">ook:</span> <span class="pre">14</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Maak expres een fout: haal een aanhalingsteken weg en start opnieuw. Lees de foutmelding. Op welke regel zit de fout volgens Python?</p>
+</div>
+</section>
+<section id="opdracht-2-hoe-snel-gaat-licht-in-glas">
+<h2>Opdracht 2: Hoe snel gaat licht in glas?<a class="headerlink" href="#opdracht-2-hoe-snel-gaat-licht-in-glas" title="Link to this heading"></a></h2>
+<p>In de reader staat de brekingsindex:</p>
+<div class="math notranslate nohighlight">
+\[n = \frac{c}{v}\]</div>
+<p>met <span class="math notranslate nohighlight">\(c\)</span> de lichtsnelheid in vacuüm (299 792 km/s) en <span class="math notranslate nohighlight">\(v\)</span> de lichtsnelheid in het materiaal. Draai je de formule om, dan krijg je <span class="math notranslate nohighlight">\(v = c / n\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Maak <code class="docutils literal notranslate"><span class="pre">opdracht_2.py</span></code>. Zet de lichtsnelheid in een variabele <code class="docutils literal notranslate"><span class="pre">c</span></code>.</p></li>
+<li><p>Maak variabelen voor de brekingsindex van water (1,33), acryl (1,49) en glas (1,50). Let op: Python gebruikt een <strong>punt</strong> als decimaalteken.</p></li>
+<li><p>Bereken voor elk materiaal de lichtsnelheid en druk die af met een f-string, afgerond op hele km/s:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Licht in glas: </span><span class="si">{</span><span class="n">v_glas</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> km/s&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Bereken ook hoeveel procent langzamer licht in glas gaat dan in vacuüm.</p></li>
+</ol>
+<p><strong>Controle:</strong> water 225 408 km/s, acryl 201 203 km/s, glas 199 861 km/s. In glas gaat licht 33,3% langzamer.</p>
+</section>
+<section id="opdracht-3-de-gebruiker-kiest-het-materiaal">
+<h2>Opdracht 3: De gebruiker kiest het materiaal<a class="headerlink" href="#opdracht-3-de-gebruiker-kiest-het-materiaal" title="Link to this heading"></a></h2>
+<p>Een programma wordt pas handig als de gebruiker zelf getallen kan invoeren.</p>
+<ol class="arabic simple">
+<li><p>Maak <code class="docutils literal notranslate"><span class="pre">opdracht_3.py</span></code>. Vraag met <code class="docutils literal notranslate"><span class="pre">input()</span></code> de naam van het materiaal.</p></li>
+<li><p>Vraag de brekingsindex. <code class="docutils literal notranslate"><span class="pre">input()</span></code> geeft altijd <strong>tekst</strong> terug; maak er met <code class="docutils literal notranslate"><span class="pre">float()</span></code> een getal van.</p></li>
+<li><p>Druk de lichtsnelheid af, met de naam van het materiaal in de zin.</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">n</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Brekingsindex: &quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+<p><strong>Controle:</strong> invoer <code class="docutils literal notranslate"><span class="pre">glas</span></code> en <code class="docutils literal notranslate"><span class="pre">1.5</span></code> geeft <code class="docutils literal notranslate"><span class="pre">In</span> <span class="pre">glas</span> <span class="pre">gaat</span> <span class="pre">licht</span> <span class="pre">199861</span> <span class="pre">km/s</span></code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Wat gebeurt er als je <code class="docutils literal notranslate"><span class="pre">1,5</span></code> typt in plaats van <code class="docutils literal notranslate"><span class="pre">1.5</span></code>? Lees de foutmelding: welk woord in de melding vertelt wat er mis is?</p>
+</div>
+</section>
+<section id="opdracht-4-de-wet-van-snellius">
+<h2>Opdracht 4: De wet van Snellius<a class="headerlink" href="#opdracht-4-de-wet-van-snellius" title="Link to this heading"></a></h2>
+<p>Valt licht schuin op een grensvlak, dan buigt het af. De reader geeft de wet van Snellius:</p>
+<div class="math notranslate nohighlight">
+\[n_1 \sin(\theta_1) = n_2 \sin(\theta_2)\]</div>
+<p>Omgeschreven naar de brekingshoek:</p>
+<div class="math notranslate nohighlight">
+\[\theta_2 = \arcsin\left(\frac{n_1 \sin(\theta_1)}{n_2}\right)\]</div>
+<ol class="arabic simple">
+<li><p>Maak <code class="docutils literal notranslate"><span class="pre">opdracht_4.py</span></code> en zet bovenaan <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">math</span></code>.</p></li>
+<li><p>Vraag <span class="math notranslate nohighlight">\(n_1\)</span>, <span class="math notranslate nohighlight">\(n_2\)</span> en de invalshoek in graden.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">math.sin()</span></code> en <code class="docutils literal notranslate"><span class="pre">math.asin()</span></code> rekenen in <strong>radialen</strong>. Zet de hoek om met <code class="docutils literal notranslate"><span class="pre">math.radians()</span></code> en het antwoord terug met <code class="docutils literal notranslate"><span class="pre">math.degrees()</span></code>.</p></li>
+<li><p>Druk de brekingshoek af, afgerond op één decimaal.</p></li>
+</ol>
+<p><strong>Controle:</strong> van lucht (<span class="math notranslate nohighlight">\(n_1\)</span> = 1,0) naar glas (<span class="math notranslate nohighlight">\(n_2\)</span> = 1,5) met een invalshoek van 30° geeft een brekingshoek van 19,5°.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Probeer ook eens de andere kant op: van glas (1,5) naar lucht (1,0) met een invalshoek van 50°. Je krijgt een foutmelding. Kun je met de formule verklaren waarom? Hoe je een programma zelf zulke gevallen laat afvangen, leer je in Python 2.</p>
+</div>
+</section>
+<section id="opdracht-5-uitdaging-dispersie">
+<h2>Opdracht 5 (uitdaging): Dispersie<a class="headerlink" href="#opdracht-5-uitdaging-dispersie" title="Link to this heading"></a></h2>
+<p>De brekingsindex hangt af van de golflengte. In glas is <span class="math notranslate nohighlight">\(n\)</span> voor blauw licht ongeveer 1,53 en voor rood licht ongeveer 1,51. Daardoor wordt wit licht in een prisma uitgesplitst in kleuren, en hebben lenzen een iets ander brandpunt voor elke kleur (chromatische aberratie, reader H3).</p>
+<ol class="arabic simple">
+<li><p>Bereken voor een invalshoek van 30° (vanuit lucht) de brekingshoek voor blauw en voor rood licht.</p></li>
+<li><p>Druk beide hoeken en het verschil af, afgerond op twee decimalen.</p></li>
+<li><p>Verander de invalshoek naar 60°. Wordt het verschil groter of kleiner?</p></li>
+</ol>
+<p><strong>Controle:</strong> bij 30° is blauw 19,07° en rood 19,34°; het verschil is 0,26°.</p>
+</section>
+<section id="uitwerkingen">
+<h2>Uitwerkingen<a class="headerlink" href="#uitwerkingen" title="Link to this heading"></a></h2>
+<p>De uitwerkingen staan in de repository in <code class="docutils literal notranslate"><span class="pre">Workspace/LU1/oplossingen/python_1</span></code>. Kijk er pas in als je zelf een werkende versie hebt, of als je echt vastzit.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="index.html" class="btn btn-neutral float-left" title="Python-opdrachten LU1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="brandpuntsafstand.html" class="btn btn-neutral float-right" title="Rekentool brandpuntsafstand" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

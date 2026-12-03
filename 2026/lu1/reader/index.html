@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader LU1: optica in een vision-systeem &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="1. Machine vision: inleiding" href="1_inleiding.html" />
+    <link rel="prev" title="Overzicht LU1" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Reader LU1: optica in een vision-systeem</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Reader LU1: optica in een vision-systeem</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/index.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="reader-lu1-optica-in-een-vision-systeem">
+<h1>Reader LU1: optica in een vision-systeem<a class="headerlink" href="#reader-lu1-optica-in-een-vision-systeem" title="Link to this heading"></a></h1>
+<p>Deze reader hoort bij leeruitkomst 1. De hoofdstukken volgen de volgorde van de lessen: eerst het vision-systeem als geheel, dan belichting, de lens, de camera en tot slot het kiezen van een passende camera en lens.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html#inleiding">Inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html#machine-vision-systeem">Machine vision systeem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html#ai-in-machine-vision">AI in Machine Vision</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html#basisbegrip-van-licht-en-zijn-eigenschappen">Basisbegrip van licht en zijn eigenschappen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html#belichting-van-objecten">Belichting van objecten</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html#pinholecamera-en-geometrische-beeldvorming">Pinhole‑camera en geometrische beeldvorming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html#de-ideale-lens">De ideale lens</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html#werkelijke-lenzen-aberraties-diafragma-en-beeldcirkel">Werkelijke Lenzen-Aberraties, diafragma en beeldcirkel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html#scherpstelring-en-tussenringen-spacers">Scherpstelring en tussenringen (spacers)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html#oefenopgaven-algemeen">Oefenopgaven algemeen</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#procesbeschrijving">Procesbeschrijving</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#werkingsprincipe-sensoren">Werkingsprincipe sensoren</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#sensorafmetingen-en-sensorresolutie">Sensorafmetingen en sensorresolutie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#monochroom-vs-kleur">Monochroom vs. kleur</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#belichtingstijd-shutters-en-pixel-binning">Belichtingstijd, shutters en pixel binning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html#interfaces-mechanisch-data-en-data-overdracht">Interfaces: mechanisch, data en data-overdracht</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html#systematische-aanpak">Systematische aanpak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html#samenvatting-van-de-werkwijze">Samenvatting van de werkwijze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html#concreet-rekenvoorbeeld-van-a-tot-z">Concreet rekenvoorbeeld (van A tot Z)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html#oefenopgaven">Oefenopgaven</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html#uitwerkingen">Uitwerkingen</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Overzicht LU1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="1_inleiding.html" class="btn btn-neutral float-right" title="1. Machine vision: inleiding" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

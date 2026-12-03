@@ -1,0 +1,474 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practicum Camera en lens &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Python-opdrachten LU1" href="../python/index.html" />
+    <link rel="prev" title="Practicum Licht" href="licht.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reader/index.html">Reader LU1: optica in een vision-systeem</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Practicum opdrachten LU1</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#logboek">Logboek</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#de-practica">De practica</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="licht.html">Practicum Licht</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Practicum Camera en lens</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#leerdoelen">Leerdoelen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#voorbereiding-5-minuten">Voorbereiding (5 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-1-sluitertijd-versus-helderheid-15-minuten">Opdracht 1: Sluitertijd versus helderheid (15 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-2-f-stop-en-de-omgekeerde-kwadratenwet-15-minuten">Opdracht 2: f-stop en de omgekeerde kwadratenwet (15 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-3-verifieren-van-de-omgekeerde-kwadratenwet-15-minuten">Opdracht 3: Verifiëren van de omgekeerde kwadratenwet (15 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-4-sluitertijd-versus-gain-15-minuten">Opdracht 4: Sluitertijd versus gain (15 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-5-white-balance-extra-10-minuten">Opdracht 5: White balance (extra, 10 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eindopdracht-10-minuten">Eindopdracht (10 minuten)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Practicum opdrachten LU1</a></li>
+      <li class="breadcrumb-item active">Practicum Camera en lens</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/practicum/camera_lens.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="practicum-camera-en-lens">
+<h1>Practicum Camera en lens<a class="headerlink" href="#practicum-camera-en-lens" title="Link to this heading"></a></h1>
+<p><strong>Onderwerp:</strong> belichting en lensinstellingen<br />
+<strong>Duur:</strong> 90 minuten, waarvan 75 minuten effectief: voorbereiding 5, opdracht 1 tot en met 4 elk 15, eindopdracht 10. Opdracht 5 is extra.<br />
+<strong>Software:</strong> Daheng Galaxy Viewer<br />
+<strong>Hardware:</strong> Daheng-camera, lens met instelbaar diafragma, statief, testobject, constante verlichting</p>
+<p><strong>Hoort bij:</strong> <a class="reference internal" href="../reader/index.html"><span class="std std-doc">Reader LU1</span></a>, hoofdstuk 3 <em>Waarom een lens gebruiken</em> en hoofdstuk 4 <em>Hoe werkt een digitale camera</em>.</p>
+<p><strong>Logboek:</strong> houd je metingen, observaties en antwoorden bij in het <a class="reference internal" href="index.html#logboek"><span class="std std-ref">logboek practicum LU1</span></a>. Alle meettabellen hieronder staan ook in het logboek.</p>
+<section id="leerdoelen">
+<h2>Leerdoelen<a class="headerlink" href="#leerdoelen" title="Link to this heading"></a></h2>
+<p>Na afloop kun je:</p>
+<ol class="arabic simple">
+<li><p>de invloed van sluitertijd op helderheid en bewegingsonscherpte verklaren;</p></li>
+<li><p>de invloed van f-stop op lichtopbrengst beschrijven;</p></li>
+<li><p>de omgekeerde kwadratenwet experimenteel verifiëren;</p></li>
+<li><p>het verschil uitleggen tussen belichting via sluitertijd en via gain;</p></li>
+<li><p>de werking van white balance onderzoeken;</p></li>
+<li><p>de samenhang tussen lensinstellingen en beeldkwaliteit beoordelen.</p></li>
+</ol>
+</section>
+<section id="voorbereiding-5-minuten">
+<h2>Voorbereiding (5 minuten)<a class="headerlink" href="#voorbereiding-5-minuten" title="Link to this heading"></a></h2>
+<p><strong>Opstelling</strong></p>
+<ul class="simple">
+<li><p>Daheng camera op statief</p></li>
+<li><p>Object op vaste afstand (bijvoorbeeld een geprinte Siemens-ster of tekstblad)</p></li>
+<li><p>Continue LED-verlichting</p></li>
+<li><p>Galaxy Viewer opgestart</p></li>
+</ul>
+<p><strong>Startinstellingen</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Instelling</p></th>
+<th class="head"><p>Exposure</p></th>
+<th class="head"><p>Gain</p></th>
+<th class="head"><p>White balance</p></th>
+<th class="head"><p>Gamma</p></th>
+<th class="head"><p>Lens focus</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Waarde</p></td>
+<td><p>Auto off</p></td>
+<td><p>0 dB</p></td>
+<td><p>Auto off</p></td>
+<td><p>Standaard</p></td>
+<td><p>Vast ingesteld</p></td>
+</tr>
+</tbody>
+</table>
+<p>Noteer alle instellingen in een meettabel in je logboek.</p>
+</section>
+<section id="opdracht-1-sluitertijd-versus-helderheid-15-minuten">
+<h2>Opdracht 1: Sluitertijd versus helderheid (15 minuten)<a class="headerlink" href="#opdracht-1-sluitertijd-versus-helderheid-15-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> ontdekken dat de sensor meer licht verzamelt wanneer de sluitertijd wordt verhoogd.</p>
+<p><strong>Instellingen</strong></p>
+<ul class="simple">
+<li><p>Diafragma constant, bijv. f/5,6</p></li>
+<li><p>Gain = 0 dB</p></li>
+</ul>
+<p><strong>Meetreeks</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Sluitertijd</p></th>
+<th class="head"><p>500 µs</p></th>
+<th class="head"><p>1 ms</p></th>
+<th class="head"><p>2 ms</p></th>
+<th class="head"><p>4 ms</p></th>
+<th class="head"><p>8 ms</p></th>
+<th class="head"><p>16 ms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rode pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Groene pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Blauwe pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opdracht.</strong> Maak voor iedere sluitertijd een opname en sla deze op. Zorg voor een bestandsnaam met daarin de sluitertijd, zodat je de opname later kunt gebruiken. Open de gemaakte beelden met het programma Paint, selecteer in het beeld een vaste pixellocatie, bepaal voor deze pixel de RGB-waarde en noteer deze in de tabel.</p>
+<p><strong>Vragen</strong></p>
+<ol class="arabic simple">
+<li><p>Wat gebeurt er met de helderheid? Vergelijk hiervoor twee gemaakte opnames.</p></li>
+<li><p>Verdubbelt de helderheid ongeveer wanneer de sluitertijd wordt verdubbeld?</p></li>
+<li><p>Welke instelling geeft overbelichting?</p></li>
+<li><p>Om bewegingsonscherpte te voorkomen wordt de sluitertijd op bijvoorbeeld 10 microseconden (µs) gezet.</p>
+<ol class="arabic simple">
+<li><p>Wat is het effect op de beeldintensiteit?</p></li>
+<li><p>Hoe kan met verlichting de beeldintensiteit worden verbeterd?</p></li>
+</ol>
+</li>
+</ol>
+</section>
+<section id="opdracht-2-f-stop-en-de-omgekeerde-kwadratenwet-15-minuten">
+<h2>Opdracht 2: f-stop en de omgekeerde kwadratenwet (15 minuten)<a class="headerlink" href="#opdracht-2-f-stop-en-de-omgekeerde-kwadratenwet-15-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> ontdekken dat de lichtdoorlaat van een lens niet lineair verandert.</p>
+<p><strong>Theorie.</strong> Voor een lens geldt:</p>
+<div class="math notranslate nohighlight">
+\[L \propto \frac{1}{N^{2}}\]</div>
+<p>waarbij:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(L\)</span> = hoeveelheid licht</p></li>
+<li><p><span class="math notranslate nohighlight">\(N\)</span> = f-stop</p></li>
+</ul>
+<p><strong>Meetreeks en meetwaarde</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>f-stop</p></th>
+<th class="head"><p>2,8</p></th>
+<th class="head"><p>4</p></th>
+<th class="head"><p>5,6</p></th>
+<th class="head"><p>8</p></th>
+<th class="head"><p>11</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rode pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Groene pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Blauwe pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opdracht.</strong> Voor deze opdracht blijft de sluitertijd constant. Maak voor iedere f-stop-waarde een opname en sla deze op. Zorg voor een bestandsnaam met daarin de f-stop-waarde, zodat je de opname later kunt gebruiken. Open de gemaakte beelden met Paint, selecteer in het beeld een vaste pixellocatie, bepaal voor deze pixel de RGB-waarde en noteer deze in de tabel.</p>
+<p><strong>Vragen</strong></p>
+<ol class="arabic simple">
+<li><p>Hoeveel licht verlies je bij één f-stop-stap?</p></li>
+<li><p>Is de relatie lineair?</p></li>
+<li><p>Waarom moet de sluitertijd worden aangepast wanneer het f-getal stijgt?</p></li>
+</ol>
+</section>
+<section id="opdracht-3-verifieren-van-de-omgekeerde-kwadratenwet-15-minuten">
+<h2>Opdracht 3: Verifiëren van de omgekeerde kwadratenwet (15 minuten)<a class="headerlink" href="#opdracht-3-verifieren-van-de-omgekeerde-kwadratenwet-15-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> leren dat lichtsterkte afneemt met het kwadraat van de afstand.</p>
+<p><strong>Opstelling.</strong> Plaats de lamp op verschillende afstanden van het object. De camera-instellingen blijven gelijk.</p>
+<p><strong>Meetreeks en meetwaarde</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Verlichtingsafstand</p></th>
+<th class="head"><p>20 cm</p></th>
+<th class="head"><p>40 cm</p></th>
+<th class="head"><p>60 cm</p></th>
+<th class="head"><p>80 cm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rode pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Groene pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Blauwe pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Helderheidswaarde (R+G+B)/3</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opdracht.</strong> Voor deze opdracht blijven de sluitertijd en de f-stop constant. Maak voor iedere verlichtingsafstand een opname en sla deze op. Zorg voor een bestandsnaam met daarin de afstand, zodat je de opname later kunt gebruiken. Open de gemaakte beelden met Paint, selecteer in het beeld een vaste pixellocatie, bepaal voor deze pixel de RGB-waarde en noteer deze in de tabel. Bereken ook de helderheidswaarde op de pixellocatie door de rood-, groen- en blauwwaarde op te tellen en door 3 te delen, en noteer deze waarde in de tabel.</p>
+<p><strong>Theorie.</strong> Bij de omgekeerde kwadratenwet geldt:</p>
+<div class="math notranslate nohighlight">
+\[E \propto \frac{1}{r^{2}}\]</div>
+<p>of expliciet voor verlichting:</p>
+<div class="math notranslate nohighlight">
+\[E = \frac{I}{r^{2}}\]</div>
+<p>waarbij:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(E\)</span> = verlichtingssterkte (illuminance), uitgedrukt in lux (lx);</p></li>
+<li><p><span class="math notranslate nohighlight">\(r\)</span> = afstand tussen de lichtbron en het verlichte oppervlak, uitgedrukt in meter (m);</p></li>
+<li><p><span class="math notranslate nohighlight">\(I\)</span> = lichtsterkte van de lichtbron, uitgedrukt in candela (cd).</p></li>
+</ul>
+<p><strong>Vragen.</strong> Gebruik voor de lichtsterkte <span class="math notranslate nohighlight">\(I\)</span> de berekende helderheidswaarde van de eerste opname.</p>
+<ol class="arabic simple">
+<li><p>Wat gebeurt er met de helderheid als de afstand verdubbelt?</p></li>
+<li><p>Komt dit overeen met de theorie?</p></li>
+<li><p>Welke invloed heeft dit op camera-opstellingen in de industrie?</p></li>
+</ol>
+</section>
+<section id="opdracht-4-sluitertijd-versus-gain-15-minuten">
+<h2>Opdracht 4: Sluitertijd versus gain (15 minuten)<a class="headerlink" href="#opdracht-4-sluitertijd-versus-gain-15-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> ontdekken dat beide instellingen een helderder beeld geven, maar niet dezelfde beeldkwaliteit leveren.</p>
+<p><strong>Opdracht.</strong> Stel de camera in op Gain = 0 dB en sluitertijd = 10 ms. Stel de f-stop en focus zo in dat er een goed beeld ontstaat, maak een opname en sla deze op met de bestandsnaam <code class="docutils literal notranslate"><span class="pre">Gain_0_sluitertijd_10ms</span></code>. Zet nu de sluitertijd op 2 ms. Maak voor iedere gain-waarde een opname en sla deze op. Zorg voor een bestandsnaam met daarin de gain- en sluiterwaarde, zodat je de opname later kunt gebruiken. Open de gemaakte beelden met Paint, selecteer in het beeld een vaste pixellocatie, bepaal voor deze pixel de RGB-waarde en noteer deze in de tabel. Bereken ook de helderheidswaarde (R+G+B)/3 en noteer deze in de tabel.</p>
+<p><strong>Meetreeks en meetwaarde</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Gain-waarde</p></th>
+<th class="head"><p>0 dB</p></th>
+<th class="head"><p>6 dB</p></th>
+<th class="head"><p>12 dB</p></th>
+<th class="head"><p>18 dB</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rode pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Groene pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Blauwe pixelwaarde</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Helderheidswaarde (R+G+B)/3</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Vragen</strong></p>
+<ol class="arabic simple">
+<li><p>Welke beelden hebben meer ruis?</p></li>
+<li><p>Welke instelling geeft de beste beeldkwaliteit?</p></li>
+<li><p>Waarom wordt gain in machine vision vaak zo laag mogelijk gehouden?</p></li>
+</ol>
+</section>
+<section id="opdracht-5-white-balance-extra-10-minuten">
+<h2>Opdracht 5: White balance (extra, 10 minuten)<a class="headerlink" href="#opdracht-5-white-balance-extra-10-minuten" title="Link to this heading"></a></h2>
+<p>White balance heb je ook in het practicum Licht onderzocht. Doe deze opdracht als je tijd over hebt.</p>
+<p><strong>Leerdoel:</strong> ontdekken dat kleur niet alleen van het object afhangt, maar ook van de lichtbron.</p>
+<p><strong>Werkwijze.</strong> Fotografeer een wit vel papier onder:</p>
+<ul class="simple">
+<li><p>daglicht</p></li>
+<li><p>LED-verlichting</p></li>
+<li><p>smartphone-zaklamp</p></li>
+<li><p><em>Situatie A:</em> white balance uit.</p></li>
+<li><p><em>Situatie B:</em> auto white balance aan.</p></li>
+</ul>
+<p><strong>Vragen</strong></p>
+<ol class="arabic simple">
+<li><p>Welke kleurzweem ontstaat?</p></li>
+<li><p>Welke instelling geeft het meest neutrale wit?</p></li>
+<li><p>Waarom is kleurkalibratie belangrijk voor inspectietoepassingen?</p></li>
+</ol>
+</section>
+<section id="eindopdracht-10-minuten">
+<h2>Eindopdracht (10 minuten)<a class="headerlink" href="#eindopdracht-10-minuten" title="Link to this heading"></a></h2>
+<p>Beantwoord de volgende vragen.</p>
+<p><strong>Situatie 1.</strong> Stel dat je een snel bewegend product op een transportband moet inspecteren. Welke instellingen kies je voor:</p>
+<ul class="simple">
+<li><p>sluitertijd,</p></li>
+<li><p>f-stop,</p></li>
+<li><p>gain,</p></li>
+<li><p>verlichting?</p></li>
+</ul>
+<p><strong>Situatie 2.</strong> Stel dat je een stilstaand product op een transportband moet inspecteren. Welke instellingen kies je voor:</p>
+<ul class="simple">
+<li><p>sluitertijd,</p></li>
+<li><p>f-stop,</p></li>
+<li><p>gain,</p></li>
+<li><p>verlichting?</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="licht.html" class="btn btn-neutral float-left" title="Practicum Licht" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../python/index.html" class="btn btn-neutral float-right" title="Python-opdrachten LU1" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

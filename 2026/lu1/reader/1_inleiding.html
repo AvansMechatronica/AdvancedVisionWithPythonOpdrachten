@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Machine vision: inleiding &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="2. Belichting in machine vision" href="2_belichting.html" />
+    <link rel="prev" title="Reader LU1: optica in een vision-systeem" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reader LU1: optica in een vision-systeem</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1. Machine vision: inleiding</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inleiding">Inleiding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#machine-vision-systeem">Machine vision systeem</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#vision-hardware">Vision hardware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vision-software-beeldverwerking">Vision software- Beeldverwerking</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ai-in-machine-vision">AI in Machine Vision</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reader LU1: optica in een vision-systeem</a></li>
+      <li class="breadcrumb-item active">1. Machine vision: inleiding</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/1_inleiding.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="machine-vision-inleiding">
+<h1>1. Machine vision: inleiding<a class="headerlink" href="#machine-vision-inleiding" title="Link to this heading"></a></h1>
+<section id="inleiding">
+<h2>Inleiding<a class="headerlink" href="#inleiding" title="Link to this heading"></a></h2>
+<p>Machine vision (ook wel industriële beeldverwerking genoemd) is een technologie waarmee computers visuele informatie uit beelden kunnen interpreteren en analyseren. Het wordt veel toegepast in industrieën zoals productie, logistiek en kwaliteitscontrole om processen te automatiseren, fouten te detecteren en efficiëntie te verhogen.</p>
+<p>Machine vision wordt veel gebruikt voor:</p>
+<ul class="simple">
+<li><p>Kwaliteitscontrole, bijvoorbeeld om defecten te detecteren op producten.</p></li>
+<li><p>Om objecten te lokaliseren en correct te positioneren voor robots.</p></li>
+<li><p>Barcodes, QR-codes en tekst (OCR) te lezen.</p></li>
+<li><p>Voor het detecteren van kleine defecten op oppervlakken (bijv. metaal of glas)</p></li>
+<li><p>..</p></li>
+</ul>
+<p>Voor elke toepassing zijn andere zaken van belang: men wil verschillende zaken detecteren/zien in verschillende belichtings- en omgevingssituaties.</p>
+<p>Om een werkende toepassing te krijgen zal men de juiste hardware moeten selecteren om goede beelden te krijgen. Als men deze beelden heeft, zal via software de juiste informatie uit deze beelden gehaald moeten worden.</p>
+<p>Hiervoor zijn veel algoritmes ontwikkeld en het is zaak om de/een juiste combinatie te vinden. Hierbij kan ook gebruik gemaakt worden van AI, wat steeds meer opkomt in dit vakgebied.</p>
+<p>In deze module zal stilgestaan worden bij hoe je hardware selecteert op basis van hetgeen je wilt detecteren. Daarna zal ingegaan worden op hoe je de gewenste informatie uit een beeld kunt verkrijgen met bestaande algoritmes. Uiteindelijk zal dit uitgebreid worden met de inzet van AI, wat ons ertoe brengt om deze module Advanced Vision te noemen.</p>
+</section>
+<section id="machine-vision-systeem">
+<h2>Machine vision systeem<a class="headerlink" href="#machine-vision-systeem" title="Link to this heading"></a></h2>
+<p>Een machine vision systeem bestaat in de basis uit vier essentiële onderdelen:</p>
+<ul class="simple">
+<li><p>Belichting</p></li>
+<li><p>Lens (optiek)</p></li>
+<li><p>Camera/beeldsensor</p></li>
+<li><p>Beeldverwerking</p></li>
+</ul>
+<a class="reference internal image-reference" href="../../_images/inleiding_image1.png"><img alt="figuur" src="../../_images/inleiding_image1.png" style="width: 516px;" />
+</a>
+<p>Fig.1.: opbouw van een machine vision systeem</p>
+<p>Deze componenten werken nauw samen. De kwaliteit van het eindresultaat wordt bepaald door de zwakste schakel: een slecht gekozen belichting of lens kan zelfs met geavanceerde software geen goed resultaat opleveren. De eerste 3 blokken zijn in hardware, en zullen kort apart behandeld worden in een enkele paragraaf met sub paragrafen. De beeldverwerking is een software-implementatie en zal in een tweede paragraaf behandeld worden.</p>
+<section id="vision-hardware">
+<h3>Vision hardware<a class="headerlink" href="#vision-hardware" title="Link to this heading"></a></h3>
+<section id="belichting">
+<h4>Belichting<a class="headerlink" href="#belichting" title="Link to this heading"></a></h4>
+<p>Belichting is één van de belangrijkste onderdelen van een machine vision systeem. Het doel van belichting is om het object zo te verlichten dat relevante kenmerken (zoals randen, contrast of defecten) duidelijk zichtbaar worden.</p>
+<p>Het juiste type belichting kan:</p>
+<ul class="simple">
+<li><p>Reflecties verminderen of juist benutten</p></li>
+<li><p>Contrast verhogen</p></li>
+<li><p>Specifieke details zichtbaar maken (bijv. krassen of reliëf)</p></li>
+</ul>
+<p>Veelgebruikte vormen van belichting zijn:</p>
+<ul class="simple">
+<li><p>Directe belichting (front light)</p></li>
+<li><p>Donkerveldbelichting (dark field)</p></li>
+<li><p>Achtergrondverlichting (backlight)</p></li>
+<li><p>Diffuse belichting</p></li>
+</ul>
+<p>De optimale vorm van belichting hangt sterk samen met de toepassing. Deze vormen van belichting zullen dus aan de orde komen bij het onderdeel “belichting”.</p>
+<p>Een verkeerde belichting kan leiden tot ruis, slechte contrasten en onbetrouwbare detectie.</p>
+</section>
+<section id="lens-optiek">
+<h4>Lens (Optiek)<a class="headerlink" href="#lens-optiek" title="Link to this heading"></a></h4>
+<p>De lens bepaalt hoe het beeld op de sensor wordt geprojecteerd. Belangrijke eigenschappen van een lens zijn:</p>
+<ul class="simple">
+<li><p>Brandpuntsafstand (bepaalt gezichtsveld en vergroting)</p></li>
+<li><p>Scherpte en vervorming</p></li>
+<li><p>Lichtdoorlaat (diafragma)</p></li>
+</ul>
+<p>De keuze van de juiste lens is essentieel om:</p>
+<ul class="simple">
+<li><p>Het gewenste gebied volledig in beeld te krijgen</p></li>
+<li><p>Vervorming te minimaliseren</p></li>
+<li><p>Voldoende detail (resolutie) te verkrijgen</p></li>
+</ul>
+<p>Een verkeerde lens kan leiden tot onscherpe beelden, perspectiefvervorming of onvoldoende detail voor analyse.</p>
+</section>
+<section id="camera-beeldsensor">
+<h4>Camera/Beeldsensor<a class="headerlink" href="#camera-beeldsensor" title="Link to this heading"></a></h4>
+<p>De camera zet het optische beeld om in digitale data. De beeldsensor (bijvoorbeeld CMOS of CCD) bepaalt onder andere:</p>
+<ul class="simple">
+<li><p>Resolutie (aantal pixels)</p></li>
+<li><p>Gevoeligheid voor licht</p></li>
+<li><p>Snelheid (frames per seconde)</p></li>
+</ul>
+<p>Belangrijke keuzes hierbij zijn:</p>
+<ul class="simple">
+<li><p>Resolutie passend bij de toepassing (bijv. kleine defecten detecteren)</p></li>
+<li><p>Kleur of monochroom</p></li>
+<li><p>Sluitertijd (voor bewegende objecten)</p></li>
+</ul>
+<p>Een onvoldoende geschikte camera kan details missen of bewegingsonscherpte veroorzaken.</p>
+</section>
+<section id="afstemming-van-onderdelen">
+<h4>Afstemming van onderdelen<a class="headerlink" href="#afstemming-van-onderdelen" title="Link to this heading"></a></h4>
+<p>Het is niet echt mogelijk om de onderdelen los van elkaar te kiezen. De keuze van de sensor heeft invloed op de eisen die aan de lens gesteld moeten worden en omgekeerd. Belichting valt ook niet los te zien van sensor- en lenskeuze. Daarom zal een systematische aanpak gehanteerd worden om tot de juiste combinatie te komen.</p>
+</section>
+</section>
+<section id="vision-software-beeldverwerking">
+<h3>Vision software- Beeldverwerking<a class="headerlink" href="#vision-software-beeldverwerking" title="Link to this heading"></a></h3>
+<p>Beeldverwerking is het “brein” van het systeem. Hier worden algoritmes toegepast om informatie uit het beeld te halen, zoals:</p>
+<ul class="simple">
+<li><p>Randdetectie</p></li>
+<li><p>Objectherkenning</p></li>
+<li><p>Metingen (lengte, diameter, positie)</p></li>
+<li><p>Foutdetectie (bijv. krassen of ontbrekende onderdelen)</p></li>
+</ul>
+<p>De beeldverwerking bepaalt uiteindelijk:</p>
+<ul class="simple">
+<li><p>Of een product goed of fout is</p></li>
+<li><p>Waar een object zich bevindt</p></li>
+<li><p>Welke actie moet worden uitgevoerd</p></li>
+</ul>
+<p>Zonder goede beeldverwerking heeft zelfs een perfect beeld weinig waarde.</p>
+</section>
+</section>
+<section id="ai-in-machine-vision">
+<h2>AI in Machine Vision<a class="headerlink" href="#ai-in-machine-vision" title="Link to this heading"></a></h2>
+<p>Waar traditionele machine vision werkt met vaste regels en algoritmes, maakt kunstmatige intelligentie (AI) het mogelijk om systemen flexibeler te maken. Hoewel het hier uiteraard om software gaat, behandelen we dit toch even separaat.</p>
+<p>Het wordt o.a. gebruikt voor:</p>
+<ul class="simple">
+<li><p>Foutdetectie</p></li>
+<li><p>Objectherkenning en classificatie</p></li>
+<li><p>Optical Character Recognition</p></li>
+<li><p>Vision-guided robotics</p></li>
+</ul>
+<p>AI vervangt of ondersteunt de klassieke vison algoritmes.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="index.html" class="btn btn-neutral float-left" title="Reader LU1: optica in een vision-systeem" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="2_belichting.html" class="btn btn-neutral float-right" title="2. Belichting in machine vision" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

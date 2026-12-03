@@ -1,0 +1,5 @@
+/* Tabellen laten afbreken in plaats van horizontaal scrollen */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}

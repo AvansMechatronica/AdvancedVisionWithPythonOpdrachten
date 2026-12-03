@@ -1,0 +1,453 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Waarom een lens gebruiken &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="4. Hoe werkt een digitale camera" href="4_camera.html" />
+    <link rel="prev" title="2. Belichting in machine vision" href="2_belichting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reader LU1: optica in een vision-systeem</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3. Waarom een lens gebruiken</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pinholecamera-en-geometrische-beeldvorming">Pinhole‑camera en geometrische beeldvorming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#de-ideale-lens">De ideale lens</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#lenswerking">Lenswerking</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#breking-en-brandpunt">Breking en brandpunt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ideale-lens-en-lensrekenen">Ideale lens en lensrekenen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rekenvoorbeeld">Rekenvoorbeeld</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oefenopgaven-ideale-lens">Oefenopgaven ideale lens</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#werkelijke-lenzen-aberraties-diafragma-en-beeldcirkel">Werkelijke Lenzen-Aberraties, diafragma en beeldcirkel</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#diafragma-en-scherptediepte">Diafragma en scherptediepte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#diafragma-en-lichtsterkte-fgetal-f">Diafragma en lichtsterkte (f‑getal, f/#)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#beelcirkel-image-circle">Beelcirkel (Image-circle)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oefenopgaven-fgetal-en-scherptediepte">Oefenopgaven – f‑getal en scherptediepte</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#scherpstelring-en-tussenringen-spacers">Scherpstelring en tussenringen (spacers)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oefenopgaven-algemeen">Oefenopgaven algemeen</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reader LU1: optica in een vision-systeem</a></li>
+      <li class="breadcrumb-item active">3. Waarom een lens gebruiken</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/3_lens.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="waarom-een-lens-gebruiken">
+<h1>3. Waarom een lens gebruiken<a class="headerlink" href="#waarom-een-lens-gebruiken" title="Link to this heading"></a></h1>
+<p>Wat doet een lens en waarom gebruiken we die?<br />
+Om deze 2 vragen te beantwoorden, wordt eerst stilgestaan bij een camera die geen lens gebruikt, de pinhole camera, waarna ingegaan wordt op wat een les doet en waar je rekening mee moet houden bij het gebruik van een lens</p>
+<section id="pinholecamera-en-geometrische-beeldvorming">
+<h2>Pinhole‑camera en geometrische beeldvorming<a class="headerlink" href="#pinholecamera-en-geometrische-beeldvorming" title="Link to this heading"></a></h2>
+<p>Een pinhole‑camera bestaat uit een vlak met een kleine opening (pinhole) en een beeldvlak. Als een voorwerp zich voor de opening bevindt, dan zal het afgebeeld worden op het beeldvlak door lichtstralen die weerkaatst worden door het voorwerp. De lichtstralen bewegen volgens een rechte lijn. De pinhole buigt of focust het licht niet, maar de opening laat alleen maar een beperkt aantal lichtstralen het beeldvlak bereiken, namelijk diegene die vanaf het voorwerpspunt in een rechte lijn het beeldvlak kunnen raken. In figuur 1 is dit geïllustreerd. Links in figuur 1 staat een verticale blauwe lijn die het voorwerp voorstelt dat voor de camera staat. De rode verticale, onderbroken lijn is het vlak met de kleine opening, de groene verticale lijn is het beeldvlak.</p>
+<a class="reference internal image-reference" href="../../_images/lens_image1.png"><img alt="figuur" src="../../_images/lens_image1.png" style="width: 371px;" />
+</a>
+<p><strong>Fig.1: Geometrische beeldvorming met een pinhole</strong></p>
+<p>Elk voorwerpspunt wordt afgebeeld als een interval van beeldpunten (een beeldvlek). Het voorwerpspunt wordt dus uitgesmeerd over al deze beeldpunten, wat ervoor zorgt dat het beeld onscherp wordt. (In fig.1 : het bovenste voorwerpspunt wordt als een vlek afgebeeld in het beeldvlak, een vlek met een doorsnee die gegeven is door de afstand tussen de paarse en de blauwe lijn)</p>
+<p>Hoe kleiner het gat (de pinhole), hoe kleiner de beeldvlek waarover het voorwerpspunt uitgesmeerd wordt in het beeldvlak. Een kleinere pinhole zorgt dus voor een scherper beeld. Dit is het best in te zien door een extreme situatie te bekijken. Als de pinhole zeer klein wordt dan krijgen we de situatie van figuur 2.</p>
+<a class="reference internal image-reference" href="../../_images/lens_image2.png"><img alt="figuur" src="../../_images/lens_image2.png" style="width: 371px;" />
+</a>
+<p>Fig.2: <strong>Geometrische beeldvorming met een (oneindig) kleine pinhole</strong></p>
+<p>De bovenrand, het midden en de onderrand van de pinhole <strong>vallen praktisch samen</strong>.</p>
+<p>Voor elk voorwerpspunt blijft er <strong>effectief nog maar één rechte lichtstraal</strong> over die door de opening kan.</p>
+<p>Daardoor:</p>
+<ul class="simple">
+<li><p>levert elk voorwerpspunt <strong>nog maar één beeldpunt</strong> op;</p></li>
+<li><p>verdwijnen de beeldvlekken;</p></li>
+<li><p>wordt het beeld <strong>geometrisch scherp</strong>.</p></li>
+<li><p><strong>Maar de lichtintensiteit is dan natuurlijk zeer laag</strong></p></li>
+</ul>
+<p>Het gebruik van een pinhole stelt ons dus voor de keuze: <strong>of</strong> een beeld met lage lichtintensiteit <strong>of</strong> een beeld dat onscherp is.</p>
+</section>
+<section id="de-ideale-lens">
+<h2>De ideale lens<a class="headerlink" href="#de-ideale-lens" title="Link to this heading"></a></h2>
+<p>Een lens is een optisch hulpmiddel dat het probleem van onze pinhole camera kan opvangen. Met een lens is het mogelijk om scherpe afbeeldingen te krijgen met een goede lichtintensiteit en contrast.</p>
+<section id="lenswerking">
+<h3>Lenswerking<a class="headerlink" href="#lenswerking" title="Link to this heading"></a></h3>
+<p>Als licht zich voortplant door een materiaal dan heeft het een bepaalde snelheid. Deze snelheid is afhankelijk van het materiaal waarin de lichtstraal zich voortplant. Wanneer licht overgaat tussen materialen met verschillende brekingsindex <span class="math notranslate nohighlight">\(n\)</span>, verandert de voortplantingssnelheid van het licht. Dit veroorzaakt een richtingsverandering van de lichtstraal: <strong>lichtbreking (refractie)</strong>.</p>
+<p>Een lens maakt gebruik van breking aan twee gebogen oppervlakken om lichtstralen systematisch te sturen. Je kunt de lichtstralen zo bijsturen dat ze van elkaar afgaan, of juist naar elkaar toe afgeweken worden. In dat laatste geval spreken we van een convergerende lens, en dat is ook het type lens waar we in deze module mee te maken krijgen.</p>
+<p>Een afbeelding van een convergerende lens is hieronder weergegeven:</p>
+<a class="reference internal image-reference" href="../../_images/lens_image3.png"><img alt="figuur" src="../../_images/lens_image3.png" style="width: 230px;" />
+</a>
+<p>Fig.4: afbeelding van een lens</p>
+</section>
+<section id="breking-en-brandpunt">
+<h3>Breking en brandpunt<a class="headerlink" href="#breking-en-brandpunt" title="Link to this heading"></a></h3>
+<p>Een <strong>convergerende (convexe) lens</strong> is zo gevormd dat lichtstralen die evenwijdig aan de optische as en loodrecht op de lens invallen, na de lens door één vast punt lopen: het <strong>brandpunt</strong> <span class="math notranslate nohighlight">\(F\)</span>. De afstand van dit brandpunt tot de lens noemen we de brandpuntsafstand</p>
+<a class="reference internal image-reference" href="../../_images/lens_image4.png"><img alt="figuur" src="../../_images/lens_image4.png" style="width: 279px;" />
+</a>
+<p><strong>Figuur 5 – Evenwijdige stralen en het brandpunt</strong></p>
+</section>
+<section id="ideale-lens-en-lensrekenen">
+<h3>Ideale lens en lensrekenen<a class="headerlink" href="#ideale-lens-en-lensrekenen" title="Link to this heading"></a></h3>
+<p>Hoe werkt zo een lens nu en waardoor kunnen we hiermee een voorwerp scherp afbeelden op een beeldvlak? Hiervoor gaan we uit van een ideale lens.</p>
+<p>Een ideale lens heeft:</p>
+<ul class="simple">
+<li><p>geen dikte,</p></li>
+<li><p>geen aberraties (afwijkingen, komen we later op terug)</p></li>
+<li><p>alle stralen van één voorwerpspunt komen samen in één beeldpunt.</p></li>
+</ul>
+<p>Dit levert de volgende voorstelling op, waarbij:</p>
+<ul class="simple">
+<li><p>de groene lijn het voorwerp voorstelt,</p></li>
+<li><p>V de hoogte van het voorwerp</p></li>
+<li><p>v de afstand van het voorwerp tot de lens</p></li>
+<li><p>de blauwe lijn de lens voorstelt</p></li>
+<li><p>F de brandpunten van de lens geeft</p></li>
+<li><p>f de brandpuntsafstand</p></li>
+<li><p>de rode lijn het beeld voorstelt</p></li>
+<li><p>B de hoogte van het beeld voorstelt</p></li>
+<li><p>De beeldafstand b</p></li>
+</ul>
+<a class="reference internal image-reference" href="../../_images/lens_image5.png"><img alt="figuur" src="../../_images/lens_image5.png" style="width: 604px;" />
+</a>
+<p>Fig. 6: Projectie van een voorwerp op een beeldvlak</p>
+<p>Voor de verhouding tussen de hoogte van beeld en voorwerp, de vergroting M, kan uit de figuur afgeleid worden dat</p>
+<div class="math notranslate nohighlight">
+\[\frac{B}{V} = M = \frac{b}{v}\]</div>
+<p>Hieruit kan ook een verband vastgesteld worden tussen voorwerpsafstand v, beeldafstand b en brandpuntsafstand f.</p>
+<p><em>Als je de schuine lijn door het brandpunt aan de rechterzijde van de figuur bekijkt, dan kun je stellen dat de richtingscoëfficiënt gelijk is aan</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{V}{f\ }\ \ en\ aan\ \frac{B}{b - f}\]</div>
+<p><em>Dit betekent dat</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{V}{f} = \frac{B}{b - f}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{B}{V} = \frac{b - f}{f}\]</div>
+<p><em>Aangezien:</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{B}{V} = \frac{b}{v}\]</div>
+<p><em>Wordt dit:</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{b}{v} = \frac{b - f}{f}\]</div>
+<p><em>Verder uitschrijven levert:</em></p>
+<div class="math notranslate nohighlight">
+\[b \bullet f = v \bullet b - v \bullet f\]</div>
+<div class="math notranslate nohighlight">
+\[b \bullet f + v \bullet f = v \bullet b\]</div>
+<p><em>Als je alles deelt door:</em></p>
+<div class="math notranslate nohighlight">
+\[b \bullet f \bullet v\]</div>
+<p><em>Dan krijg je:</em></p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{b} + \frac{1}{v}\]</div>
+<p><strong>Dit noemt men de Lensvergelijking:</strong> *<br />
+*</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{b} + \frac{1}{v}\]</div>
+<p>Hierbij is dus:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f\)</span>= brandpuntsafstand</p></li>
+<li><p><span class="math notranslate nohighlight">\(v\)</span>= voorwerpafstand</p></li>
+<li><p><span class="math notranslate nohighlight">\(b\)</span>= beeldafstand</p></li>
+</ul>
+<p>De lensvergelijking en het verband voor vergroting kunnen we gebruiken als uitgangspunten voor de berekeningen aan onze optische systemen.</p>
+<p>Het betekent dus dat we deze verbanden gaan gebruiken:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{b} + \frac{1}{v}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{B}{V} = M = \frac{b}{v}\]</div>
+</section>
+<section id="rekenvoorbeeld">
+<h3>Rekenvoorbeeld<a class="headerlink" href="#rekenvoorbeeld" title="Link to this heading"></a></h3>
+<p>Gegeven is dat een lens een brandpuntsafstand van 25 cm heeft en de beeldafstand is 75 cm. Hoe groot is dan de afstand van het voorwerp tot de lens en hoe groot is de vergroting.</p>
+<p>De gegevens zijn dus</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f = 25\text{ }\text{cm}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(b = 75\text{ }\text{cm}\)</span></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\frac{1}{25} = \frac{1}{75} + \frac{1}{v} \Rightarrow \frac{1}{v} = \frac{2}{75} \Rightarrow v = 37,5\text{ }\text{cm}\]</div>
+<div class="math notranslate nohighlight">
+\[M = \frac{75}{37,5} = 2\]</div>
+</section>
+<section id="oefenopgaven-ideale-lens">
+<h3>Oefenopgaven ideale lens<a class="headerlink" href="#oefenopgaven-ideale-lens" title="Link to this heading"></a></h3>
+<p><strong>Opgave 1 – Basisrekenen met de lensvergelijking</strong></p>
+<p>Een dunne convexe lens heeft een brandpuntsafstand van</p>
+<div class="math notranslate nohighlight">
+\[f = 20\text{ }\text{cm}\]</div>
+<p>Een voorwerp staat op een afstand van</p>
+<div class="math notranslate nohighlight">
+\[b = 30\text{ }\text{cm}\]</div>
+<p><strong>Vragen</strong></p>
+<p>a) Bereken de beeldafstand<br />
+b) Staat het beeld rechtop of ondersteboven?</p>
+<p>**<br />
+**</p>
+<p><strong>Opgave 2 – Voorwerp binnen de brandpuntsafstand</strong></p>
+<p>Een lens heeft een brandpuntsafstand van</p>
+<div class="math notranslate nohighlight">
+\[f = 10\text{ }\text{cm}\]</div>
+<p>Een voorwerp wordt geplaatst op</p>
+<div class="math notranslate nohighlight">
+\[v = 15\ \text{cm}\]</div>
+<p>Bereken de beeldafstand</p>
+<p><strong>Opgave 3 – Vergroting en beeldgrootte</strong></p>
+<p>Een voorwerp van 4,0 cm hoog staat op 40 cm afstand van een lens.<br />
+Het beeld ontstaat op 80 cm afstand van de lens.</p>
+<p><strong>Vragen</strong></p>
+<p>a) Bereken de vergroting<br />
+b) Bereken de beeldhoogte</p>
+<p><strong>Opgave 4 – Limietgeval: ver weg gelegen voorwerp</strong></p>
+<p>Een voorwerp staat zeer ver van een lens (denk aan een object “op oneindig”).</p>
+<p><strong>Vragen</strong></p>
+<p>a) Welke term in de lensvergelijking mag je dan verwaarlozen?<br />
+b) Laat zien waar het beeld ontstaat<br />
+c) Welke praktische camera‑situatie komt hiermee overeen?</p>
+<span class="mark">  
+</span>
+</section>
+</section>
+<section id="werkelijke-lenzen-aberraties-diafragma-en-beeldcirkel">
+<h2>Werkelijke Lenzen-Aberraties, diafragma en beeldcirkel<a class="headerlink" href="#werkelijke-lenzen-aberraties-diafragma-en-beeldcirkel" title="Link to this heading"></a></h2>
+<p>In werkelijkheid gedragen lenzen zich in grote lijnen volgens het ideale model, maar zijn er afwijkingen met een duur woord. Een aantal afwijkingen zijn:</p>
+<ul class="simple">
+<li><p>sferische aberratie: doordat de breking van de lichtstralen die dicht bij de randen van de lens invallen anders is dan die van stralen die minder ver het midden van de lens invallende brandpuntsafstand is het brandpunt in feite geen brandpunt, maar een brandvlek. Het effect is dat een beeld wazig wordt</p></li>
+<li><p>chromatische aberratie: Dit wordt veroorzaakt doordat de brekingsindex van een materiaal en dus de mate van breking afhankelijk is van de golflengte (de kleur) van het licht. Hierdoor zullen lichtstralen dus afhankelijk van hun kleur een ander brandpunt hebben. Aangezien wit licht bestaat uit verschillende kleuren licht, zal dat gesplitst worden in verschillende kleuren. Het effect is dat er verschillende afbeelding over elkaar heen liggen in verschillende kleuren, wat zorgt voor verminderde scherpte en afwijking in kleur.</p></li>
+<li><p>Coma: dit verschijnsel treedt op aan de randen van het beeld, waarbij de beeldpunt uitgesmeerd worden. Dit wordt veroorzaakt doordat licht dat onder een grote hoek invalt een ander brandpunt heeft, wat ook weer zorgt voor een verschil in vergroting.</p></li>
+</ul>
+<p>Deze effecten treden dus op als licht in een grote hoek invalt en/of op de randen van de lens. Dit kan men beperken door de opening (apertuur) waardoor het licht op de lens valt te verkleinen. Hierdoor worden zowel de randen van de lens afgedekt als de hoek van inval beperkt. De opening verkleinen gebeurt d.m.v. een diafragma.</p>
+<p>Een afbeelding van een diafragma is hieronder weergegeven</p>
+<a class="reference internal image-reference" href="../../_images/lens_image6.png"><img alt="figuur" src="../../_images/lens_image6.png" style="width: 201px;" />
+</a>
+<p>Fig.7: Schematische voorstelling van een diafragma</p>
+<p>Met behulp van de lamellen (Iris-blades) kan de opening (aperture) ingesteld worden.</p>
+<section id="diafragma-en-scherptediepte">
+<h3>Diafragma en scherptediepte<a class="headerlink" href="#diafragma-en-scherptediepte" title="Link to this heading"></a></h3>
+<p>Scherptediepte is het afstandsgebied (variatie in voorwerpsafstand) waarin objecten als scherp worden waargenomen. Dit lijkt in tegenspraak met wat eerder bij de berekening aan de ideale lens is gesteld. Uit de lenswet volgde daar, dat bij 1 voorwerpsafstand 1 beeldafstand hoorde waarbij het beeld scherp was. Elke afwijking van voorwerpsafstand zorgde voor een onscherpte. Uiteraard is de mate van onscherpte kleiner naarmate het voorwerp dichter bij de ideale voorwerpsafstand ligt. Een beeld wordt nog als “scherp” gezien als er maar een beperkte mate van onscherpte in het beeld is (wat die beperkte mate is, is dan weer afhankelijk van de toepassing, of wat je wilt bereiken).</p>
+<p>Door de lensafwijkingen wordt een zekere onscherpte toegevoegd. Hierdoor mag om diezelfde mate van (on)scherpte als bij de ideale lens te hebben, de voorwerpsafstand minder variëren.</p>
+<p>De lensafwijkingen hebben effect dat het brandpunt niet constant is over de lens en eigenlijk een brandvlek is. Door de lichtopening te beperken wordt dit effect verminderd. De brandvlek wordt dus kleiner en valt dus beter te benaderen als een brandpunt. De onscherpte veroorzaakt door de lensafwijkingen wordt dus verminderd, zodat de onscherpte veroorzaakt door variatie in voorwerpsafstand iets groter mag zijn. Hierdoor zorgt verkleining van de apertuur door het diafragma voor een grotere scherptediepte.</p>
+</section>
+<section id="diafragma-en-lichtsterkte-fgetal-f">
+<h3>Diafragma en lichtsterkte (f‑getal, f/#)<a class="headerlink" href="#diafragma-en-lichtsterkte-fgetal-f" title="Link to this heading"></a></h3>
+<p>Het diafragma begrenst dus de bundeldiameter van de lens, de opening waardoor licht op de lens kan vallen. Omdat de opening kleiner is komt er minder licht op de lens. De lichtintensiteit van het beeld neemt daardoor af. Dit is in feite hetzelfde als wat de opening bij de pinhole camera deed: een kleinere opening betekent minder licht, maar grotere scherpte.</p>
+<p>Voor de instelling van het diafragma <strong>f‑getal (of F-stop)</strong> gebruikt:</p>
+<p><strong>Definitie f‑getal/F-stop</strong></p>
+<div class="math notranslate nohighlight">
+\[f_{/\#} = \frac{f}{D}\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f\)</span>= brandpuntsafstand</p></li>
+<li><p><span class="math notranslate nohighlight">\(D\)</span>= effectieve diafragma‑diameter</p></li>
+</ul>
+<p>Het diafragma is trapsgewijs in te stellen (bij de meeste lenzen). Elke stap is een factor <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> groter. De diafragma-diameter neemt dus met een factor <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> af Dit is in de figuur hieronder weergegeven</p>
+<a class="reference internal image-reference" href="../../_images/lens_image7.png"><img alt="figuur" src="../../_images/lens_image7.png" style="width: 467px;" />
+</a>
+<p>Fig. : f-getal en diafragma-opening</p>
+<p>Omdat de diameter met een factor <span class="math notranslate nohighlight">\(\sqrt{2}\)</span> afneemt per stap, neemt de hoeveelheid licht in het beeld met een factor 2 af. Het oppervlak van de cirkel bepaalt hoeveel licht op het beeldvlak komt, en aangezien dit kwadratisch is met de diameter betekent dit per stap een halvering van de intensiteit:</p>
+<div class="math notranslate nohighlight">
+\[I \propto \frac{1}{\left( f/\#)^{2} \right.\ }\]</div>
+</section>
+<section id="beelcirkel-image-circle">
+<h3>Beelcirkel (Image-circle)<a class="headerlink" href="#beelcirkel-image-circle" title="Link to this heading"></a></h3>
+<p>De <strong>beeldcirkel</strong> is het ronde gebied op het beeldvlak waarop een lens een bruikbaar beeld projecteert. De lens verzamelt licht van het object en bundelt dit licht op het beeldvlak. Het beeld dat door de lens wordt gevormd, is echter niet onbeperkt groot. Dit is getoond in fig. 8</p>
+<a class="reference internal image-reference" href="../../_images/lens_image8.png"><img alt="figuur" src="../../_images/lens_image8.png" style="width: 355px;" />
+</a>
+<p>Fig. 8: Beeldcirkel</p>
+<p>De beeldcirkel wordt beperkt door de optische constructie van de lens. De lens heeft een beperkte diameter en de verschillende lens-elementen, de lensbehuizing en de interne openingen bepalen welke lichtstralen op het beeldvlak kunnen vallen. De beeldcirkel heeft daardoor een beperkte diameter. Buiten deze cirkel wordt het beeld steeds donkerder, minder goed gevormd of valt het licht helemaal niet meer op het beeldvlak. De beeldcirkel is afhankelijk van het lensontwerp en is dus niet voor iedere lens hetzelfde.</p>
+<p>De beeldcirkel is dus belangrijk bij het kiezen van een lens en camera. De sensor moet binnen het gebied vallen waarin de lens een voldoende helder en bruikbaar beeld vormt. (Hier komen we later nog op terug bij het bepalen van een optisch systeem waarbij lens en camera op elkaar afgestemd worden).</p>
+</section>
+<section id="oefenopgaven-fgetal-en-scherptediepte">
+<h3>Oefenopgaven – f‑getal en scherptediepte<a class="headerlink" href="#oefenopgaven-fgetal-en-scherptediepte" title="Link to this heading"></a></h3>
+<p><strong>Opgave 1 – f‑getal</strong><br />
+Een lens heeft <span class="math notranslate nohighlight">\(f = 50\text{ }\text{mm}\)</span>. De diafragma‑diameter is <span class="math notranslate nohighlight">\(D = 12,5\text{ }\text{mm}\)</span>.<br />
+a) Bereken het f‑getal<br />
+b) Wat gebeurt er met de lichtintensiteit als het f‑getal wordt verdubbeld?</p>
+<p><strong>Opgave 2 – Diafragma‑instellingen</strong><br />
+Vergelijk f/4 en f/8:<br />
+a) Welke instelling laat meer licht door?<br />
+b) Hoeveel keer zoveel licht is dat?</p>
+<p><strong>Opgave 3 – Scherptediepte (conceptueel)</strong><br />
+Leg uit wat het effect is op de scherptediepte als het diafragma wordt verkleind.</p>
+</section>
+</section>
+<section id="scherpstelring-en-tussenringen-spacers">
+<h2>Scherpstelring en tussenringen (spacers)<a class="headerlink" href="#scherpstelring-en-tussenringen-spacers" title="Link to this heading"></a></h2>
+<p>Bij een lens met een bepaalde brandpuntsafstand f, legt de voorwerpsafstand dus ook de beeldafstand vast. Als een lens een vaste positie heeft t.o.v. het vlak waarop het beeld wordt afgebeeld, dan zou dat alleen bij 1 vaste voorwerpafstand een scherp beeld opleveren. Een lens is daarom voorzien van een scherpstelring, waarmee de positie van de lens een paar mm verder dan de brandpuntsafstand van het beeldvlak kan worden geplaatst.</p>
+<p>De beperktheid van deze instelmogelijkheid stelt echter een grens aan de minimale voorwerpsafstand. Dit volgt direct uit de lenswet. Als een voorwerp op zeer grote afstand staat (bijna oneindig) dan is de beeldafstand net iets groter dan, maar bijna gelijk aan de brandpuntsafstand. Als de beeldafstand via de scherpstelring gevarieerd kan worden tussen de brandpuntsafstand + bijv. 2 mm dan beperkt dat de minimale voorwerpsafstand.</p>
+<p>Neem als rekenvoorbeeld een lens met een brandpuntsafstand van 16 mm, die over een scherpstelring met een bereik van 1 mm beschikt. De beeldafstand kan dan maximaal 17 mm worden. Invullen in de lenswet en uitrekenen geeft dan dat de voorwerpsafstand dan minimaal 272 mm moet zijn.</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{b} + \frac{1}{v}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{1}{16} = \frac{1}{17} + \frac{1}{v}\]</div>
+<p>Om deze beperking te omzeilen kan men ook tussenringen gebruiken. Deze schroeft men tussen lens en camera om hiermee een grotere beeldafstand te krijgen. Hierdoor kan de voorwerpsafstand verkleind worden. De vergroting neemt dan wel toe natuurlijk (grotere beeldafstand, kleinere voorwerpsafstand, de vergroting is b/v, dus die neemt dan toe) Tussenringen, ook wel spacers genoemd, zijn in verschillende diktes te verkrijgen.</p>
+</section>
+<section id="oefenopgaven-algemeen">
+<h2>Oefenopgaven algemeen<a class="headerlink" href="#oefenopgaven-algemeen" title="Link to this heading"></a></h2>
+<p><strong>Opgave 1 – Ideale lens</strong></p>
+<p>Een lens heeft <span class="math notranslate nohighlight">\(f = 20\text{ }\text{cm}\)</span>.<br />
+Een voorwerp staat op <span class="math notranslate nohighlight">\(b = 60\text{ }\text{cm}\)</span>.</p>
+<p>a) Bereken <span class="math notranslate nohighlight">\(v\)</span><br />
+b) Bereken <span class="math notranslate nohighlight">\(M\)</span></p>
+<p><strong>Opgave 2 – Vergroting</strong></p>
+<p>Een voorwerp is 4,0 cm hoog en staat op 40 cm afstand.<br />
+Het beeld ontstaat op 80 cm.</p>
+<p>a) Bereken de vergroting<br />
+b) Bereken de beeldhoogte</p>
+<p><strong>Opgave 3 – Voorwerp binnen brandpuntsafstand</strong></p>
+<p><span class="math notranslate nohighlight">\(f = 10\text{ }\text{cm}\)</span>, <span class="math notranslate nohighlight">\(b = 6\text{ }\text{cm}\)</span></p>
+<p>a) Bereken <span class="math notranslate nohighlight">\(v\)</span><br />
+b) Welk type beeld ontstaat?</p>
+<p><strong>Opgave 4 – Limietgeval</strong></p>
+<p>Voorwerp op zeer grote afstand.</p>
+<p>a) Welke term kan worden verwaarloosd?<br />
+b) Waar ontstaat het beeld?</p>
+<p><strong>Opgave 5 – f‑getal</strong></p>
+<p><span class="math notranslate nohighlight">\(f = 16\ \text{ }\text{mm}\)</span>, <span class="math notranslate nohighlight">\(D = 22.4\text{ }\text{mm}\)</span></p>
+<p>a) Bereken het f‑getal<br />
+b) Wat is het effect van verdubbeling van het f-getal op scherptediepte?</p>
+<p>c) Wat is het effect van verdubbeling van het f-getal op lichtintensiteit?</p>
+<p>**<br />
+**</p>
+<p><strong>Opgave 6 – Diafragma en scherptediepte</strong></p>
+<p>Beschrijf het effect van:</p>
+<p>a) kleiner diafragma<br />
+b) grotere brandpuntsafstand<br />
+c) kleinere voorwerpafstand</p>
+<p><strong>Opgave 7 – Ideaal versus echt</strong></p>
+<p>Wat zijn aberraties en waarom helpt het gebruik van een diafragma?</p>
+<p><strong>Opgave 8- Gebruik van spacer 1</strong></p>
+<p>Gegeven is een camera met een lens waarvan f=4 mm. De scherpstelring van de lens is in staat om maximaal 1 mm aan de beeldafstand toe te voegen.</p>
+<ol class="arabic simple">
+<li><p>Hoe groot moet dan de voorwerpsafstand minimaal zijn om een scherp beeld te krijgen?</p></li>
+<li><p>Als we een tussenring van 1 mm gebruiken, wat wordt dan de minimale voorwerpsafstand?</p></li>
+<li><p>Als in deze situatie een voorwerpsafstand van 16 mm wordt gekozen, wat wordt dan de vergroting van het scherpe beeld</p></li>
+</ol>
+<p><strong>Opgave 9- Gebruik van spacer 2</strong></p>
+<p>Gegeven is een camera met een lens waarvan f=25 mm. De scherpstelring van de lens is in staat om maximaal1 mm aan de beeldafstand toe te voegen. Verder zijn er tussenringen beschikbaar van 12mm, 20 mm en 36 mm. De voorwerpsafstand (working distance mag maximaal 150 mm zijn en de vergroting moet minimaal 0.25 zijn. Welke tussenring kiest u en welke voorwerpsafstand en beeldafstand kiest u.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="2_belichting.html" class="btn btn-neutral float-left" title="2. Belichting in machine vision" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="4_camera.html" class="btn btn-neutral float-right" title="4. Hoe werkt een digitale camera" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

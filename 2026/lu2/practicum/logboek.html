@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logboek &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Practicum 1: Kennismaken met de DahengLibrary; histogram en contrast" href="practicum_1_daheng_histogram.html" />
+    <link rel="prev" title="Practicum template" href="practicum_template.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/index.html">Overzicht LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/reader/index.html">Reader LU1: optica in een vision-systeem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Practicum opdrachten</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#voorbereiding-voor-practicum-1">Voorbereiding: vóór practicum 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#zo-werk-je-in-het-practicum">Zo werk je in het practicum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#je-schrijft-zelf-de-code">Je schrijft zelf de code</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#de-practica">De practica</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="practicum_template.html">Practicum template</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Logboek</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#jij-bepaalt-je-leerpad">Jij bepaalt je leerpad</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wat-schrijf-je-op">Wat schrijf je op?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_1_daheng_histogram.html">Practicum 1: Kennismaken met de DahengLibrary; histogram en contrast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_2_morfologie.html">Practicum 2: Morfologie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_3_filters_segmentatie.html">Practicum 3: Filters en segmentatie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_4_blobs_meten.html">Practicum 4: Blobs, contouren en meten</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_5_kleurdomeinen.html">Practicum 5: Kleurdomeinen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_6_edge_detectie.html">Practicum 6: Edge detectie</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Practicum opdrachten</a></li>
+      <li class="breadcrumb-item active">Logboek</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu2/practicum/logboek.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="logboek">
+<h1>Logboek<a class="headerlink" href="#logboek" title="Link to this heading"></a></h1>
+<p>Tijdens de practica houd je een logboek bij. Het logboek wordt <strong>niet afgetekend</strong>: het is jouw eigen naslagwerk. Je schrijft erin wat je later weer wilt terugvinden: welke opstelling en instellingen werkten, wat je zag, en waarom je een keuze maakte.</p>
+<p>Download de Word-template aan het begin van practicum 1 en vul hem steeds verder aan. Er staat per practicum een vast blok in: je leervraag en keuze, de opstelling, per opdracht een invulvak, de <em>Check voor jezelf</em> en een terugblik.</p>
+<p><a class="reference download internal" download="" href="../../_downloads/0a82e7e6ab40837538c38a1c799f1802/logboek_practica_LU2.docx"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">logboek_practica_LU2.docx</span></code></a></p>
+<p>Werk je liever in Visual Studio Code? Gebruik dan de <a class="reference download internal" download="" href="../../_downloads/9af2aff329ffdda6c76d7c4d78d2ec41/logboek_template.md"><code class="xref download docutils literal notranslate"><span class="pre">Markdown-versie</span> <span class="pre">van</span> <span class="pre">de</span> <span class="pre">template</span></code></a>.</p>
+<section id="jij-bepaalt-je-leerpad">
+<h2>Jij bepaalt je leerpad<a class="headerlink" href="#jij-bepaalt-je-leerpad" title="Link to this heading"></a></h2>
+<p>Je bent zelf verantwoordelijk voor wat je in de practica leert. Daarom begint elk practicum in je logboek met twee vragen:</p>
+<ul class="simple">
+<li><p><strong>Mijn leervraag vandaag:</strong> wat wil ik na dit practicum weten of kunnen?</p></li>
+<li><p><strong>Mijn keuze:</strong> welke opdrachten doe ik, en waarom? Ben je al thuis in een onderwerp, sla dan een kernopdracht over en kies een extra opdracht of een eigen experiment. Vind je iets lastig, neem er dan juist meer tijd voor.</p></li>
+</ul>
+<p>Aan het eind kijk je terug: heb je antwoord op je leervraag, en wat neem je mee naar het volgende practicum?</p>
+</section>
+<section id="wat-schrijf-je-op">
+<h2>Wat schrijf je op?<a class="headerlink" href="#wat-schrijf-je-op" title="Link to this heading"></a></h2>
+<p>Per opdracht vul je vijf regels in:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Veld</p></th>
+<th class="head"><p>Voorbeeld (practicum 2, opdracht 2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Beeld (bestandsnaam)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opname_004_exp8000.png</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Script / code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">practicum_2.py</span></code>, functie <code class="docutils literal notranslate"><span class="pre">verwerk()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Parameters</p></td>
+<td><p>opening, kernel 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wat zag ik?</p></td>
+<td><p>snippers weg, paperclip blijft heel</p></td>
+</tr>
+<tr class="row-even"><td><p>Waarom / conclusie</p></td>
+<td><p>kernel 9 is te groot: de paperclip breekt</p></td>
+</tr>
+</tbody>
+</table>
+<p>Bewaar de beelden bij je logboek, of plak de belangrijkste in het Word-document. Met toets <strong>s</strong> in de template staat de belichting al in de bestandsnaam.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="practicum_template.html" class="btn btn-neutral float-left" title="Practicum template" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="practicum_1_daheng_histogram.html" class="btn btn-neutral float-right" title="Practicum 1: Kennismaken met de DahengLibrary; histogram en contrast" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

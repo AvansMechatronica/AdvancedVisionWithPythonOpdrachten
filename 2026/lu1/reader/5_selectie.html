@@ -1,0 +1,862 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Selectie van camera en lens &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Practicum opdrachten LU1" href="../practicum/index.html" />
+    <link rel="prev" title="4. Hoe werkt een digitale camera" href="4_camera.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reader LU1: optica in een vision-systeem</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5. Selectie van camera en lens</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#systematische-aanpak">Systematische aanpak</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#bepaal-het-kleinste-detail-resolutie-eis">Bepaal het kleinste detail (resolutie-eis)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bepaal-het-benodigde-aantal-pixels">Bepaal het benodigde aantal pixels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kies-een-camera-sensor">Kies een camera (sensor)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bepaal-de-benodigde-vergroting">Bepaal de benodigde vergroting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kies-de-voorwerpsafstand-werkafstand">Kies de voorwerpsafstand/werkafstand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bereken-de-beeldafstand">Bereken de beeldafstand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bepaal-de-brandpuntsafstand">Bepaal de brandpuntsafstand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kies-een-lens">Kies een lens</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#herbereken-met-de-echte-lens">Herbereken met de echte lens</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#controleer-de-mtf-van-de-lens">Controleer de MTF van de lens</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#samenvatting-van-de-werkwijze">Samenvatting van de werkwijze</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#concreet-rekenvoorbeeld-van-a-tot-z">Concreet rekenvoorbeeld (van A tot Z)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oefenopgaven">Oefenopgaven</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#oefenopgave-1-algemene-inspectie">Oefenopgave 1 – Algemene inspectie</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oefenopgave-2-kleine-details">Oefenopgave 2 – Kleine details</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oefenopgave-3-groot-object">Oefenopgave 3 – Groot object</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#uitwerkingen">Uitwerkingen</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#opgave-1-algemene-inspectie">Opgave 1 – Algemene inspectie</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opgave-2-hoge-resolutie">Opgave 2 – Hoge resolutie</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opgave-3-groot-object">Opgave 3 – Groot object</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reader LU1: optica in een vision-systeem</a></li>
+      <li class="breadcrumb-item active">5. Selectie van camera en lens</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/5_selectie.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="selectie-van-camera-en-lens">
+<h1>5. Selectie van camera en lens<a class="headerlink" href="#selectie-van-camera-en-lens" title="Link to this heading"></a></h1>
+<p>Het kiezen van een geschikte combinatie van camera en lens gebeurt systematisch. Het uitgangspunt is altijd: <strong>welk detail moet je kunnen zien en hoe groot is het object dat je in beeld wilt brengen</strong>.</p>
+<section id="systematische-aanpak">
+<h2>Systematische aanpak<a class="headerlink" href="#systematische-aanpak" title="Link to this heading"></a></h2>
+<p>Dit hoofdstuk leidt jou door de processtappen die doorlopen kunnen worden om tot een geschikte keuze van camera en lens te komen.</p>
+<section id="bepaal-het-kleinste-detail-resolutie-eis">
+<h3>Bepaal het kleinste detail (resolutie-eis)<a class="headerlink" href="#bepaal-het-kleinste-detail-resolutie-eis" title="Link to this heading"></a></h3>
+<p>Om een detail betrouwbaar te kunnen detecteren in een voorwerp, moet het uiteraard ook in het beeld zichtbaar zijn. Dit betekent dat er meerder pixels nodig zijn om zo een detail te kunnen detecteren. Strikt genomen zou het met 2 pixels net of net niet gaan, en daarom nemen we als vuistregel dat we 3 pixels per dimensie van het detail nodig hebben</p>
+<p>Bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>Kleinste detail = 0,1 mm<br />
+→ Benodigde pixelresolutie = 0,1 mm/ 3 ≈ 0,033 mm per pixel</p></li>
+<li><p>Maar dus ook : streepje van 1mm lengte en een dikte van 0.1mm</p></li>
+</ul>
+<blockquote>
+<div><p>→ Benodigde pixelresolutie = 0,1 mm/ 3 ≈ 0,033 mm per pixel</p>
+</div></blockquote>
+</section>
+<section id="bepaal-het-benodigde-aantal-pixels">
+<h3>Bepaal het benodigde aantal pixels<a class="headerlink" href="#bepaal-het-benodigde-aantal-pixels" title="Link to this heading"></a></h3>
+<p>Gebruik de verhouding tussen totale objectgrootte en het kleinste detail dat je waar wilt nemen om tot het aantal pixels te komen dat we in 1 dimensie nodig hebben. Aangezien we minimaal 3 pixels voor het kleinste detail willen hebben, kunnen we dan het aantal pixels in 1 dimensie vaststellen</p>
+<div class="math notranslate nohighlight">
+\[\text{Aantal~pixels} = \frac{\text{objectgrootte}}{\text{kleinste~detail}} \times 3\]</div>
+<p>Dit moet dan berekend worden voor zowel breedte als hoogte</p>
+<p>Stel dat we object hebben dat de volgende eigenschappen heeft:</p>
+<ul class="simple">
+<li><p>Objectbreedte = 100 mm</p></li>
+<li><p>Objecthoogte = 50 mm</p></li>
+<li><p>Kleinste detail = 0,1 mm (in breedte en hoogte)</p></li>
+</ul>
+<p>Dan hebben we horizontaal minimaal nodig:</p>
+<div class="math notranslate nohighlight">
+\[\frac{100}{0,1} \times 3 = 3000\text{~pixels}\]</div>
+<p>En verticaal:</p>
+<div class="math notranslate nohighlight">
+\[\frac{50}{0,1} \times 3 = 1500\text{~pixels}\]</div>
+<p>Dus: minimaal <strong>3000 pixels horizontaal en 1500 pixels verticaal</strong> zijn nodig om het voorwerp in zijn geheel, voldoende nauwkeurig in beeld te brengen.</p>
+</section>
+<section id="kies-een-camera-sensor">
+<h3>Kies een camera (sensor)<a class="headerlink" href="#kies-een-camera-sensor" title="Link to this heading"></a></h3>
+<p>Selecteer een camera die een sensor heeft die voldoende resolutie heeft (bijv. ≥ 3000 px breed en meer dan 1500 pixels hoog, in geval van het vorige voorbeeld.</p>
+<p>Hier kun je, of moet je ook weer een keuze maken. Als je het beeld wilt gebruiken om nauwkeurig te meten, zul je alleen het centrum van de sensor willen gebruiken. Vervormingen en onscherpte door de nog te kiezen lens zijn groter naarmate de beelden verder uit het centrum liggen. Omdat we rekening moeten houden dat de lens (die we nog gaan kiezen) vervormingen en onscherpte zal veroorzaken aan de randen, of beter gezegd buiten het centrum van het beeld, zal alleen het middelste deel van de sensor gebruikt worden. We gebruiken hiervoor de vuistregel halve lengte en halve breedte. Onze sensor moet dan zowel in de lengte als in de breedte 2 maal het aantal pixels hebben die nodig zijn om het object in detail in beeld te brengen.</p>
+<p>Als vervorming niet zo interessant is voor jouw toepassing, dan kun je gewoon de eerder berekende objectresolutie ook voor jouw camera aanhouden</p>
+<p>Je zou hier nog de pixelgrootte van de sensor mee kunnen nemen in de keuze van de camera. Immers grotere pixels geven minder last van ruis en hebben een grotere gevoeligheid bij minder licht. Eventueel zou je ook kunnen kiezen voor een sensor met meer pixels, de resolutie wordt dan groter. Het nadeel is dat er wel meer data overgedragen moet worden.</p>
+<p>Met de keuze van de camera/sensor ligt nu ook de fysieke grootte van de sensor vast.</p>
+</section>
+<section id="bepaal-de-benodigde-vergroting">
+<h3>Bepaal de benodigde vergroting<a class="headerlink" href="#bepaal-de-benodigde-vergroting" title="Link to this heading"></a></h3>
+<p>De benodigde vergroting <span class="math notranslate nohighlight">\(M\ \)</span>wordt bepaald door:</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{\text{sensorhoogte}\text{(}\text{ of breedte}\text{)}}{\text{objecthoogte}\text{(}\text{of breedte}\text{)}}\]</div>
+<p>Als je het object op de hele sensor afbeeldt of een bepaald oppervlak op de sensor wilt afbeelden (Dit laatste noemt men de Field of View, afgekort FOV)</p>
+<p>Als je vanwege nauwkeurigheid de helft (of eigenlijk een kwart, namelijk de helft van de hoogte en de helft van de breedte) van de sensor gebruikt dan wordt het</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{\text{sensorhoogte}\text{(}\text{ of breedte}\text{)}}{\text{2}\text{∙}\text{objecthoogte}\text{(}\text{of breedte}\text{)}}\]</div>
+<p>Bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>Sensorbreedte = 12 mm</p></li>
+<li><p>Objectbreedte = 100 mm</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[M = \frac{12}{2 \bullet 100} = 0,06\]</div>
+</section>
+<section id="kies-de-voorwerpsafstand-werkafstand">
+<h3>Kies de voorwerpsafstand/werkafstand<a class="headerlink" href="#kies-de-voorwerpsafstand-werkafstand" title="Link to this heading"></a></h3>
+<p>Wat volgens de lenswet de <strong>voorwerpsafstand</strong> heet (afstand lens–object), wordt bij camera’s de <strong>werkafstand</strong> (working distance) genoemd. (Bij camera’s wordt de voorwerpsafstand gedefinieerd als de afstand van het object tot de beeldsensor) Deze wordt vaak bepaald door:</p>
+<ul class="simple">
+<li><p>beschikbare ruimte</p></li>
+<li><p>mechanische beperkingen</p></li>
+</ul>
+</section>
+<section id="bereken-de-beeldafstand">
+<h3>Bereken de beeldafstand<a class="headerlink" href="#bereken-de-beeldafstand" title="Link to this heading"></a></h3>
+<p>Als de voorwerpsafstand en de gewenste vergroting bekend zijn, dan kan ook de beeldafstand uitgerekend worden (de afstand tussen lens en sensor die een scherp beeld op zou moeten leveren). De relatie tussen vergroting, voorwerpsafstand <span class="math notranslate nohighlight">\(v\ \)</span>en beeldafstand <span class="math notranslate nohighlight">\(b\)</span> is eerder vastgesteld als:</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{b}{v}\]</div>
+<p>Dus:</p>
+<div class="math notranslate nohighlight">
+\[b = M \cdot v\]</div>
+</section>
+<section id="bepaal-de-brandpuntsafstand">
+<h3>Bepaal de brandpuntsafstand<a class="headerlink" href="#bepaal-de-brandpuntsafstand" title="Link to this heading"></a></h3>
+<p>Als voorwerpsafstand en beeldafstand bekend zijn, dan kun je de gewenste brandpuntsafstand die de lens zou moeten hebben, berekenen met de lensformule:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{b} + \frac{1}{v}\]</div>
+</section>
+<section id="kies-een-lens">
+<h3>Kies een lens<a class="headerlink" href="#kies-een-lens" title="Link to this heading"></a></h3>
+<p>Selecteer een lens met een brandpuntsafstand die <strong>zo dicht mogelijk</strong>, maar onder de berekende waarde ligt. Nu zijn lenzen te krijgen in bepaalde standaardwaarden voor de brandpuntsafstand (er zijn uiteraard ook afwijkende lenzen te krijgen). Die standaardwaarden zijn bijv. 4, 6, 8, 12, 16, 22, 25, 35 en 50 mm. Vanwege verkrijgbaarheid is het handig om aan deze standaardwaarden vast te houden</p>
+<p>Bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>berekend: 16,8 mm<br />
+→ kies dus: <strong>16 mm</strong></p></li>
+</ul>
+<p>Verder dien je een lens te kiezen die een even grote of grotere beeldcirkel (image circle) heeft dan de diagonaal van de beeldsensor. Heb je een beeldsensor van 1” dan moet je lens dus ook een beeldcirkel hebben van minimaal 1”.</p>
+</section>
+<section id="herbereken-met-de-echte-lens">
+<h3>Herbereken met de echte lens<a class="headerlink" href="#herbereken-met-de-echte-lens" title="Link to this heading"></a></h3>
+<p>Omdat je een standaard brandpuntsafstand kiest en niet de berekende brandpuntsafstand hebt, zul je de beeldafstand opnieuw moeten berekenen. De voorwerpafstand heb je immers al gekozen (overigens zou je die ook aan kunnen passen). Omdat de beeldafstand aangepast wordt, verandert ook de vergroting. Deze moet je dus ook opnieuw berekenen. Dus</p>
+<ol class="arabic simple">
+<li><p>Bereken opnieuw:</p>
+<ul class="simple">
+<li><p>beeldafstand <span class="math notranslate nohighlight">\(b\)</span></p></li>
+<li><p>vergroting <span class="math notranslate nohighlight">\(M\)</span></p></li>
+</ul>
+</li>
+<li><p>Controleer:</p>
+<ul class="simple">
+<li><p>past het hele object nog in beeld? Bereken de Field of View (FOV). Dit moet groter zijn dan het voorwerp</p></li>
+<li><p>is de resolutie nog voldoende (≥ 3 pixels per detail)?</p></li>
+<li><p>Is de beeldafstand te realiseren met de lens en de scherpstelring?</p></li>
+</ul>
+</li>
+</ol>
+<p>Dit laatste heeft te maken met het feit dat een lens een scherpstelring heeft waarmee de beeldafstand beperkt aangepast kan worden (brandpuntsafstand + hooguit een paar mm)</p>
+<ul class="simple">
+<li><p>Lenzen hebben een <strong>minimale focusafstand</strong></p></li>
+<li><p>En een beperkt bereik rond de nominale back-focus (afstand tussen lens en beeldsensor) met de scherpstelring</p></li>
+</ul>
+<p>→ niet haalbaar:</p>
+<ul class="simple">
+<li><p>andere brandpuntsafstand kiezen</p></li>
+<li><p>Spacer (tussenringen) toepassen</p></li>
+<li><p>werkafstand aanpassen</p></li>
+</ul>
+</section>
+<section id="controleer-de-mtf-van-de-lens">
+<h3>Controleer de MTF van de lens<a class="headerlink" href="#controleer-de-mtf-van-de-lens" title="Link to this heading"></a></h3>
+<p>Nu vastgesteld is dat de sensor in staat is om het beeld met de juiste resolutie weer te geven, moet nog eens kritisch naar de lens gekeken worden. Elke lens heeft een aantal afwijkingen. Deze hebben te maken met het feit dat een lens gebruik maakt van breking van licht en deze afhankelijk is van golflengte (kleur van licht), de hoek van inval op de lens een rol speelt e.d. Nu is het natuurlijk niet gewenst dat de lensafwijkingen het onmogelijk maken om de gewenste details te zien. Daarom moet vastgesteld worden of de lens wel voldoende kwaliteit heeft. Hiervoor wordt de MTF gebruikt.</p>
+<p><strong>MTF (Modulation Transfer Function)</strong> beschrijft hoe goed een lens contrast overbrengt bij verschillende detailgroottes. Hiervoor wordt een patroon van witte en zwarte lijnen gebruikt als te inspecteren voorwerp. Dit contrast in het voorwerp is dan 100%. In het beeld zal het contrast dan minder zijn. Hoe smaller de lijntjes in het patroon (van het voorwerp), hoe kleiner het contrast zal zijn in het beeld. Hoe smal de lijntjes zijn (in het aangeboden patroon) wordt uitgedrukt in lijnparen per mm (lp/mm). Het verloop van contrast als functie van het aantal lp/mm vormt de MTF. Dit wordt meestal grafisch weergegeven. Deze MTF is niet constant over de gehele lens, meer naar de randen wordt deze kleiner dan meer in het centrum van de lens.</p>
+<a class="reference internal image-reference" href="../../_images/selectie_image1.png"><img alt="figuur" src="../../_images/selectie_image1.png" style="width: 582px;" />
+</a>
+<a class="reference internal image-reference" href="../../_images/selectie_image2.png"><img alt="figuur" src="../../_images/selectie_image2.png" style="width: 449px;" />
+</a>
+<p>Fig.1: MTF, contrast bij bepaalde lijndikte/ruimtelijke frequentie</p>
+<p><strong>Hoe lees je een MTF-grafiek?</strong></p>
+<ul class="simple">
+<li><p>X-as → ruimtelijke frequentie (lp/mm)</p></li>
+<li><p>Y-as → contrast (0–1 of 0–100%)</p></li>
+</ul>
+<p>Bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>50 lp/mm → ca. 0,9 (90% contrast)</p></li>
+</ul>
+<p>Wat de lens voor de toepassing moet bieden is een <strong>minimale contrastwaarde bij de details die je met de camera wilt zien</strong>. In machine vision wordt voor de minimale contrastwaarde uitgegaan van 30% (met als kanttekening dat 20% ook nog als detecteerbaar wordt gezien) bij de detailgrootte. Aangezien het aantal pixels direct aan de detailgrootte opgehangen was, kunnen we de pixel-afmetingen rechtstreeks koppelen aan het aantal lp/mm:</p>
+<div class="math notranslate nohighlight">
+\[\text{lp/mm} \approx \frac{1}{2 \cdot \text{pixel~pitch}}\]</div>
+<p>De pixel-pitch is de steek tussen de pixels, maar er mag aangenomen worden dat deze gelijk is aan de pixel-grootte (pixels liggen tegen elkaar aan).</p>
+<p>Deze ruimtelijke frequentie <span class="math notranslate nohighlight">\(\text{lp/mm} = \frac{1}{2 \cdot \text{pixel~pitch}}\)</span> noemt men de <strong>Nyquist-frequentie</strong></p>
+<p>bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>Pixelgrootte = 3,45 µm = 0,00345 mm</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\approx \frac{1}{2 \cdot 0,00345} \approx 145\text{~lp/mm}\]</div>
+<p>De lens moet dus rond deze frequentie liefst nog minimaal 30% voldoende contrast hebben.</p>
+<p>Mocht het net niet voldoen, dan kan instellen van het diafragma nog enige uitkomst bieden. Dit is in fig.2. getoond.</p>
+<a class="reference internal image-reference" href="../../_images/selectie_image3.png"><img alt="figuur" src="../../_images/selectie_image3.png" style="width: 513px;" />
+</a>
+<p>Fig.2.: Invloed van diafragma op contrast</p>
+</section>
+</section>
+<section id="samenvatting-van-de-werkwijze">
+<h2>Samenvatting van de werkwijze<a class="headerlink" href="#samenvatting-van-de-werkwijze" title="Link to this heading"></a></h2>
+<p><strong>Stap 1: Bepaal kleinste detail</strong><br />
+↓<br />
+<strong>Stap 2: Neem ≥ 3 pixels per detail</strong><br />
+↓<br />
+<strong>Stap 3: Bereken benodigde resolutie (px) en kies de camera (sensor)</strong><br />
+↓<br />
+<strong>Stap 4: Bereken vergroting (M = sensor / object of M=sensor/(2*object))</strong><br />
+↓<br />
+<strong>Stap 5: Kies werkafstand (v) (als deze te kiezen valt en niet gegeven is)</strong><br />
+↓<br />
+<strong>Stap 6: Bereken beeldafstand (b = M·v)</strong><br />
+↓<br />
+<strong>Stap 7: Bereken brandpuntsafstand (lensformule)</strong> en k<strong>ies dichtstbijzijnde lens</strong><br />
+↓<br />
+<strong>Stap 8: Herbereken met gekozen lens</strong></p>
+<ul class="simple">
+<li><p>Bereken nieuwe beeldafstand (b)</p></li>
+<li><p>Bereken nieuwe vergroting (M)</p></li>
+</ul>
+<p><strong>Stap 9: Controleer scherpstelbaarheid</strong></p>
+<ul class="simple">
+<li><p>Ligt de berekende voorwerpsafstand binnen het scherpstelbereik van de lens?</p></li>
+<li><p>Kan de lens mechanisch scherpstellen op deze afstand (via scherpstelring)?</p></li>
+<li><p>Zo nee, dan moet je</p></li>
+</ul>
+<blockquote>
+<div><p>1. een lens met een andere brandpuntsafstand kiezen</p>
+<p>2. of de werkafstand aanpassen</p>
+<p>3. of een spacer (tussenring) tussen lens en camera plaatsen</p>
+</div></blockquote>
+<p><strong>Stap 10: Controleer beeldveld</strong></p>
+<ul class="simple">
+<li><p>Past het object volledig in beeld?<br />
+→ nee: andere lens/ afstand<br />
+→ ja: verder</p></li>
+</ul>
+<p>↓</p>
+<p><strong>Stap 11: Controleer resolutie</strong></p>
+<ul class="simple">
+<li><p>≥ 3 pixels per detail?<br />
+→ nee: andere sensor/lens<br />
+→ ja: verder</p></li>
+</ul>
+<p><strong>Stap 12: Controleer MTF van de lens</strong></p>
+<ul class="simple">
+<li><p>Bepaal benodigde frequentie:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[lp/mm \approx \frac{1}{2 \cdot \text{pixel~pitch}}\]</div>
+<ul class="simple">
+<li><p>Check MTF bij deze waarde</p></li>
+</ul>
+<p>Vuistregel:</p>
+<ul class="simple">
+<li><p>≥ 30% → goed</p></li>
+<li><p>20–30% → grensgebied</p></li>
+<li><p>&lt; 20% → ongeschikt</p></li>
+</ul>
+<p>↓</p>
+<p><strong>✅ Eindbeslissing</strong></p>
+<p><strong>Stap 13: Systeem geschikt</strong></p>
+<ul class="simple">
+<li><p>Object past in beeld</p></li>
+<li><p>Resolutie klopt</p></li>
+<li><p>Lens kan scherpstellen</p></li>
+<li><p>MTF voldoende</p></li>
+</ul>
+</section>
+<section id="concreet-rekenvoorbeeld-van-a-tot-z">
+<h2>Concreet rekenvoorbeeld (van A tot Z)<a class="headerlink" href="#concreet-rekenvoorbeeld-van-a-tot-z" title="Link to this heading"></a></h2>
+<p>We willen een object gaan inspecteren waarbij ook afmetingen gemeten moeten worden. Daarom gaan we uit dat alleen het centrale kwart van het beeld hiervoor gebruikt kan worden.</p>
+<p><strong>Gegeven:</strong></p>
+<ul class="simple">
+<li><p>Objectgrootte: <strong>60 mm × 40 mm</strong></p></li>
+<li><p>Kleinste detail: <strong>0,1 mm</strong></p></li>
+<li><p>Werkafstand (gekozen): <strong>300 mm</strong></p></li>
+</ul>
+<p><strong>Stap 1 was dus al gegeven</strong></p>
+<p><strong>Stap 2: Pixels per detail</strong></p>
+<div class="math notranslate nohighlight">
+\[0,1\text{~mm}/3 = 0,033\text{~mm/pixel}\]</div>
+<p><strong>Stap 3: Benodigde resolutie</strong></p>
+<p>Horizontaal:</p>
+<div class="math notranslate nohighlight">
+\[2 \bullet 60 \bullet 3/0.1 = 3600\text{~pixels}\]</div>
+<p>Verticaal:</p>
+<div class="math notranslate nohighlight">
+\[2 \bullet 40 \bullet 3/0,1 = 2400\text{~pixels}\]</div>
+<p>Conclusie:<br />
+Je moet dus een camera met een sensor die minimaal 3600 pixels horizontaal heeft en minimaal 2400 pixels verticaal</p>
+<p>➡ Kies bijvoorbeeld een camera die een sensor heeft met <strong>4096 × 3072</strong> pixels</p>
+<p>Deze sensor heeft pixels van 3.2x3.2 µm en heeft een breedte van 13,2 mm en een hoogte van 9.9 mm</p>
+<p><strong>Stap 4: Vergroting</strong></p>
+<p>Sensorbreedte = 13.2 mm<br />
+Object = 60 mm</p>
+<div class="math notranslate nohighlight">
+\[M = 13.2/(2 \bullet 60) = 0.11\]</div>
+<p><strong>Stap 5, de werkafstand bepalen, was dus al gegeven</strong></p>
+<p><strong>Stap 6: Beeldafstand</strong></p>
+<div class="math notranslate nohighlight">
+\[b = M \cdot v = 0,11 \cdot 250 = 27.5\text{~mm}\]</div>
+<p><strong>Stap 7: Brandpuntsafstand en keuze van de lens</strong></p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{f} = \frac{1}{250} + \frac{1}{27.5}\]</div>
+<div class="math notranslate nohighlight">
+\[f \approx 25\text{~mm}\]</div>
+<p>Kies bijv: <strong>22 mm lens</strong></p>
+<p><strong>Stap 8: Herberekenen met 22 mm de beeldafstand en de vergroting</strong></p>
+<p>Nieuwe beeldafstand:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{22} = \frac{1}{250} + \frac{1}{b}\]</div>
+<p>→ <span class="math notranslate nohighlight">\(b \approx 24.1\ \)</span>mm</p>
+<p><strong>Stap 9: Controleer scherpstelbaarheid</strong></p>
+<p>Nu moet je checken of dit mogelijk is met de scherpstelring (kan normaal de afstand tussen sensor en lens, de beeldafstand een paar mm aanpassen). Zo niet dan kun je een spacer (tussenringen) toepassen, maar natuurlijk zou je ook de werkafstand kunnen vergroten (als de applicatie het toelaat. We gaan er even vanuit dat eventueel met tussenring de beeldafstand van b=24.1 mm ingesteld kan worden</p>
+<p>Nieuwe vergroting:</p>
+<div class="math notranslate nohighlight">
+\[M = 24.1/250 = 0,0964\]</div>
+<p><strong>Stap 10: Controle beeldveld (FOV) met nieuwe vergroting</strong></p>
+<div class="math notranslate nohighlight">
+\[\text{beeldveld} = \frac{\text{sensor}}{M}\]</div>
+<div class="math notranslate nohighlight">
+\[13.2/0,0964 \approx 137\text{~mm}\]</div>
+<p>Object (60 mm) past ruim 2 keer binnen de sensorgrootte</p>
+<p><strong>Stap 11 Check resolutie</strong></p>
+<div class="math notranslate nohighlight">
+\[\frac{137\ mm}{4096} = 0.033\ mm\]</div>
+<p>Dit was gewenste resolutie, dus ook die voldoet (kleinste detail/3)</p>
+<p><strong>Stap 12: MTF check</strong></p>
+<p>Pixel pitch = 3,2 µm</p>
+<div class="math notranslate nohighlight">
+\[lp/mm \approx \frac{1}{2 \cdot 0,0032} \approx 156\]</div>
+<p>Check MTF bij <strong>~156 lp/mm</strong></p>
+<p><strong>Vuistregel:</strong></p>
+<ul class="simple">
+<li><p>≥ 30% → goed</p></li>
+<li><p>≥ 20% → minimum</p></li>
+</ul>
+<p>Als bijv. gegeven is dat bij 180 lp/mm de MTF 30% bedraagt, dan is het geschikt</p>
+<p><strong>Stap 13: Systeem voldoet</strong></p>
+</section>
+<section id="oefenopgaven">
+<h2>Oefenopgaven<a class="headerlink" href="#oefenopgaven" title="Link to this heading"></a></h2>
+<section id="oefenopgave-1-algemene-inspectie">
+<h3>Oefenopgave 1 – Algemene inspectie<a class="headerlink" href="#oefenopgave-1-algemene-inspectie" title="Link to this heading"></a></h3>
+<p>Men wil een plateau met een camerasysteem in beeld brengen, er hoeven geen nauwkeurige metingen aan verricht te worden, maar men wil wel kleine details kunnen waarnemen</p>
+<p><strong>Gegeven:</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>80 × 50 mm</strong></p></li>
+<li><p>Kleinste detail: <strong>0,12 mm</strong></p></li>
+<li><p>Werkafstand: <strong>230 mm</strong></p></li>
+</ul>
+<p><strong>Vraag:</strong> Welke combinatie (camera + lens) voldoet aan:</p>
+<ul class="simple">
+<li><p>≥ 3 pixels per detail</p></li>
+<li><p>object volledig in beeld</p></li>
+<li><p>scherpstelbaar</p></li>
+<li><p>MTF ≥ 30%</p></li>
+</ul>
+<p>Hiervoor heb je de keuze uit de volgende 3 camera’s:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Camera</strong></p></th>
+<th class="head"><p><strong>Resolutie</strong></p></th>
+<th class="head"><p><strong>Sensorbreedte</strong></p></th>
+<th class="head"><p><strong>Pixelgrootte</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>1920 × 1200</p></td>
+<td><p>6,6 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>2448 × 2048</p></td>
+<td><p>8,5 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>4096 × 3000</p></td>
+<td><p>12 mm</p></td>
+<td><p>2,9 µm</p></td>
+</tr>
+</tbody>
+</table>
+<p>En de volgende lenzen:</p>
+<section id="l1-12-mm">
+<h4>L1 – 12 mm<a class="headerlink" href="#l1-12-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 12 mm</p></li>
+<li><p>Scherpstelbereik: <strong>1,5 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,85</p></li>
+<li><p>50 lp/mm → 0,60</p></li>
+<li><p>100 lp/mm → 0,35</p></li>
+<li><p>150 lp/mm → 0,20</p></li>
+</ul>
+</section>
+<section id="l2-16-mm">
+<h4>L2 – 16 mm<a class="headerlink" href="#l2-16-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 16 mm</p></li>
+<li><p>Scherpstelbereik: <strong>2 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,90</p></li>
+<li><p>50 lp/mm → 0,75</p></li>
+<li><p>100 lp/mm → 0,55</p></li>
+<li><p>150 lp/mm → 0,40</p></li>
+<li></li>
+</ul>
+</section>
+<section id="l3-25-mm">
+<h4>L3 – 25 mm<a class="headerlink" href="#l3-25-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 25 mm</p></li>
+<li><p>Scherpstelbereik: <strong>3 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,95</p></li>
+<li><p>50 lp/mm → 0,85</p></li>
+<li><p>100 lp/mm → 0,70</p></li>
+<li><p>150 lp/mm → 0,55</p></li>
+<li><p>200 lp/mm → 0,45</p></li>
+</ul>
+</section>
+</section>
+<section id="oefenopgave-2-kleine-details">
+<h3>Oefenopgave 2 – Kleine details<a class="headerlink" href="#oefenopgave-2-kleine-details" title="Link to this heading"></a></h3>
+<p><strong>Gegeven:</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>40 × 30 mm</strong></p></li>
+<li><p>Kleinste detail: <strong>0,02 mm</strong></p></li>
+<li><p>Werkafstand: <strong>150 mm</strong></p></li>
+</ul>
+<p><strong>Vraag:</strong></p>
+<ul class="simple">
+<li><p>Is er een combinatie geschikt, en zo ja, welke?</p></li>
+</ul>
+<p>Hiervoor heb je de keuze uit de volgende 3 camera’s:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Camera</strong></p></th>
+<th class="head"><p><strong>Resolutie</strong></p></th>
+<th class="head"><p><strong>Sensorbreedte</strong></p></th>
+<th class="head"><p><strong>Pixelgrootte</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>1920 × 1200</p></td>
+<td><p>7,4 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>4096 × 3000</p></td>
+<td><p>12 mm</p></td>
+<td><p>2,4 µm</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>2448 × 2048</p></td>
+<td><p>8,5 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+</tbody>
+</table>
+<p>En de volgende lenzen</p>
+<section id="l1-8-mm">
+<h4>L1 – 8 mm<a class="headerlink" href="#l1-8-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 8 mm</p></li>
+<li><p>Scherpstelbereik: <strong>1 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,70</p></li>
+<li><p>50 lp/mm → 0,45</p></li>
+<li><p>100 lp/mm → 0,20</p></li>
+<li><p>200 lp/mm → 0,10</p></li>
+</ul>
+</section>
+<section id="id1">
+<h4>L2 – 16 mm<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 16 mm</p></li>
+<li><p>Scherpstelbereik: <strong>2 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,90</p></li>
+<li><p>50 lp/mm → 0,70</p></li>
+<li><p>100 lp/mm → 0,45</p></li>
+<li><p>200 lp/mm → 0,25</p></li>
+</ul>
+</section>
+<section id="l3-35-mm">
+<h4>L3 – 35 mm<a class="headerlink" href="#l3-35-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 35 mm</p></li>
+<li><p>Scherpstelbereik: <strong>4 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,95</p></li>
+<li><p>50 lp/mm → 0,85</p></li>
+<li><p>100 lp/mm → 0,70</p></li>
+<li><p>200 lp/mm → 0,50</p></li>
+</ul>
+<p>**<br />
+**</p>
+</section>
+</section>
+<section id="oefenopgave-3-groot-object">
+<h3>Oefenopgave 3 – Groot object<a class="headerlink" href="#oefenopgave-3-groot-object" title="Link to this heading"></a></h3>
+<p><strong>Gegeven:</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>200 × 120 mm</strong></p></li>
+<li><p>Kleinste detail: <strong>0,2 mm</strong></p></li>
+<li><p>Werkafstand: <strong>700 mm</strong></p></li>
+</ul>
+<p><strong>Vraag:</strong> Welke combinatie geeft:</p>
+<ul class="simple">
+<li><p>voldoende beeldveld</p></li>
+<li><p>voldoende resolutie</p></li>
+<li><p>goede MTF</p></li>
+</ul>
+<p>Je hebt de keuze uit de volgende 3 camera’s:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Camera</strong></p></th>
+<th class="head"><p><strong>Resolutie</strong></p></th>
+<th class="head"><p><strong>Sensorbreedte</strong></p></th>
+<th class="head"><p><strong>Pixelgrootte</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>1920 × 1200</p></td>
+<td><p>6,6 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>2448 × 2048</p></td>
+<td><p>8,5 mm</p></td>
+<td><p>3,45 µm</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>4096 × 3000</p></td>
+<td><p>12 mm</p></td>
+<td><p>2,9 µm</p></td>
+</tr>
+</tbody>
+</table>
+<p>En de volgende 3 lenzen</p>
+<section id="l1-25-mm">
+<h4>L1 – 25 mm<a class="headerlink" href="#l1-25-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 25 mm</p></li>
+<li><p>Scherpstelbereik: <strong>2 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,90</p></li>
+<li><p>50 lp/mm → 0,65</p></li>
+<li><p>100 lp/mm → 0,40</p></li>
+<li><p>150 lp/mm → 0,25</p></li>
+</ul>
+</section>
+<section id="l2-35-mm">
+<h4>L2 – 35 mm<a class="headerlink" href="#l2-35-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 35 mm</p></li>
+<li><p>Scherpstelbereik: <strong>3 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,95</p></li>
+<li><p>50 lp/mm → 0,85</p></li>
+<li><p>100 lp/mm → 0,65</p></li>
+<li><p>150 lp/mm → 0,50</p></li>
+<li><p>200 lp/mm → 0,40</p></li>
+</ul>
+</section>
+<section id="l3-50-mm">
+<h4>L3 – 50 mm<a class="headerlink" href="#l3-50-mm" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>brandpuntsafstand: 50 mm</p></li>
+<li><p>Scherpstelbereik: <strong>4 mm</strong></p></li>
+</ul>
+<p><strong>MTF:</strong></p>
+<ul class="simple">
+<li><p>20 lp/mm → 0,98</p></li>
+<li><p>50 lp/mm → 0,85</p></li>
+<li><p>100 lp/mm → 0,70</p></li>
+<li><p>150 lp/mm → 0,55</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="uitwerkingen">
+<h2>Uitwerkingen<a class="headerlink" href="#uitwerkingen" title="Link to this heading"></a></h2>
+<section id="opgave-1-algemene-inspectie">
+<h3>Opgave 1 – Algemene inspectie<a class="headerlink" href="#opgave-1-algemene-inspectie" title="Link to this heading"></a></h3>
+<p><strong>Gegeven</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>80 mm × 60 mm</strong></p></li>
+<li><p>Kleinste detail: <strong>0,12 mm</strong></p></li>
+<li><p>Werkafstand: <strong>230 mm</strong></p></li>
+</ul>
+<p><strong>Vraag</strong></p>
+<p>Kies een camera + lens die voldoet aan:</p>
+<ul class="simple">
+<li><p>≥ 3 px/detail</p></li>
+<li><p>volledig beeld</p></li>
+<li><p>scherpstelbaar</p></li>
+<li><p>MTF ≥ 30%</p></li>
+</ul>
+<p>Vanuit resolutie volgt dat 0.04mm/pixel</p>
+<p>Dat betekent op voor 80 mm 2000 pixels en voor 50 mm 1250 pixels; Camera B zou dan voldoen.</p>
+<p>Om die 80 mm op 8.5 mm af te beelden is dan <span class="math notranslate nohighlight">\(M = \frac{8.5}{80} = 0.0106\)</span> nodig</p>
+<p>De beeldafstand wordt dan berekend via <span class="math notranslate nohighlight">\(\frac{b}{v} = \frac{b}{230} = 0.106\)</span> , en levert b=24.4</p>
+<p>Via de lenswet volgt dan f=22, maar die zit er helaas niet bij. We kiezen daarom f=16 mm</p>
+<p>Uit de gekozen lens volgt dat b=17.2 mm en dat valt binnen het scherptelbereik van de lens (2 mm)</p>
+<p>Deze lens moet om de resolutie van de sensor volledig te benutten bij 145 LP/mm een contrast van 40% hebben en voldoet wat dat betreft.</p>
+<p>De controle of alles klopt:</p>
+<p>De vergroting <span class="math notranslate nohighlight">\(M = \frac{17.2}{230} = 0.075\)</span>. Het beeldveld wordt dan 8.5/0.075= 113 mm horizontaal, wat voldoende is en <span class="math notranslate nohighlight">\(2000 \bullet \frac{0.00345}{0.075} = 92\ mm\)</span> verticaal wat ook ruim voldoende is.</p>
+<p>De resolutie voldoet echter niet:<span class="math notranslate nohighlight">\(\frac{0.00345}{0.075} = 0.05\ mm/pixel\)</span> waar 0.04 mm/pixel gewenst was</p>
+<p>We gaan dus door naar camera C 4096x3000 12 mm 2.4 µm pixels</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{12}{80} = 0.15\]</div>
+<div class="math notranslate nohighlight">
+\[b = 0.15 \bullet v = 0.15 \bullet 230 = 34.5\]</div>
+<div class="math notranslate nohighlight">
+\[f = 30\ ideaal\ gezien\]</div>
+<p>We nemen f=25 mm, qua contrast voldoet deze: bij 172 LP/mm moet deze meer dan 30% contrast hebben, en bij 200 heeft de lens nog 40%. Qua scherpstelbaarheid voldoet de lens ook: <span class="math notranslate nohighlight">\(b = 28\ mm\)</span></p>
+<p>Controle op beeldveld horizontaal en verticaal:</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{28}{230} = 0.122\]</div>
+<p>Beeldveld horizontaal <span class="math notranslate nohighlight">\(4096 \bullet \frac{0.0029}{0.122} = 97\ mm\)</span></p>
+<p>Beeldveld verticaal <span class="math notranslate nohighlight">\(300 \bullet \frac{0.0029}{0.122} = 71\ mm\)</span></p>
+<p>Resolutie: 0.023 mm/pixel wat ook ruim voldoende is</p>
+<section id="oplossing-camera-c-l3-25-mm">
+<h4>Oplossing: Camera C + L3 (25 mm)<a class="headerlink" href="#oplossing-camera-c-l3-25-mm" title="Link to this heading"></a></h4>
+</section>
+</section>
+<section id="opgave-2-hoge-resolutie">
+<h3>Opgave 2 – Hoge resolutie<a class="headerlink" href="#opgave-2-hoge-resolutie" title="Link to this heading"></a></h3>
+<p><strong>Gegeven</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>40 × 30 mm</strong></p></li>
+<li><p>Detail: <strong>0,02 mm</strong></p></li>
+<li><p>Werkafstand: <strong>150 mm</strong></p></li>
+</ul>
+<section id="resolutie">
+<h4>Resolutie:<a class="headerlink" href="#resolutie" title="Link to this heading"></a></h4>
+<div class="math notranslate nohighlight">
+\[\frac{40}{0,02} \times 3 = 6000\text{~px}\]</div>
+<p>Geen camera haalt dit!</p>
+</section>
+<section id="conclusie-geen-oplossing-mogelijk">
+<h4>Conclusie: geen oplossing mogelijk<a class="headerlink" href="#conclusie-geen-oplossing-mogelijk" title="Link to this heading"></a></h4>
+</section>
+</section>
+<section id="opgave-3-groot-object">
+<h3>Opgave 3 – Groot object<a class="headerlink" href="#opgave-3-groot-object" title="Link to this heading"></a></h3>
+<p><strong>Gegeven</strong></p>
+<ul class="simple">
+<li><p>Object: <strong>200 × 120 mm</strong></p></li>
+<li><p>Detail: <strong>0,2 mm</strong></p></li>
+<li><p>Werkafstand: <strong>700 mm</strong></p></li>
+</ul>
+<p><strong>Vraag</strong></p>
+<ul class="simple">
+<li><p>Kies een werkende combinatie</p></li>
+<li><p>Onderbouw keuze</p></li>
+</ul>
+<section id="uitkomst">
+<h4>Uitkomst<a class="headerlink" href="#uitkomst" title="Link to this heading"></a></h4>
+<section id="id2">
+<h5>Resolutie:<a class="headerlink" href="#id2" title="Link to this heading"></a></h5>
+<div class="math notranslate nohighlight">
+\[3000px \rightarrow CameraC\]</div>
+</section>
+<section id="vergroting">
+<h5>Vergroting:<a class="headerlink" href="#vergroting" title="Link to this heading"></a></h5>
+<div class="math notranslate nohighlight">
+\[M = 12/200 = 0,06\]</div>
+</section>
+<section id="beeldafstand">
+<h5>Beeldafstand:<a class="headerlink" href="#beeldafstand" title="Link to this heading"></a></h5>
+<div class="math notranslate nohighlight">
+\[b = 42\ mm\]</div>
+</section>
+<section id="lenskeuze-f-39-6-ideaal">
+<h5>Lenskeuze: f= 39.6 ideaal<a class="headerlink" href="#lenskeuze-f-39-6-ideaal" title="Link to this heading"></a></h5>
+<ul class="simple">
+<li><p>35 mm keuze</p></li>
+</ul>
+</section>
+<section id="check">
+<h5>Check:<a class="headerlink" href="#check" title="Link to this heading"></a></h5>
+<ul class="simple">
+<li><p>b ≈ 38 mm 35 mm+3 mm kan dus</p></li>
+<li><p>M=0.054</p></li>
+<li><p>beeldveld ≈ 221 mm horizontaal, 160 mm verticaal, voldoet dus</p></li>
+<li><p>MTF ≈ 0,40</p></li>
+</ul>
+</section>
+</section>
+<section id="oplossing-camera-c-l2-35-mm">
+<h4>Oplossing: Camera C + L2 (35 mm)<a class="headerlink" href="#oplossing-camera-c-l2-35-mm" title="Link to this heading"></a></h4>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="4_camera.html" class="btn btn-neutral float-left" title="4. Hoe werkt een digitale camera" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="../practicum/index.html" class="btn btn-neutral float-right" title="Practicum opdrachten LU1" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
