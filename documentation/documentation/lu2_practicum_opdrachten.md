@@ -33,7 +33,7 @@ Opdrachten met **(extra)** zijn verdieping. Je kiest zelf welke opdrachten je do
 3. **Live kijken**: beoordeel eerst het ruwe camerabeeld en het histogram. Pas daarna ga je bewerken.
 4. **Parameters live draaien** met trackbars (sliders) in een OpenCV-venster.
 5. **Vastleggen**: sla beelden op als PNG, met de gebruikte parameters in de bestandsnaam.
-6. **Logboek**: schrijf per opdracht één regel: *beeld, parameters, wat zag ik, waarom*. Gebruik de [logboek-template](logboek.md).
+6. **Logboek**: vul per opdracht het blok in je logboek in: *beeld, code, parameters, wat zag ik, waarom*. Download de [Word-template van het logboek](logboek.md).
 7. **Terugblikken**: heb je antwoord op je leervraag, en wat neem je mee naar het volgende practicum?
 
 **Tweetallen.** Je werkt met z'n tweeën aan één opstelling. Wissel per opdracht van rol: de één bedient de opstelling (voorwerpen, licht, camera), de ander programmeert. Ieder van jullie houdt een eigen logboek bij en moet elke keuze zelf kunnen uitleggen.
