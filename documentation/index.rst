@@ -24,6 +24,7 @@ Welkom bij de Advanced Vision With Python opdrachten
    :caption: LU1 Optica:
 
    documentation/lu1_reader.md
+   documentation/lu1_practicum_opdrachten.md
    documentation/optica.md
    documentation/lu1_python_1_licht.md
    documentation/brandpuntsafstand.md
