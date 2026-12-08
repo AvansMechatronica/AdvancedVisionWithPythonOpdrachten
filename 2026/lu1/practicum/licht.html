@@ -1,0 +1,502 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practicum Licht &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Practicum Camera en lens" href="camera_lens.html" />
+    <link rel="prev" title="Practicum opdrachten LU1" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reader/index.html">Reader LU1: optica in een vision-systeem</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Practicum opdrachten LU1</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#logboek">Logboek</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#de-practica">De practica</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Practicum Licht</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#materiaal">Materiaal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-1-het-zichtbare-spectrum-en-kleurwaarneming-15-minuten-plus-10-minuten-opstelling-en-instellingen">Opdracht 1: Het zichtbare spectrum en kleurwaarneming (15 minuten, plus 10 minuten opstelling en instellingen)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-2-kleurreflectie-en-spectrale-inhoud-van-licht-15-minuten">Opdracht 2: Kleurreflectie en spectrale inhoud van licht (15 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-3-reflectie-en-absorptie-10-minuten">Opdracht 3: Reflectie en absorptie (10 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-4-contrast-creeren-10-minuten">Opdracht 4: Contrast creëren (10 minuten)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdracht-5-verlichtingstechnieken-15-minuten-inclusief-eindopdracht">Opdracht 5: Verlichtingstechnieken (15 minuten, inclusief eindopdracht)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eindopdracht-kies-de-juiste-verlichting">Eindopdracht: Kies de juiste verlichting</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera_lens.html">Practicum Camera en lens</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Practicum opdrachten LU1</a></li>
+      <li class="breadcrumb-item active">Practicum Licht</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/practicum/licht.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="practicum-licht">
+<h1>Practicum Licht<a class="headerlink" href="#practicum-licht" title="Link to this heading"></a></h1>
+<p><strong>Hoe beïnvloedt licht de kwaliteit en bruikbaarheid van een beeld voor inspectiedoeleinden?</strong></p>
+<p>Licht is een essentieel aspect bij beeldvorming. Goede verlichting is daarom een vereiste bij elk beeldvormingssysteem. In dit practicum ga je aan de slag met een Daheng camera en Galaxy Viewer, de Daheng software om camerainstellingen aan te passen.</p>
+<p><strong>Hoort bij:</strong> <a class="reference internal" href="../reader/index.html"><span class="std std-doc">Reader LU1</span></a>, hoofdstuk 2 <em>Belichting in machine vision</em>.</p>
+<p><strong>Logboek:</strong> houd je metingen, observaties en antwoorden bij in het <a class="reference internal" href="index.html#logboek"><span class="std std-ref">logboek practicum LU1</span></a>.</p>
+<p><strong>Tijd:</strong> 75 minuten effectief: opstelling en camera-instellingen 10, opdracht 1 15, opdracht 2 15, opdracht 3 10, opdracht 4 10, opdracht 5 met eindopdracht 15.</p>
+<section id="materiaal">
+<h2>Materiaal<a class="headerlink" href="#materiaal" title="Link to this heading"></a></h2>
+<p>Opstelling:</p>
+<ul class="simple">
+<li><p>Daheng camera met 8-12 mm lens</p></li>
+<li><p>Rode, groene, blauwe, zwarte voorwerpen</p></li>
+<li><p>Wit papier, zwart papier, aluminiumfolie, mat en glanzend plastic</p></li>
+<li><p>Verschillende lichtbronnen:</p>
+<ul>
+<li><p>LED wit</p></li>
+<li><p>warm wit</p></li>
+<li><p>koud wit</p></li>
+</ul>
+</li>
+</ul>
+<section id="verlichting">
+<h3>Verlichting<a class="headerlink" href="#verlichting" title="Link to this heading"></a></h3>
+<p>In dit practicum maken we gebruik van LED-lichtbronnen die ingesteld kunnen worden op: (1) LED wit, (2) warm wit en (3) koud wit.</p>
+<p>In het RGB-kleursysteem zijn de kleuren opgebouwd uit Rood, Groen en Blauw. De kleur zwart komt digitaal overeen met de waarden R=0, G=0 en B=0. Voor een 8-bit beeldvormingssysteem heeft wit digitaal de waarden R=255, G=255 en B=255.</p>
+<p>Witte lichtkleuren bij LED-verlichting worden echter niet uitgedrukt in RGB-waarden, maar in Kelvin (K), omdat ze een kleurtemperatuur hebben in plaats van een mengsel van de drie RGB-kleuren.</p>
+<ul class="simple">
+<li><p>LED wit (neutraal / helder wit): ca. 4000K (RGB-benadering: R=255, G=255, B=250)</p></li>
+<li><p>Warm wit: 2700K – 3000K (RGB-benadering met een gele gloed: R=255, G=241, B=224)</p></li>
+<li><p>Koud wit (daglicht): 5000K – 6500K (RGB-benadering met een blauwe gloed: R=225, G=235, B=255)</p></li>
+</ul>
+</section>
+</section>
+<section id="opdracht-1-het-zichtbare-spectrum-en-kleurwaarneming-15-minuten-plus-10-minuten-opstelling-en-instellingen">
+<h2>Opdracht 1: Het zichtbare spectrum en kleurwaarneming (15 minuten, plus 10 minuten opstelling en instellingen)<a class="headerlink" href="#opdracht-1-het-zichtbare-spectrum-en-kleurwaarneming-15-minuten-plus-10-minuten-opstelling-en-instellingen" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> je begrijpt dat camera’s kleurinformatie registreren via RGB-kanalen en dat objectkleur afhangt van de lichtbron.</p>
+<section id="camera-instellingen">
+<h3>Camera-instellingen<a class="headerlink" href="#camera-instellingen" title="Link to this heading"></a></h3>
+<p>Voor dit practicum worden enkele automatische camerafuncties uitgeschakeld. Hierdoor blijven de instellingen tijdens alle metingen gelijk en zijn de resultaten onderling vergelijkbaar.</p>
+<p><strong>White balance auto</strong></p>
+<ul class="simple">
+<li><p><em>Functie:</em> white balance (witbalans) corrigeert kleurafwijkingen die worden veroorzaakt door de kleur van de lichtbron. Het doel is ervoor te zorgen dat een wit object ook daadwerkelijk wit wordt weergegeven.</p></li>
+<li><p><em>Effect van white balance ON:</em> de camera probeert automatisch de kleur van de lichtbron te bepalen en corrigeert de RGB-kanalen zodat kleuren natuurlijk ogen.</p></li>
+<li><p><em>Effect van white balance OFF:</em> de camera voert geen kleurcorrectie uit. Veranderingen in de lichtkleur worden daardoor direct zichtbaar in het beeld.</p></li>
+<li><p><em>Waarom uitschakelen?</em> In dit practicum willen we juist onderzoeken hoe verschillende lichtbronnen de waargenomen kleur beïnvloeden.</p></li>
+</ul>
+<p><strong>Gain auto</strong></p>
+<ul class="simple">
+<li><p><em>Functie:</em> gain is een elektronische versterking van het camerasignaal.</p></li>
+<li><p><em>Effect van hoge gain:</em> beeld wordt helderder; beeldruis neemt toe; kleine kleur- en intensiteitsverschillen worden minder betrouwbaar.</p></li>
+<li><p><em>Effect van lage gain:</em> minder ruis; betere beeldkwaliteit; hogere lichtintensiteit of een langere belichtingstijd nodig.</p></li>
+<li><p><em>Waarom uitschakelen?</em> Wanneer gain automatisch wordt aangepast, kunnen helderheidsverschillen veroorzaakt door de lichtbron gedeeltelijk door de camera worden gecompenseerd. Daardoor worden de meetresultaten minder betrouwbaar.</p></li>
+</ul>
+<p><strong>Exposure auto</strong></p>
+<ul class="simple">
+<li><p><em>Functie:</em> exposure bepaalt hoe lang de beeldsensor licht verzamelt voordat een beeld wordt opgeslagen.</p></li>
+<li><p><em>Effect korte exposure:</em> donkerder beeld; minder bewegingsonscherpte; minder kans op overbelichting.</p></li>
+<li><p><em>Effect lange exposure:</em> helderder beeld; meer lichtinformatie; grotere kans op overbelichting of bewegingsonscherpte.</p></li>
+<li><p><em>Waarom uitschakelen?</em> Wanneer exposure automatisch wordt aangepast, maakt de camera donkere scènes vanzelf helderder. Hierdoor worden verschillen tussen de gebruikte lichtbronnen minder zichtbaar.</p></li>
+</ul>
+<p><strong>Waarom worden alle automatische functies uitgeschakeld?</strong></p>
+<p>Bij een experiment wil je slechts één variabele tegelijk veranderen. In dit practicum onderzoeken we de invloed van de lichtbron. Als White Balance, Gain of Exposure automatisch worden aangepast, verandert de camera zelf ook instellingen en wordt het moeilijk om de invloed van het licht te beoordelen.</p>
+<p>Stel daarom met Galaxy Viewer de camera in op:</p>
+<ul class="simple">
+<li><p>White Balance Auto = OFF</p></li>
+<li><p>Gain Auto = OFF</p></li>
+<li><p>Exposure Auto = OFF</p></li>
+</ul>
+<p>Zo verandert alleen de lichtbron en blijven de camera-instellingen gelijk.</p>
+</section>
+<section id="instellen-van-de-lens">
+<h3>Instellen van de lens<a class="headerlink" href="#instellen-van-de-lens" title="Link to this heading"></a></h3>
+<p>Voordat het experiment wordt uitgevoerd, moet de camera correct worden scherpgesteld. Een onscherp beeld maakt het moeilijk om kleuren en helderheden goed te beoordelen.</p>
+<p><strong>Focus.</strong> Met de focusring wordt bepaald op welke afstand objecten scherp worden weergegeven.</p>
+<ol class="arabic simple">
+<li><p>Plaats een wit vel A4-papier op de werktafel en positioneer de camera zodanig dat het papier grotendeels zichtbaar is.</p></li>
+<li><p>Draai voorzichtig aan de focusring.</p></li>
+<li><p>Zoek de stand waarbij de randen van het papier het scherpst zichtbaar zijn.</p></li>
+<li><p>Verander de focusinstelling daarna niet meer.</p></li>
+</ol>
+<p><strong>Diafragma (F-stop).</strong> Het diafragma regelt hoeveel licht door de lens op de sensor valt.</p>
+<ul class="simple">
+<li><p>Lager F-getal → meer licht.</p></li>
+<li><p>Hoger F-getal → minder licht.</p></li>
+</ul>
+<p>In dit practicum wordt nog niet nader ingegaan op de exacte werking van het diafragma. Stel het diafragma in op het midden van het bereik.</p>
+<p><strong>Waarom deze instellingen vastzetten?</strong> Net zoals white balance, gain en exposure tijdens het experiment niet mogen veranderen, moeten ook de lensinstellingen constant blijven. Alleen dan kunnen verschillen in het beeld worden toegeschreven aan de gebruikte lichtbron.</p>
+</section>
+<section id="experiment">
+<h3>Experiment<a class="headerlink" href="#experiment" title="Link to this heading"></a></h3>
+<p>Doorloop de volgende stappen:</p>
+<p><strong>Stap 1:</strong> Maak onder verschillende witlicht-lichtbronnen opnames van het witte A4-papier en sla deze beelden en het histogram op. Let op de naamgeving, zodat je later de beelden nog een keer kunt inspecteren om de vragen te beantwoorden. Gebruik de volgende witlichtkleuren:</p>
+<ul class="simple">
+<li><p>LED wit,</p></li>
+<li><p>warm wit,</p></li>
+<li><p>koud wit.</p></li>
+</ul>
+<p><strong>Stap 2:</strong> White balance inschakelen.</p>
+<p><strong>Stap 4:</strong> Maak onder verschillende witlicht-lichtbronnen opnames van het witte A4-papier en sla deze beelden en het histogram op. Let op de naamgeving, zodat je later de beelden nog een keer kunt inspecteren om de vragen te beantwoorden. Gebruik de volgende witlichtkleuren:</p>
+<ul class="simple">
+<li><p>LED wit,</p></li>
+<li><p>warm wit,</p></li>
+<li><p>koud wit.</p></li>
+</ul>
+<p><strong>Stap 5:</strong> Voer een analyse uit op de gemaakte beelden en beantwoord de volgende vragen:</p>
+<p>a. Vergelijk de RGB-waarden die zijn gemeten voor de verschillende lichtbronnen. Welke verschillen vallen op?</p>
+<p>b. Waarom levert hetzelfde witte papier verschillende RGB-waarden op onder warm wit, neutraal wit en koud wit licht?</p>
+<p>c. Wat verandert er in het beeld indien white balance Auto ON is?</p>
+<p>d. Waarom wordt een wit object onder verschillende lichtbronnen toch als wit weergegeven wanneer white balance auto is ingeschakeld?</p>
+</section>
+</section>
+<section id="opdracht-2-kleurreflectie-en-spectrale-inhoud-van-licht-15-minuten">
+<h2>Opdracht 2: Kleurreflectie en spectrale inhoud van licht (15 minuten)<a class="headerlink" href="#opdracht-2-kleurreflectie-en-spectrale-inhoud-van-licht-15-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> je begrijpt dat een object alleen die golflengten kan reflecteren die aanwezig zijn in de lichtbron.</p>
+<p><strong>Opstelling:</strong> rood blokje, groen blokje, blauw blokje.</p>
+<p><strong>Camera-instellingen:</strong> White Balance Auto OFF, Gain Auto OFF, Exposure Auto OFF. Lensinstellingen niet meer wijzigen.</p>
+<section id="experiment-1-white-balance-off">
+<h3>Experiment 1: White Balance OFF<a class="headerlink" href="#experiment-1-white-balance-off" title="Link to this heading"></a></h3>
+<p><strong>Stap 1:</strong> Plaats de drie blokjes naast elkaar op een wit A4-papier.</p>
+<p><strong>Stap 2:</strong> Maak een opname onder de volgende lichtcondities:</p>
+<ul class="simple">
+<li><p>warm wit,</p></li>
+<li><p>neutraal wit,</p></li>
+<li><p>koud wit.</p></li>
+</ul>
+<p><strong>Stap 3:</strong> Noteer je observaties. Gebruik hiervoor de volgende vragen:</p>
+<ul class="simple">
+<li><p>Welk blokje verandert het meest?</p></li>
+<li><p>Welk blokje blijft het best zichtbaar?</p></li>
+<li><p>Worden sommige kleuren donkerder?</p></li>
+</ul>
+</section>
+<section id="experiment-2-white-balance-on">
+<h3>Experiment 2: White Balance ON<a class="headerlink" href="#experiment-2-white-balance-on" title="Link to this heading"></a></h3>
+<p>Bij dit experiment zet je de white balance aan. Voer de volgende stappen uit:</p>
+<p><strong>Stap 1:</strong> Plaats de drie blokjes naast elkaar op een wit A4-papier.</p>
+<p><strong>Stap 2:</strong> Maak een opname onder de volgende lichtcondities:</p>
+<ul class="simple">
+<li><p>warm wit,</p></li>
+<li><p>neutraal wit,</p></li>
+<li><p>koud wit.</p></li>
+</ul>
+<p><strong>Stap 3:</strong> Noteer je observaties. Gebruik hiervoor de volgende vragen:</p>
+<ul class="simple">
+<li><p>Welk blokje verandert het meest?</p></li>
+<li><p>Welk blokje blijft het best zichtbaar?</p></li>
+<li><p>Worden sommige kleuren donkerder?</p></li>
+</ul>
+</section>
+<section id="experiment-3-gebruik-zuiver-rgb-licht">
+<h3>Experiment 3: Gebruik zuiver RGB-licht<a class="headerlink" href="#experiment-3-gebruik-zuiver-rgb-licht" title="Link to this heading"></a></h3>
+<p>Maak met je telefoon een zuivere rode, groene en blauwe kleur.</p>
+<ul class="simple">
+<li><p>Een rood scherm ontstaat voor de digitale RGB-waarde: R=255, G=0 en B=0.</p></li>
+<li><p>Een groen scherm ontstaat voor de digitale RGB-waarde: R=0, G=255 en B=0.</p></li>
+<li><p>Een blauw scherm ontstaat voor de digitale RGB-waarde: R=0, G=0 en B=255.</p></li>
+</ul>
+<p><strong>Stap 1:</strong> Verlicht de blokjes met:</p>
+<ul class="simple">
+<li><p>rood scherm, en noteer de observatie,</p></li>
+<li><p>groen scherm, en noteer de observatie,</p></li>
+<li><p>blauw scherm, en noteer de observatie.</p></li>
+</ul>
+</section>
+</section>
+<section id="opdracht-3-reflectie-en-absorptie-10-minuten">
+<h2>Opdracht 3: Reflectie en absorptie (10 minuten)<a class="headerlink" href="#opdracht-3-reflectie-en-absorptie-10-minuten" title="Link to this heading"></a></h2>
+<p>In deze opdracht ga je aan het werk met materiaaleigenschappen die invloed hebben op reflectie en absorptie van licht.</p>
+<p><strong>Leerdoel:</strong> je begrijpt:</p>
+<ul class="simple">
+<li><p>waarom iets zwart lijkt;</p></li>
+<li><p>waarom iets wit lijkt;</p></li>
+<li><p>het verschil tussen diffuse en spiegelende reflectie;</p></li>
+<li><p>het effect van transmissie.</p></li>
+</ul>
+<p><strong>Materiaal:</strong> wit papier, zwart papier, aluminiumfolie, mat kunststof, glanzend kunststof, prisma.</p>
+<section id="id1">
+<h3>Experiment<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Bij de experimenten wordt onderscheid gemaakt tussen wit papier, zwart papier, aluminiumfolie, en mat / glanzend kunststof.</p>
+<p>Belicht wit papier, zwart papier en aluminiumfolie onder dezelfde hoek met wit licht.</p>
+<ul class="simple">
+<li><p>Meet de pixel-RGB-waarde voor wit papier, zwart papier en aluminiumfolie.</p></li>
+</ul>
+<p>Voor mat kunststof:</p>
+<ul class="simple">
+<li><p>Kantel het materiaal langzaam over enkele graden en maak een opname.</p></li>
+<li><p>Observeer:</p>
+<ul>
+<li><p>verandert de helderheid?</p></li>
+<li><p>ontstaan er felle lichtvlekken?</p></li>
+<li><p>blijft de kleur gelijk?</p></li>
+<li><p>blijft hetzelfde detail zichtbaar?</p></li>
+</ul>
+</li>
+</ul>
+<p>Voor glanzend kunststof:</p>
+<ul class="simple">
+<li><p>Kantel het materiaal langzaam over enkele graden en maak een opname.</p></li>
+<li><p>Observeer:</p>
+<ul>
+<li><p>verandert de helderheid?</p></li>
+<li><p>ontstaan er felle lichtvlekken?</p></li>
+<li><p>blijft de kleur gelijk?</p></li>
+<li><p>blijft hetzelfde detail zichtbaar?</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="opdracht-4-contrast-creeren-10-minuten">
+<h2>Opdracht 4: Contrast creëren (10 minuten)<a class="headerlink" href="#opdracht-4-contrast-creeren-10-minuten" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> je leert dat contrast niet vanzelf ontstaat, maar kan worden ontworpen.</p>
+<section id="experiment-a">
+<h3>Experiment A<a class="headerlink" href="#experiment-a" title="Link to this heading"></a></h3>
+<p>Leg voorwerpen op verschillende achtergronden. Bijvoorbeeld:</p>
+<ul class="simple">
+<li><p>rode dop op rode achtergrond,</p></li>
+<li><p>rode dop op blauwe achtergrond.</p></li>
+</ul>
+<p><strong>Opdracht:</strong> vergelijk de histogrammen en noteer je observatie. Gebruik hiervoor het kleurcontrast en het helderheidscontrast.</p>
+</section>
+<section id="experiment-b">
+<h3>Experiment B<a class="headerlink" href="#experiment-b" title="Link to this heading"></a></h3>
+<p>Gebruik de kleurencirkel.</p>
+<a class="reference internal image-reference" href="../../_images/kleurencirkel.png"><img alt="Kleurencirkel met complementaire kleuren" src="../../_images/kleurencirkel.png" style="width: 250px;" />
+</a>
+<p><em>Figuur: kleurencirkel met complementaire kleuren</em></p>
+<p><strong>Voorwerpen:</strong> rood, groen, blauw, geel.</p>
+<p><strong>Achtergronden:</strong> complementaire kleuren. Dit zijn kleuren die tegenover elkaar staan in de kleurencirkel.</p>
+<p><strong>Bepalen:</strong> welke complementaire kleur zou je kiezen als achtergrond om de detectie van een rood object zo betrouwbaar mogelijk te maken? Motiveer je keuze met behulp van de kleurencirkel.</p>
+</section>
+</section>
+<section id="opdracht-5-verlichtingstechnieken-15-minuten-inclusief-eindopdracht">
+<h2>Opdracht 5: Verlichtingstechnieken (15 minuten, inclusief eindopdracht)<a class="headerlink" href="#opdracht-5-verlichtingstechnieken-15-minuten-inclusief-eindopdracht" title="Link to this heading"></a></h2>
+<p><strong>Leerdoel:</strong> je ontdekt dat de keuze van verlichting een grote invloed heeft op welke informatie zichtbaar wordt in een beeld. De optimale verlichting hangt af van de inspectietaak.</p>
+<p><strong>Benodigdheden:</strong></p>
+<ul class="simple">
+<li><p>Camera</p></li>
+<li><p>LED-lamp</p></li>
+<li><p>Vel wit papier</p></li>
+<li><p>Metalen munt</p></li>
+<li><p>Opgeschuurd stukje metaal of schuurpapier</p></li>
+<li><p>Kunststof dop met gat</p></li>
+<li><p>Schroef of moer</p></li>
+<li><p>Liniaal</p></li>
+</ul>
+<section id="experiment-1-frontlight">
+<h3>Experiment 1: Frontlight<a class="headerlink" href="#experiment-1-frontlight" title="Link to this heading"></a></h3>
+<p><strong>Opstelling:</strong> plaats de lichtbron zo dicht mogelijk bij de camera-as.</p>
+<p><strong>Te inspecteren object:</strong> munt of kunststof dop.</p>
+<p><strong>Opdracht:</strong></p>
+<ol class="arabic simple">
+<li><p>Maak een opname.</p></li>
+<li><p>Beschrijf de zichtbaarheid van:</p>
+<ul class="simple">
+<li><p>vorm</p></li>
+<li><p>textuur</p></li>
+<li><p>krassen</p></li>
+<li><p>contouren</p></li>
+</ul>
+</li>
+</ol>
+<p><strong>Reflectievraag:</strong> wanneer zou je frontlight kiezen?</p>
+</section>
+<section id="experiment-2-zijlicht-dark-field-principe">
+<h3>Experiment 2: Zijlicht (dark field principe)<a class="headerlink" href="#experiment-2-zijlicht-dark-field-principe" title="Link to this heading"></a></h3>
+<p><strong>Opstelling:</strong> plaats de lamp onder een hoek van ongeveer 10° tot 30° ten opzichte van het oppervlak.</p>
+<p><strong>Te inspecteren object:</strong> schuurpapier, munt of een metalen oppervlak met krasjes.</p>
+<p><strong>Opdracht:</strong></p>
+<ol class="arabic simple">
+<li><p>Maak een opname met frontlight.</p></li>
+<li><p>Maak een opname met zijlicht.</p></li>
+<li><p>Vergelijk beide beelden.</p></li>
+</ol>
+<p><strong>Reflectievraag:</strong> welke verlichting is beter voor krasdetectie?</p>
+</section>
+<section id="experiment-3-backlight">
+<h3>Experiment 3: Backlight<a class="headerlink" href="#experiment-3-backlight" title="Link to this heading"></a></h3>
+<p><strong>Opstelling:</strong> plaats de lichtbron achter het object.</p>
+<p>Camera → Object → Lichtbron</p>
+<p><strong>Te inspecteren object:</strong> ring, kunststof dop met gat, moer, liniaal.</p>
+<p><strong>Opdracht:</strong></p>
+<ol class="arabic simple">
+<li><p>Maak een silhouetopname.</p></li>
+</ol>
+<p><strong>Reflectievraag:</strong> voor welke inspectie is backlight ideaal?</p>
+</section>
+<section id="experiment-4-diffuus-licht">
+<h3>Experiment 4: Diffuus licht<a class="headerlink" href="#experiment-4-diffuus-licht" title="Link to this heading"></a></h3>
+<p><strong>Opstelling:</strong> plaats een wit vel papier tussen lamp en object.</p>
+<p>Lamp → Papier → Object → Camera</p>
+<p><strong>Te inspecteren object:</strong> glanzende munt of metalen onderdeel.</p>
+<p><strong>Opdracht:</strong></p>
+<ol class="arabic simple">
+<li><p>Maak een foto zonder diffuser.</p></li>
+<li><p>Maak een foto met diffuser.</p></li>
+<li><p>Vergelijk de reflecties.</p></li>
+</ol>
+<p><strong>Reflectievraag:</strong> waarom wordt diffuus licht vaak gebruikt bij glanzende producten?</p>
+</section>
+<section id="experiment-5-direct-licht">
+<h3>Experiment 5: Direct licht<a class="headerlink" href="#experiment-5-direct-licht" title="Link to this heading"></a></h3>
+<p><strong>Opstelling:</strong> richt een felle LED rechtstreeks op een metalen oppervlak.</p>
+<p><strong>Te inspecteren object:</strong> munt of glanzend metaal.</p>
+<p><strong>Opdracht:</strong></p>
+<ol class="arabic simple">
+<li><p>Maak een opname.</p></li>
+<li><p>Zoek gebieden waarin details verdwijnen.</p></li>
+</ol>
+<p><strong>Reflectievraag:</strong> waarom vermijden industriële vision-systemen vaak direct licht op glanzende oppervlakken?</p>
+</section>
+</section>
+<section id="eindopdracht-kies-de-juiste-verlichting">
+<h2>Eindopdracht: Kies de juiste verlichting<a class="headerlink" href="#eindopdracht-kies-de-juiste-verlichting" title="Link to this heading"></a></h2>
+<p>Vul onderstaande tabel in (in je logboek):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Inspectietaak</p></th>
+<th class="head"><p>Beste verlichting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Krasdetectie</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Diameter meten</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Kleurcontrole</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Glanzend object inspecteren</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Gatdetectie</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>Oppervlaktetextuur beoordelen</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="index.html" class="btn btn-neutral float-left" title="Practicum opdrachten LU1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="camera_lens.html" class="btn btn-neutral float-right" title="Practicum Camera en lens" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

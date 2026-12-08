@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practicum 4: Blobs, contouren en meten &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="Practicum 5: Kleurdomeinen" href="practicum_5_kleurdomeinen.html" />
+    <link rel="prev" title="Practicum 3: Filters en segmentatie" href="practicum_3_filters_segmentatie.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/index.html">Overzicht LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/reader/index.html">Reader LU1: optica in een vision-systeem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu1/python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Practicum opdrachten</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#voorbereiding-voor-practicum-1">Voorbereiding: vóór practicum 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#zo-werk-je-in-het-practicum">Zo werk je in het practicum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#je-schrijft-zelf-de-code">Je schrijft zelf de code</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#de-practica">De practica</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="practicum_template.html">Practicum template</a></li>
+<li class="toctree-l3"><a class="reference internal" href="logboek.html">Logboek</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_1_daheng_histogram.html">Practicum 1: Kennismaken met de DahengLibrary; histogram en contrast</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_2_morfologie.html">Practicum 2: Morfologie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_3_filters_segmentatie.html">Practicum 3: Filters en segmentatie</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Practicum 4: Blobs, contouren en meten</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#leerdoelen">Leerdoelen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opstelling-en-belichting">Opstelling en belichting</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#opdrachten">Opdrachten</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-voor-jezelf">Check voor jezelf</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_5_kleurdomeinen.html">Practicum 5: Kleurdomeinen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="practicum_6_edge_detectie.html">Practicum 6: Edge detectie</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Practicum opdrachten</a></li>
+      <li class="breadcrumb-item active">Practicum 4: Blobs, contouren en meten</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu2/practicum/practicum_4_blobs_meten.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="practicum-4-blobs-contouren-en-meten">
+<h1>Practicum 4: Blobs, contouren en meten<a class="headerlink" href="#practicum-4-blobs-contouren-en-meten" title="Link to this heading"></a></h1>
+<p><strong>Hoort bij:</strong> werkcollege 5 (Blobs en segmentatie). Notebook <em>Blobs/Contouren</em>.</p>
+<p>Kopieer de <a class="reference internal" href="practicum_template.html"><span class="std std-doc">practicum template</span></a> naar <code class="docutils literal notranslate"><span class="pre">practicum_4.py</span></code> en schrijf je code in <code class="docutils literal notranslate"><span class="pre">maak_sliders()</span></code> en <code class="docutils literal notranslate"><span class="pre">verwerk()</span></code>.</p>
+<section id="leerdoelen">
+<h2>Leerdoelen<a class="headerlink" href="#leerdoelen" title="Link to this heading"></a></h2>
+<p>Na dit practicum kun je:</p>
+<ul class="simple">
+<li><p>voorwerpen in een live camerabeeld tellen met contouren;</p></li>
+<li><p>per voorwerp oppervlakte, omtrek, zwaartepunt en omschrijvende rechthoek bepalen;</p></li>
+<li><p>voorwerpen herkennen aan eenvoudige vormkenmerken;</p></li>
+<li><p>pixels omrekenen naar millimeters.</p></li>
+</ul>
+</section>
+<section id="opstelling-en-belichting">
+<h2>Opstelling en belichting<a class="headerlink" href="#opstelling-en-belichting" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Backlight: scherpe silhouetten maken contouren betrouwbaar. Frontlight gebruik je alleen in opdracht 5.</p></li>
+<li><p>Camera zo recht mogelijk boven de tafel. Een waterpas-app op je telefoon helpt.</p></li>
+<li><p>Voorwerpen: pen, sleutel, USB-stick, batterij, paperclip, en een munt van 2 euro (25,75 mm) als maatstaf.</p></li>
+</ul>
+</section>
+<section id="opdrachten">
+<h2>Opdrachten<a class="headerlink" href="#opdrachten" title="Link to this heading"></a></h2>
+<section id="opdracht-1-tellen-10-min">
+<h3>Opdracht 1: Tellen (10 min)<a class="headerlink" href="#opdracht-1-tellen-10-min" title="Link to this heading"></a></h3>
+<p>Schrijf code die de voorwerpen in het live beeld vindt, hun omtrek tekent, elk voorwerp een nummer geeft en het aantal in beeld zet. Negeer kleine vlekjes met een slider voor de minimale oppervlakte.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code class="docutils literal notranslate"><span class="pre">cv2.threshold()</span></code> met <code class="docutils literal notranslate"><span class="pre">cv2.THRESH_BINARY_INV</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.findContours()</span></code> met <code class="docutils literal notranslate"><span class="pre">cv2.RETR_EXTERNAL</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.contourArea()</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.drawContours()</span></code> en <code class="docutils literal notranslate"><span class="pre">cv2.putText()</span></code>.</p>
+</div>
+</section>
+<section id="opdracht-2-eigenschappen-15-min">
+<h3>Opdracht 2: Eigenschappen (15 min)<a class="headerlink" href="#opdracht-2-eigenschappen-15-min" title="Link to this heading"></a></h3>
+<p>Breid je code uit: toon per voorwerp de oppervlakte, de omtrek, het zwaartepunt en de omschrijvende rechthoek.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code class="docutils literal notranslate"><span class="pre">cv2.contourArea()</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.arcLength()</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.moments()</span></code> (zwaartepunt: <code class="docutils literal notranslate"><span class="pre">cx</span> <span class="pre">=</span> <span class="pre">M[&quot;m10&quot;]</span> <span class="pre">/</span> <span class="pre">M[&quot;m00&quot;]</span></code>, <code class="docutils literal notranslate"><span class="pre">cy</span> <span class="pre">=</span> <span class="pre">M[&quot;m01&quot;]</span> <span class="pre">/</span> <span class="pre">M[&quot;m00&quot;]</span></code>), <code class="docutils literal notranslate"><span class="pre">cv2.boundingRect()</span></code>, <code class="docutils literal notranslate"><span class="pre">cv2.rectangle()</span></code> en <code class="docutils literal notranslate"><span class="pre">cv2.circle()</span></code>.</p>
+</div>
+</section>
+<section id="opdracht-3-herkennen-20-min">
+<h3>Opdracht 3: Herkennen (20 min)<a class="headerlink" href="#opdracht-3-herkennen-20-min" title="Link to this heading"></a></h3>
+<p>Schrijf code die pen, batterij, munt en sleutel onderscheidt met eenvoudige kenmerken en de naam bij elk voorwerp zet:</p>
+<ul class="simple">
+<li><p>de verhouding lengte/breedte;</p></li>
+<li><p>hoe rond het voorwerp is;</p></li>
+<li><p>of er een gat in zit.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Lengte en breedte van een gedraaid voorwerp: <code class="docutils literal notranslate"><span class="pre">cv2.minAreaRect()</span></code>. Rondheid: <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">np.pi</span> <span class="pre">*</span> <span class="pre">oppervlakte</span> <span class="pre">/</span> <span class="pre">omtrek**2</span></code> (1 is een perfecte cirkel). Gaten vind je met <code class="docutils literal notranslate"><span class="pre">cv2.findContours()</span></code> en <code class="docutils literal notranslate"><span class="pre">cv2.RETR_CCOMP</span></code>: een contour met een ouder in <code class="docutils literal notranslate"><span class="pre">hierarchy</span></code> is een gat.</p>
+</div>
+</section>
+<section id="opdracht-4-millimeters-15-min">
+<h3>Opdracht 4: Millimeters (15 min)<a class="headerlink" href="#opdracht-4-millimeters-15-min" title="Link to this heading"></a></h3>
+<p>Schrijf code die met de munt bepaalt hoeveel millimeter één pixel is, en daarmee de lengte van de pen en de batterij in millimeters in beeld zet. Vergelijk met een liniaal. Wat gebeurt er als je de camera iets schuin zet of de hoogte verandert?</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>De diameter van de munt in pixels met <code class="docutils literal notranslate"><span class="pre">cv2.minEnclosingCircle()</span></code>. Dan <code class="docutils literal notranslate"><span class="pre">mm_per_pixel</span> <span class="pre">=</span> <span class="pre">25.75</span> <span class="pre">/</span> <span class="pre">diameter_pixels</span></code>. De lengte van een voorwerp uit <code class="docutils literal notranslate"><span class="pre">cv2.minAreaRect()</span></code>.</p>
+</div>
+</section>
+<section id="opdracht-5-template-matching-extra-15-min">
+<h3>Opdracht 5: Template matching (extra, 15 min)<a class="headerlink" href="#opdracht-5-template-matching-extra-15-min" title="Link to this heading"></a></h3>
+<p>Schrijf code die één voorwerp, bijvoorbeeld je eigen sleutel, live terugvindt in het beeld. Maak eerst een uitsnede van de sleutel en sla die op. Werkt het nog als je de sleutel draait?</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Een uitsnede maken met NumPy-slicing en <code class="docutils literal notranslate"><span class="pre">cv2.imwrite()</span></code>, later inlezen met <code class="docutils literal notranslate"><span class="pre">cv2.imread()</span></code>. Zoeken met <code class="docutils literal notranslate"><span class="pre">cv2.matchTemplate()</span></code> en <code class="docutils literal notranslate"><span class="pre">cv2.TM_CCOEFF_NORMED</span></code>, de beste plek met <code class="docutils literal notranslate"><span class="pre">cv2.minMaxLoc()</span></code>.</p>
+</div>
+</section>
+</section>
+<section id="check-voor-jezelf">
+<h2>Check voor jezelf<a class="headerlink" href="#check-voor-jezelf" title="Link to this heading"></a></h2>
+<p>Je hebt dit practicum afgerond als je dit hebt: een live overlay met per voorwerp de naam en de lengte in millimeters.</p>
+<p>Vergeet niet terug te blikken in je <a class="reference internal" href="logboek.html"><span class="std std-doc">logboek</span></a>: heb je antwoord op je leervraag?</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="practicum_3_filters_segmentatie.html" class="btn btn-neutral float-left" title="Practicum 3: Filters en segmentatie" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="practicum_5_kleurdomeinen.html" class="btn btn-neutral float-right" title="Practicum 5: Kleurdomeinen" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

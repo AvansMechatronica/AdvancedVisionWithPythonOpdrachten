@@ -1,0 +1,352 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Hoe werkt een digitale camera &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="5. Selectie van camera en lens" href="5_selectie.html" />
+    <link rel="prev" title="3. Waarom een lens gebruiken" href="3_lens.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reader LU1: optica in een vision-systeem</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2_belichting.html">2. Belichting in machine vision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4. Hoe werkt een digitale camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#procesbeschrijving">Procesbeschrijving</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#werkingsprincipe-sensoren">Werkingsprincipe sensoren</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ccd-charge-coupled-device">CCD (Charge-Coupled Device)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cmos-complementary-metal-oxide-semiconductor">CMOS (Complementary Metal-Oxide Semiconductor)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#sensorafmetingen-en-sensorresolutie">Sensorafmetingen en sensorresolutie</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#monochroom-vs-kleur">Monochroom vs. kleur</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#belichtingstijd-shutters-en-pixel-binning">Belichtingstijd, shutters en pixel binning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-mechanisch-data-en-data-overdracht">Interfaces: mechanisch, data en data-overdracht</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#lensmontages-mechanisch">Lensmontages (mechanisch)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dataformaten">Dataformaten</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-overdracht">data-overdracht</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reader LU1: optica in een vision-systeem</a></li>
+      <li class="breadcrumb-item active">4. Hoe werkt een digitale camera</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/4_camera.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hoe-werkt-een-digitale-camera">
+<h1>4. Hoe werkt een digitale camera<a class="headerlink" href="#hoe-werkt-een-digitale-camera" title="Link to this heading"></a></h1>
+<p>In dit stuk wordt ingegaan hoe een digitale camera werkt, en dan met name de sensor die gebruikt wordt in de camera. De keuze van de sensor/camera bepaalt met name de snelheid en in hoge mate de nauwkeurigheid waarmee voorwerpen geïnspecteerd kunnen worden. Er wordt eerst behandeld wat een digitale camera doet , vervolgens wordt ingegaan op de werkingsprincipes van de sensoren.</p>
+<section id="procesbeschrijving">
+<h2>Procesbeschrijving<a class="headerlink" href="#procesbeschrijving" title="Link to this heading"></a></h2>
+<p>Een digitale camera zet invallend licht om in digitale beelddata. De kern van dit proces is de <strong>beeldsensor</strong>, die bestaat uit een matrix van lichtgevoelige elementen: <strong>pixels</strong>.</p>
+<p>Elke pixel zet licht om in een elektrisch signaal. Deze signalen worden vervolgens uitgelezen, versterkt en omgezet naar digitale waarden.</p>
+<a class="reference internal image-reference" href="../../_images/camera_image1.png"><img alt="figuur" src="../../_images/camera_image1.png" style="width: 604px;" />
+</a>
+<p>Fig.1: Proces dat een digitale camera uitvoert</p>
+</section>
+<section id="werkingsprincipe-sensoren">
+<h2>Werkingsprincipe sensoren<a class="headerlink" href="#werkingsprincipe-sensoren" title="Link to this heading"></a></h2>
+<p>Er zijn twee belangrijke sensortypen:</p>
+<ol class="arabic simple">
+<li><p>CCD-sensoren</p></li>
+<li><p>CMOS-sensoren</p></li>
+</ol>
+<p>In beide typen worden ruwweg hetzelfde proces uitgevoerd, maar de manier waarop is net iets anders. Het proces is in onderstaande figuur weergegeven</p>
+<a class="reference internal image-reference" href="../../_images/camera_image2.png"><img alt="figuur" src="../../_images/camera_image2.png" style="width: 604px;" />
+</a>
+<section id="ccd-charge-coupled-device">
+<h3>CCD (Charge-Coupled Device)<a class="headerlink" href="#ccd-charge-coupled-device" title="Link to this heading"></a></h3>
+<p>Een CCD-sensor zet licht om in elektrische lading en leest de spanning die het gevolg is van deze lading vervolgens seriëel uit. Dit volgt een bepaald proces:</p>
+<p><strong>Stap voor stap:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Lichtinval</strong><br />
+Fotonen vallen op de pixels (fotodiodes) van de sensor.</p></li>
+<li><p><strong>Ladingopbouw</strong><br />
+Elke pixel zet het invallende licht om in een elektrische lading.<br />
+Hoe meer licht → hoe meer lading wordt opgebouwd.</p></li>
+<li><p><strong>Opslag per pixel</strong><br />
+De lading blijft tijdelijk opgeslagen in elke pixel gedurende de belichtingstijd.</p></li>
+<li><p><strong>Transport van lading (charge transfer)</strong><br />
+Na de belichting worden de ladingen rij voor rij doorgeschoven over de chip, als een soort “emmerketting” (bucket brigade).</p></li>
+<li><p><strong>Uitlezing</strong><br />
+De lading komt uiteindelijk bij een uitleesregister en wordt daar omgezet in een spanningssignaal.</p></li>
+<li><p><strong>Digitalisatie</strong><br />
+Dit analoge signaal wordt via een ADC omgezet naar digitale waarden (pixels in het beeld).</p></li>
+</ol>
+<a class="reference internal image-reference" href="../../_images/camera_image3.png"><img alt="figuur" src="../../_images/camera_image3.png" style="width: 604px;" />
+</a>
+<p>Alle pixels worden via dezelfde uitleesketen verwerkt, waardoor de beeldkwaliteit zeer uniform is. Het nadeel is dat vanwege het seriële karakter de uitlezing relatief traag is.</p>
+</section>
+<section id="cmos-complementary-metal-oxide-semiconductor">
+<h3>CMOS (Complementary Metal-Oxide Semiconductor)<a class="headerlink" href="#cmos-complementary-metal-oxide-semiconductor" title="Link to this heading"></a></h3>
+<p>Elke pixel bestaat uit een fotodiode die direct een spanning afgeeft. Elke pixel heeft een eigen versterker en schakeling. Dit zorgt ervoor dat pixels individueel (parallel) uitgelezen kunnen worden.</p>
+<p><strong>Stap voor stap:</strong></p>
+<ol class="arabic simple">
+<li><p>**Lichtinval<br />
+**Fotonen vallen op de pixels (fotodiodes).</p></li>
+<li><p>**Ladingopbouw<br />
+**Elke pixel zet licht om in een elektrische lading.<br />
+Meer licht → meer lading.</p></li>
+<li><p>**Versterking in de pixel<br />
+**In tegenstelling tot CCD heeft elke pixel een eigen versterker en schakeling.</p></li>
+<li><p>**Uitlezing per pixel<br />
+**Pixels worden individueel (en vaak parallel) uitgelezen, rij voor rij.</p></li>
+<li><p>**Digitalisatie<br />
+**Het signaal wordt per pixel (of per kolom) omgezet naar digitale waarden via een ADC.</p></li>
+</ol>
+<p>CMOS-sensoren hebben een lager energieverbruik dan CCD-sensoren. Daarnaast zijn ze sneller en goedkoper. In het verleden waren CCD-sensoren nauwkeuriger dan CMOS-sensoren (minder ruis). Moderne CMOS-sensoren hebben echter een vergelijkbare kwaliteit als CCD-sensoren.</p>
+<p>Daarom is CMOS tegenwoordig de standaard in machine vision en industriële camera’s.</p>
+</section>
+</section>
+<section id="sensorafmetingen-en-sensorresolutie">
+<h2>Sensorafmetingen en sensorresolutie<a class="headerlink" href="#sensorafmetingen-en-sensorresolutie" title="Link to this heading"></a></h2>
+<p>Sensoren kunnen een aantal verschillende standaardmaten hebben. De meest voorkomende formaten zijn</p>
+<ul class="simple">
+<li><p>1/3”</p></li>
+<li><p>1/2.5”</p></li>
+<li><p>1/2”</p></li>
+<li><p>1/1.8”</p></li>
+<li><p>2/3”</p></li>
+<li><p>1”</p></li>
+</ul>
+<p>Deze veel voorkomende standaardmaten en de afmetingen van de sensoren zijn ook in de onderstaande figuur weergegeven.</p>
+<blockquote>
+<div><a class="reference internal image-reference" href="../../_images/camera_image4.png"><img alt="figuur" src="../../_images/camera_image4.png" style="width: 604px;" />
+</a>
+<p>Fig. Veel voorkomende sensorafmetingen</p>
+</div></blockquote>
+<p>Op deze sensoren ligt dus een raster aan pixels. Elke pixel geeft een waargenomen lichtintensiteit weer. Het kleinste verschil dat de sensor kan waarnemen (ruimtelijk gezien, dus qua voorwerpspunten) is gebonden aan 1 pixel (is 1 pixel). De resolutie, het onderscheidend vermogen van de sensor hangt dus samen met het aantal pixels dat op de sensor aanwezig is. Het totale aantal pixels is het product van het aantal rijen en kolommen pixels van de sensor. Als voorbeeld:</p>
+<ul class="simple">
+<li><p>Resolutie = aantal pixels (bijv. 1920 × 1200)</p></li>
+</ul>
+<p>Het aantal pixels hangt bij een gegeven sensor natuurlijk samen met de grootte van elke pixel. Deze pixelgrootte wordt ook wel de pixel pitch genoemd (eigenlijk is dat de steek tussen de pixels, maar aangezien de pixels tegen elkaar aanliggen, komt dat op hetzelfde neer). De fysieke grootte van een pixel (bijv. 3.45 µm, 4.5 μm en 5 μm zijn veel voorkomende waarden en meestal zijn de pixels vierkant) bepaalt de gevoeligheid. Grote pixels vangen meer licht op, hebben dus minder last van ruis maar geven een lagere resolutie, kleine → hogere resolutie → minder licht per pixel</p>
+<p>Er is dus altijd een afweging tussen resolutie en lichtgevoeligheid.</p>
+</section>
+<section id="monochroom-vs-kleur">
+<h2>Monochroom vs. kleur<a class="headerlink" href="#monochroom-vs-kleur" title="Link to this heading"></a></h2>
+<p>Camera’s en sensoren kunnen monochroom zijn of kleuren kunnen detecteren. Monochrome sensoren meten alleen de lichtintensiteit en maken geen onderscheid naar kleur. Kleursensoren meten de intensiteit van 3 verschillende kleuren.</p>
+<p>Beide werken eigenlijk met dezelfde sensoren/pixels, maar bij de kleurensensoren is voor elke pixel een kleurfilter geplaatst dat rood, groen of blauw licht doorlaat. Bij een kleursensor meet elke pixel de intensiteit van 1 kleur licht. Toch geeft zo een sensor per pixel voor 3 kleuren (rood, groen en blauw) een intensiteit weer. De kleuren die de pixel niet meet, worden geschat/berekend op basis van de waarden van omliggende pixels (dit noemt men demosaicing)</p>
+<p>De meest gangbare verdeling van kleurfilters, is het zogenaamde Bayer-patroon. Dit patroon is in onderstaande figuur weergegeven.</p>
+<a class="reference internal image-reference" href="../../_images/camera_image5.png"><img alt="figuur" src="../../_images/camera_image5.png" style="width: 138px;" />
+</a>
+<p>Fig.: Bayer-patroon van kleurfilters op de pixels</p>
+<p>De keuze voor een monochroom of juist een kleurcamera/sensor is weer afhankelijk van de toepassing, en moet door de gebruiker zelf bepaald worden.</p>
+<p>(Overigens zijn er ook infraroodcamera’s/sensoren die alleen gevoelig zijn voor infrarode straling, deze hebben dan een infrarood-filter)</p>
+</section>
+<section id="belichtingstijd-shutters-en-pixel-binning">
+<h2>Belichtingstijd, shutters en pixel binning<a class="headerlink" href="#belichtingstijd-shutters-en-pixel-binning" title="Link to this heading"></a></h2>
+<p>De belichtingstijd bepaalt hoe lang licht wordt verzameld, dus hoe lang lading wordt opgebouwd in de pixels van de sensor. De keuze voor een korte of juist een langere belichtingstijd is afhankelijk van datgene wat je wilt waarnemen. Bij een korte belichtingstijd, valt er dus minder lang licht op de sensor en krijg je dan ook een minder helder beeld. Als het voorwerp (een klein beetje) beweegt, zorgt een korte belichtingstijd ervoor dat er minder bewegingsonscherpte ontstaat. Bij een langere belichtingstijd krijg je dus een helderder beeld, maar bij beweging van het voorwerp meer kans op bewegingsonscherpte.</p>
+<p>De benodigde belichtingstijd heeft een direct verband met de gekozen belichting en de grootte van de pixels in de sensor. Het hebben van grotere pixels betekent meer licht per tijdseenheid en dus kortere belichting mogelijk bij dezelfde helderheid. Hierop aansluitend als de aangebrachte belichting sterker is, dan kan met een kortere belichtingstijd dezelfde helderheid in het beeld bereikt worden.</p>
+<p>De belichtingstijd/exposure time wordt ook wel als “sluitertijd” of “shutter time” aangeduid. Dit heeft een historische oorsprong. In oude (niet-digitale) camera’s werd de belichting met een mechanische sluiter geregeld. Bij digitale camera’s wordt het echter elektronisch geregeld.</p>
+<p>Hierin zijn weer twee vormen te zien:</p>
+<ul class="simple">
+<li><p>Rolling shutter</p></li>
+<li><p>Global shutter</p></li>
+</ul>
+<p>Bij een rolling shutter wordt de belichting van de sensor rij na rij gedaan. Het totale beeld van de sensor wordt dus niet op hetzelfde moment verkregen. Er wordt steeds 1 rij belicht en daarna uitgelezen en daarna de volgende.</p>
+<a class="reference internal image-reference" href="../../_images/camera_image6.png"><img alt="figuur" src="../../_images/camera_image6.png" style="width: 604px;" />
+</a>
+<p>Fig. : werking rolling shutter</p>
+<p>Als het voorwerp dat je in beeld brengt, niet beweegt, is dit geen probleem. Als het echter wel beweegt, dan krijg je het soort effecten als in de onderstaande figuur.</p>
+<a class="reference internal image-reference" href="../../_images/camera_image7.png"><img alt="figuur" src="../../_images/camera_image7.png" style="width: 604px;" />
+</a>
+<p>Fig. : effecten van beweging op het beeld van een sensor met rolling shutter</p>
+<p>Dit soort problemen heb je niet (of in ieder geval minder)bij het gebruik van een global shutter. Bij een global shutter worden alle pixels tegelijkertijd belicht. En vervolgens uitgelezen. Voor het verschil in effect is hieronder hetzelfde beeld met een global shutter getoond.</p>
+<a class="reference internal image-reference" href="../../_images/camera_image8.png"><img alt="figuur" src="../../_images/camera_image8.png" style="width: 604px;" />
+</a>
+<p>Fig. : Zelfde objecten maar dan gemaakt met een global shutter</p>
+<p>Als je een bepaalde sensor hebt, dan ligt natuurlijk de grootte van de pixels en de gevoeligheid vast. Veel (CMOS-) sensoren bieden de mogelijkheid van <strong>Pixel binning</strong> Hierbij wordt het signaal van meerdere pixels bij elkaar opgeteld, en de gevoeligheid vergroot/de ruis verlaagd ten koste van de resolutie.</p>
+<p>Bijvoorbeeld 2×2 pixels → 1 “superpixel”</p>
+<ul class="simple">
+<li><p>Meer licht per pixel</p></li>
+<li><p>Minder ruis</p></li>
+<li><p>Hogere gevoeligheid</p></li>
+</ul>
+<!-- -->
+<ul class="simple">
+<li><p>Lagere resolutie</p></li>
+</ul>
+<p>Dit wordt vaak gebruikt bij slechte lichtomstandigheden.</p>
+</section>
+<section id="interfaces-mechanisch-data-en-data-overdracht">
+<h2>Interfaces: mechanisch, data en data-overdracht<a class="headerlink" href="#interfaces-mechanisch-data-en-data-overdracht" title="Link to this heading"></a></h2>
+<p>De camera heeft verschillende interfaces. Zo moet allereerst een lens gemonteerd kunnen worden op de camera. Daarnaast moet de data in een bepaald formaat aangeboden kunnen worden, en moet die data ook overgedragen kunnen worden aan een bovenliggend systeem (een lap-top bijvoorbeeld)</p>
+<section id="lensmontages-mechanisch">
+<h3>Lensmontages (mechanisch)<a class="headerlink" href="#lensmontages-mechanisch" title="Link to this heading"></a></h3>
+<p>Hoewel de lens buiten beschouwing blijft, is de aansluiting relevant. Een lens moet uiteraard aangesloten kunnen worden op de gekozen camera. De twee meest voorkomende aansluitingen zijn</p>
+<ul class="simple">
+<li><p>C-mount</p></li>
+<li><p>F-mount</p></li>
+</ul>
+<p>Hierbij zijn 2 zaken van belang, namelijk</p>
+<ul class="simple">
+<li><p>Kun je de lens überhaupt op de camera schroeven/monteren?</p></li>
+<li><p>De flensafstand, dit is de afstand tussen lens en sensor en dus de beeldafstand</p></li>
+</ul>
+<p><strong>C-mount</strong></p>
+<ul class="simple">
+<li><p>Schroefdraad: 1”–32 UNF</p></li>
+<li><p>Flange distance: 17.526 mm</p></li>
+<li><p>Veel gebruikt in machine vision</p></li>
+</ul>
+<p><strong>F-mount (bijv. Nikon)</strong></p>
+<ul class="simple">
+<li><p>Grotere flange distance (~46.5 mm)</p></li>
+<li><p>Veel gebruikt in fotografie</p></li>
+</ul>
+<p>Andere mounts:</p>
+<ul class="simple">
+<li><p>CS-mount heeft een kortere flensafstand dan de C-mount, maar heeft verder dezelfde interface. Je kunt een C-mount lens wel op een CS-camera schroeven, maar dan moet je een tussenring toevoegen, omdat de lens ontworpen is voor een grotere beeldafstand. Een CS-lens kun je ook op een C-mount camera schroeven, maar de beeldafstand verkleinen is niet (eenvoudig) op te lossen.</p></li>
+<li><p>M12 (board cameras Dit is Meestal gebruikt voor kleinere, embedded camera’s</p></li>
+</ul>
+</section>
+<section id="dataformaten">
+<h3>Dataformaten<a class="headerlink" href="#dataformaten" title="Link to this heading"></a></h3>
+<p>De sensor kan data in verschillende vormen leveren. Het meest gebruikte in machine vision is echter de RAW-data. Dit geeft voor elke pixel gewoon de lichtintensiteitswaarde (dus geen demosaicing toegepast) in, afhankelijk van de sensor, 8, 10, 12 of 16 bit resolutie.</p>
+<p>Er zijn nog andere zoals RGB, of BRG waarin wel demosaicing is toegepast of YUV/YCbCr. Wat het nadeel hiervan is, dat de interpolatie die gebruikt wordt om de aanvullende kleuren te krijgen (die dus niet door die pixel gemeten worden) al in de sensor plaatsvindt. Deze informatie moet ook overgedragen worden. De hoeveelheid data die een image sensor produceert is echter nogal groot. De plaatselijke verwerking is normaal gesproken geen probleem, maar de data overdragen wel.</p>
+<p>Met RAW wordt alle data overgedragen, is de hoeveelheid data kleiner, en kan op de overgedragen data alsnog demosaicing worden toegepast. Gebruik van RAW-data maakt het voor de gebruiker in de regel flexibeler.</p>
+<p>Voor metingen wordt daarom meestal RAW gebruikt.</p>
+</section>
+<section id="data-overdracht">
+<h3>data-overdracht<a class="headerlink" href="#data-overdracht" title="Link to this heading"></a></h3>
+<p>Het is in de vorige paragraaf al aan de orde gekomen. De hoeveelheid data die image sensoren genereren is groot en die moet overgedragen kunnen worden. Veelgebruikte interfaces zijn</p>
+<ul class="simple">
+<li><p>GigE (Ethernet)</p></li>
+<li><p>USB3</p></li>
+<li><p>Camera Link</p></li>
+<li><p>CoaXPress</p></li>
+</ul>
+<p>Vaak heb je geen keuze en is die door de camerafabrikant al gemaakt. Hij heeft een interface gekozen die de door hem aangeboden camera in staat stelt om aan de afgegeven specificaties te voldoen. Dit kan gaan over frame-rate, kabellengte, en eventueel real-time gedrag.</p>
+<p>Bij de keuze van de camera moet je er echter wel rekening mee houden, dat jouw hardware ook dezelfde interface heeft als de camera.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="3_lens.html" class="btn btn-neutral float-left" title="3. Waarom een lens gebruiken" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="5_selectie.html" class="btn btn-neutral float-right" title="5. Selectie van camera en lens" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Belichting in machine vision &mdash; Advanced Vision With Python opdrachten 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=64fdab88" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script src="../../_static/versions.js?v=aebc6bc2"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Zoeken" href="../../search.html" />
+    <link rel="next" title="3. Waarom een lens gebruiken" href="3_lens.html" />
+    <link rel="prev" title="1. Machine vision: inleiding" href="1_inleiding.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Advanced Vision With Python opdrachten
+              <img src="../../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Algemeen</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/voorbereidingen.html">Voorbereidingen voor de Opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/installatie_visual_code_python.html">Installatie Python en Visual Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algemeen/referenties.html">Referenties</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU1 Optica</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Overzicht LU1</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reader LU1: optica in een vision-systeem</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="1_inleiding.html">1. Machine vision: inleiding</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2. Belichting in machine vision</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basisbegrip-van-licht-en-zijn-eigenschappen">Basisbegrip van licht en zijn eigenschappen</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wat-is-licht">Wat is licht</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#breking">Breking</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wit-licht-en-kleur">Wit licht en kleur</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#optisch-waarnemen-van-voorwerpen">Optisch waarnemen van voorwerpen</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#belichting-van-objecten">Belichting van objecten</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#belichtingsvormen">Belichtingsvormen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#de-kleur-van-het-licht">De kleur van het licht</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#conclusie-en-meer-informatie">Conclusie en meer informatie</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="3_lens.html">3. Waarom een lens gebruiken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4_camera.html">4. Hoe werkt een digitale camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5_selectie.html">5. Selectie van camera en lens</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../practicum/index.html">Practicum opdrachten LU1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python/index.html">Python-opdrachten LU1</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU2 Machine Vision</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/index.html">Overzicht LU2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/theorie/index.html">Theorie opdrachten</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../lu2/practicum/index.html">Practicum opdrachten</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">LU3 Vision with AI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../lu3/index.html">AI (Artificial Intelligence)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Voor docenten</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../intern/wiskunde_in_sphinx.html">Werken met wiskunde in Sphinx</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Advanced Vision With Python opdrachten</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reader LU1: optica in een vision-systeem</a></li>
+      <li class="breadcrumb-item active">2. Belichting in machine vision</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/lu1/reader/2_belichting.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="belichting-in-machine-vision">
+<h1>2. Belichting in machine vision<a class="headerlink" href="#belichting-in-machine-vision" title="Link to this heading"></a></h1>
+<p>In dit stuk wordt belichting in de machine vision behandeld. Hierbij komen de meest gangbare vormen van belichting die daarin worden toegepast aan de orde. Ook wordt ingegaan op de eigenschappen en voor-en nadelen die de verschillende manieren van belichten met zich meebrengen. Om hiertoe te komen, wordt eerst ingegaan op wat licht is, wat de eigenschappen van licht zijn.</p>
+<section id="basisbegrip-van-licht-en-zijn-eigenschappen">
+<h2>Basisbegrip van licht en zijn eigenschappen<a class="headerlink" href="#basisbegrip-van-licht-en-zijn-eigenschappen" title="Link to this heading"></a></h2>
+<p>In dit hoofdstuk wordt behandeld wat licht is, wat de eigenschappen van licht zijn en wat de rol van licht is bij het waarnemen van voorwerpen.</p>
+<section id="wat-is-licht">
+<h3>Wat is licht<a class="headerlink" href="#wat-is-licht" title="Link to this heading"></a></h3>
+<p>Licht is een vorm van elektromagnetische straling die zichtbaar is voor het menselijk oog. Het gedraagt zich als een golf en transporteert energie door de ruimte.</p>
+<p>Het zichtbare deel van het elektromagnetisch spectrum ligt ongeveer tussen 400 nm (violet) en 700 nm (rood).</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image1.png"><img alt="figuur" src="../../_images/belichting_image1.png" style="width: 332px;" />
+</a>
+<p>Fig.1: Lichtgolf met golflengte λ</p>
+<p>De golflengte λ bepaalt de kleur en Het zichtbare deel van het elektromagnetisch spectrum ligt ongeveer tussen 400 nm (violet) en 700 nm (rood).</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image2.png"><img alt="figuur" src="../../_images/belichting_image2.png" style="width: 455px;" />
+</a>
+<p>Fig.2: Zichtbaar licht, kleur en golflengte</p>
+<p>Deze golf plant zich in een rechte lijn voort, vandaar dat we het ook wel hebben over lichtstralen. En deze worden dus ook gewoon als een rechte lijn getekend.</p>
+<p>Wanneer licht een oppervlak raakt, dan worden deze lichtstralen gereflecteerd, geabsorbeerd of doorgelaten (of een combinatie hiervan). Dit is weergegeven in fig. 3. Hierin is de witte lijn de invallende lichtstraal. De groene pijl is de reflectie en de rode of de blauwe is het licht dat doorgelaten wordt.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image3.png"><img alt="figuur" src="../../_images/belichting_image3.png" style="width: 276px;" />
+</a>
+<p>Fig. 3: Licht kan gereflecteerd, opgenomen of doorgelaten worden</p>
+<p>Het gereflecteerde licht wordt weerkaatst onder dezelfde hoek als de invallende lichtstraal. Het licht dat geabsorbeerd wordt eindigt op/in het materiaal de energie wordt geabsorbeerd en de lichtstraal eindigt. Dat wordt aangegeven met het zwarte vlak. Onder en boven het zwarte vlak hebben we te maken met verschillende materialen/media, bijv. boven het zwarte vlak is het lucht, en onder het zwarte vlak is het glas. (Dit is maar een voorbeeld, het is niet gezegd dat het zo is). Deze bepalen samen hoe het licht wordt doorgelaten.</p>
+<span class="mark">  
+</span>
+</section>
+<section id="breking">
+<h3>Breking<a class="headerlink" href="#breking" title="Link to this heading"></a></h3>
+<p>Bij het licht dat doorgelaten wordt, gebeurt iets wat men <strong>breking</strong> noemt. Wanneer licht van het ene medium naar het andere gaat (bijvoorbeeld van lucht naar glas), verandert de voortplantingssnelheid. Hierdoor verandert de richting van het licht: dit verschijnsel heet <strong>breking</strong>.</p>
+<p>De mate waarin licht wordt afgebogen, wordt bepaald door de <strong>brekingsindex (n)</strong> van het materiaal. Deze is gedefinieerd als:</p>
+<div class="math notranslate nohighlight">
+\[n = \frac{c}{v}\]</div>
+<p>Waarbij:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(c\)</span>= lichtsnelheid in vacuüm</p></li>
+<li><p><span class="math notranslate nohighlight">\(v\)</span>= lichtsnelheid in het materiaal</p></li>
+</ul>
+<p>Hoe hoger de brekingsindex, hoe sterker het licht wordt afgebogen.</p>
+<p>Wanneer licht onder een hoek op een grensvlak valt, wordt de breking beschreven door de wet van Snellius:</p>
+<div class="math notranslate nohighlight">
+\[n_{1}\sin(\theta_{1}) = n_{2}\sin(\theta_{2})\]</div>
+<p>Hierin is n<sub>1</sub> de brekingsindex van het eerste medium, θ<sub>1</sub> is de hoek waaronder de straal van het eerste medium invalt op het tweede medium, n<sub>2</sub> is de brekingsindex van het tweede medium en θ<sub>2</sub> is de hoek waaronder de straal zich voorplant in het tweede medium. Je ziet dit weergegeven in fig.4.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image4.png"><img alt="figuur" src="../../_images/belichting_image4.png" style="width: 281px;" />
+</a>
+<p>Fig.4: Breking van licht bij de overgang van lucht naar glas</p>
+<p>De brekingsindex is niet constant, maar hangt af van de <strong>golflengte van het licht</strong>. Dit verschijnsel heet <strong>dispersie</strong>.</p>
+<p>Kortgolvig licht (blauw) wordt meestal sterker gebroken dan langgolvig licht (rood). Daardoor worden verschillende kleuren onder verschillende hoeken afgebogen.</p>
+</section>
+<section id="wit-licht-en-kleur">
+<h3>Wit licht en kleur<a class="headerlink" href="#wit-licht-en-kleur" title="Link to this heading"></a></h3>
+<p>Wit licht bestaat uit licht van meerdere golflengtes. Het is dus als het ware een mengsel van licht van verschillende kleuren. In herinnering brengend wat in de vorige paragraaf besproken is, krijgen die lichtstralen per kleur een andere breking als het licht overgaat van lucht naar glas.</p>
+<p>Hiervan wordt gebruik gemaakt bij een zgn. prisma. Dit is een driehoekig stuk glas, waarmee een witte lichtbundel gesplitst kan worden in verschillende kleuren. Dit is weergegeven in Fig.5.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image5.png"><img alt="figuur" src="../../_images/belichting_image5.png" style="width: 375px;" />
+</a>
+<p>Fig.5: Prisma en opsplitsing van wit licht in verschillende kleuren</p>
+</section>
+<section id="optisch-waarnemen-van-voorwerpen">
+<h3>Optisch waarnemen van voorwerpen<a class="headerlink" href="#optisch-waarnemen-van-voorwerpen" title="Link to this heading"></a></h3>
+<p>Bij optisch waarnemen, gebruiken we licht om voorwerpen waar te nemen. In de vorige paragraaf is aan bod gekomen, dat als licht op een voorwerp valt, dit wordt doorgelaten, geabsorbeerd of gereflecteerd, of een combinatie hiervan. We kunnen objecten zien doordat licht op het object valt en vervolgens wordt gereflecteerd naar onze ogen (of naar een camera/sensor).</p>
+<p>Bij reflectie kun je 2 hoofdvormen onderscheiden</p>
+<ul class="simple">
+<li><p><strong>Diffuse reflectie:</strong> licht wordt in alle richtingen verstrooid</p></li>
+<li><p><strong>Spiegelende reflectie:</strong> licht wordt in één richting teruggekaatst</p></li>
+</ul>
+<p>Wat bepaalt nu of er spiegelende of diffuse reflectie optreedt? En hoe zit dat dan met wat in paragraaf 1 was gesteld, dat de hoek van reflectie gelijk is aan de hoek van inval? Hoe kan dan diffuse reflectie optreden? Dat komt doordat bij een oppervlak dat niet helemaal vlak is, ruw is, de hoek van inval voor elk punt net wat anders is en dus is de hoek van reflectie ook anders. Dit heeft als resultaat dat licht alle kanten op wordt gereflecteerd. Dit is getoond in fig.6.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image6.png"><img alt="figuur" src="../../_images/belichting_image6.png" style="width: 512px;" />
+</a>
+<p>Fig.6 : diffuse reflectie</p>
+<p>We kunnen een voorwerp dus zien/waarnemen door het gereflecteerd licht. Waardoor hebben voorwerpen die we zien dan kleur. Dat heeft te maken met het feit dat een voorwerp licht van de ene golflengte absorbeert, terwijl het licht van een andere golflengte reflecteert.</p>
+<p>Voorbeelden:</p>
+<ul class="simple">
+<li><p>Rood object → reflecteert rood licht, absorbeert licht van een andere golflengte</p></li>
+<li><p>Zwart object → absorbeert bijna alles</p></li>
+<li><p>Wit object → reflecteert bijna alles</p></li>
+</ul>
+</section>
+</section>
+<section id="belichting-van-objecten">
+<h2>Belichting van objecten<a class="headerlink" href="#belichting-van-objecten" title="Link to this heading"></a></h2>
+<p>De manier waarop een object wordt belicht bepaalt hoe het wordt waargenomen. Zo kunnen we onderscheiden</p>
+<ul class="simple">
+<li><p>Richting van het licht → beïnvloedt schaduwen</p></li>
+<li><p>Intensiteit → te donker = ruis, te licht = overbelichting</p></li>
+<li><p>Hoek → bepaalt zichtbaarheid van details</p></li>
+<li><p>Uniformiteit → belangrijk voor consistente metingen</p></li>
+</ul>
+<p>In machine vision is belichting vaak belangrijker dan de camera zelf. In machine vision wordt belichting gebruikt om contrast te maximaliseren en relevante kenmerken zichtbaar te maken. Slechte belichting kan datgene wat je in beeld wilt brengen volledig onzichtbaar maken. In de volgende paragrafen worden verschillende belichtingsvormen getoond en ingegaan op de keuze van de kleur van de belichting</p>
+<section id="belichtingsvormen">
+<h3>Belichtingsvormen<a class="headerlink" href="#belichtingsvormen" title="Link to this heading"></a></h3>
+<p>In deze paragraaf worden verschillende belichtingsconfiguraties getoond en kort een aantal toepassingen genoemd</p>
+<section id="bright-field-frontale-belichting">
+<h4>Bright Field (frontale belichting)<a class="headerlink" href="#bright-field-frontale-belichting" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Licht en camera in dezelfde richting</p></li>
+<li><p>Veel gebruikt voor algemene inspectie</p></li>
+</ul>
+<p><strong>Kenmerk:</strong> weinig schaduw, egaal beeld</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image7.png"><img alt="figuur" src="../../_images/belichting_image7.png" style="width: 246px;" />
+</a>
+<p>Fig.7: Bright Field belichting</p>
+<p>Een uitvoeringsvorm hiervan is de ringverlichting</p>
+<ul class="simple">
+<li><p>Licht rondom de lens</p></li>
+<li><p>Uniforme belichting</p></li>
+</ul>
+<p><strong>Toepassing:</strong> standaard inspectietaken</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image8.png"><img alt="figuur" src="../../_images/belichting_image8.png" style="width: 226px;" />
+</a>
+<p>Fig.11: Bright Field belichting</p>
+</section>
+<section id="dark-field-donkerveld">
+<h4>Dark Field (donkerveld)<a class="headerlink" href="#dark-field-donkerveld" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Licht onder een lage hoek</p></li>
+<li><p>Alleen verstrooid licht wordt gezien</p></li>
+</ul>
+<p><strong>Toepassing:</strong> krassen, stof en defecten zichtbaar maken (leverancier hiervan)</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image9.png"><img alt="figuur" src="../../_images/belichting_image9.png" style="width: 257px;" />
+</a>
+<p>Fig.8: Dark Field belichting</p>
+</section>
+<section id="backlight-achtergrondbelichting">
+<h4>Backlight (achtergrondbelichting)<a class="headerlink" href="#backlight-achtergrondbelichting" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Lichtbron achter het object</p></li>
+<li><p>Object wordt silhouet</p></li>
+</ul>
+<p><strong>Voordeel:</strong> zeer nauwkeurige randdetectie en metingen (</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image10.png"><img alt="figuur" src="../../_images/belichting_image10.png" style="width: 240px;" />
+</a>
+<p>Fig.9: Backlight</p>
+</section>
+<section id="diffuse-dome-belichting">
+<h4>Diffuse dome belichting<a class="headerlink" href="#diffuse-dome-belichting" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>Licht komt vanuit alle richtingen</p></li>
+<li><p>Zeer gelijkmatige verlichting</p></li>
+</ul>
+<p><strong>Voordeel:</strong> minimaliseert reflecties en schaduwen<br />
+<strong>Ideaal voor:</strong> glanzende of complexe oppervlakken</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image11.png"><img alt="figuur" src="../../_images/belichting_image11.png" style="width: 251px;" />
+</a>
+<p>Fig.10: Dome belichting</p>
+</section>
+</section>
+<section id="de-kleur-van-het-licht">
+<h3>De kleur van het licht<a class="headerlink" href="#de-kleur-van-het-licht" title="Link to this heading"></a></h3>
+<p>De kleur (golflengte) van het gebruikte licht heeft een grote invloed op hoe een object wordt waargenomen door een camera. Dit komt doordat materialen licht verschillend <strong>reflecteren</strong> en <strong>absorberen</strong> afhankelijk van de golflengte.</p>
+<p>Door de juiste lichtkleur te kiezen, kan het contrast tussen een object en de achtergrond worden vergroot of kunnen specifieke kenmerken beter zichtbaar worden gemaakt. Een object is het best zichtbaar wanneer het licht reflecteert dat overeenkomt met zijn kleur, en de achtergrond dit licht minder reflecteert (of andersom).</p>
+<p>Neem als voorbeeld eens een rood object dat op een wit oppervlak ligt. De waarneming verandert sterk afhankelijk van de kleur van de belichting:</p>
+<p><strong>Rood licht</strong>: Het rode object reflecteert het meeste licht en lijkt helder, maar het witte oppervlak reflecteert ook rood licht en is dus (bijna) even helder. Daarom is er weinig contrast tussen object en achtergrond.</p>
+<p><strong>Groen licht:</strong> Het rode object absorbeert groen licht en lijkt donker, maar het witte oppervlak reflecteert groen licht en is dus weer helder. Het resultaat geeft dus een hoog contrast waardoor het object goed zichtbaar is.</p>
+<p><strong>Blauw licht</strong>: Het rode object absorbeert blauw licht en is zeer donker, en et witte oppervlak reflecteert blauw licht en is dus helder. Het resultaat geeft dus een hoog contrast waardoor het object goed zichtbaar is.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image12.png"><img alt="figuur" src="../../_images/belichting_image12.png" style="width: 426px;" />
+</a>
+<p>Fig.12: Belichting van een rood object met rood/groen/blauw licht en hoe dit qua intensiteit/contrast door een camera wordt waargenomen.</p>
+<p>Nu is het niet zo dat de kleur alleen gekozen wordt o.b.v. de kleur van een object. Als illustratie hiervan zie je de invloed van verschillende kleuren op het beeld van het object in fig.13. Overigens zijn de beelden wel met een monochrome camera gemaakt (plat gezegd: zwart/wit, ziet alleen verschil in intensiteit van licht en geen onderscheid in kleur)</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image13.png"><img alt="figuur" src="../../_images/belichting_image13.png" style="width: 604px;" />
+</a>
+<p>Fig.13: belichting van eenzelfde object met verschillende kleuren</p>
+<p>De keuze van de belichting hangt dus sterk samen met wat je wilt gaan zien/detecteren in een afbeelding.</p>
+<p>Zo kun je complementaire <strong>kleuren</strong> gebruiken om contrast te verhogen (voorbeeld van het rode blokje eerder). Complementaire kleuren zijn kleuren die tegenover elkaar liggen in het kleurenspectrum (of de kleurencirkel), zoals:</p>
+<ul class="simple">
+<li><p>rood ↔ groen</p></li>
+<li><p>blauw ↔ oranje</p></li>
+<li><p>geel ↔ paars</p></li>
+</ul>
+<p>Wanneer een object wordt belicht met licht in een complementaire kleur, zal het object dit licht grotendeels absorberen en daardoor donker lijken. De achtergrond (als die deze kleur wel reflecteert) blijft juist lichter. Als je bijv. voor oppervlaktestructuur of glans wilt inspecteren kun je juist <strong>dezelfde kleur</strong> als het object gebruiken om reflectie te maximaliseren, en zo zijn er meer overwegingen. De kleurencirkel is in fig.14 getoond.</p>
+<a class="reference internal image-reference" href="../../_images/belichting_image14.png"><img alt="figuur" src="../../_images/belichting_image14.png" style="width: 306px;" />
+</a>
+<p>Fig. 14: Kleurencirkel (https://fotografiebeginner.nl)</p>
+</section>
+<section id="conclusie-en-meer-informatie">
+<h3>Conclusie en meer informatie<a class="headerlink" href="#conclusie-en-meer-informatie" title="Link to this heading"></a></h3>
+<p>Belichting is een cruciale factor in machine vision. Niet het object zelf wordt geanalyseerd, maar het beeld dat ontstaat door lichtinteractie.</p>
+<p>Door de juiste belichting te kiezen kunnen:</p>
+<ul class="simple">
+<li><p>defecten zichtbaar worden</p></li>
+<li><p>metingen nauwkeuriger worden</p></li>
+<li><p>systemen betrouwbaarder functioneren</p></li>
+</ul>
+<p>Een goed ontworpen belichting maakt vaak het verschil tussen een werkend en een falend vision-systeem.</p>
+<p>Leveranciers van vision-systemen geven op hun websites vaak richtlijnen voor het kiezen van de belichting. Links naar verschillende websites zijn hieronder gegeven</p>
+<p><a class="reference external" href="https://www.vision-doctor.com/en/lighting/lighting-for-machine-vision.html?utm_source=chatgpt.com">vision-doctor.com</a></p>
+<p><a class="reference external" href="https://fjwoptical.com/blogs/blog/how-to-choose-the-right-machine-vision-lighting-for-industrial-imaging?utm_source=chatgpt.com">FJW Optical</a></p>
+<p><a class="reference external" href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/">Edmund optics</a></p>
+<p><a class="reference external" href="https://www.keyence.com/products/vision/resources/vision-resources/basics-of-lighting-selection.jsp?utm_source=chatgpt.com">keyence.com</a></p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="1_inleiding.html" class="btn btn-neutral float-left" title="1. Machine vision: inleiding" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="3_lens.html" class="btn btn-neutral float-right" title="3. Waarom een lens gebruiken" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
