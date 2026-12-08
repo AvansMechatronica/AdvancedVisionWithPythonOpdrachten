@@ -4,6 +4,7 @@ Uitwerking practicum 6, opdracht 2: Canny
 Canny met sliders voor lage en hoge drempel en een Gaussian blur vooraf (0 = uit).
 
 Gebaseerd op practicum_template.py. Bediening: sliders in de vensters,
+toets t = trigger (analyseer huidig beeld), toets l = live aan/uit,
 toets s = opslaan, toets q = stoppen.
 """
 from DahengAvansLibrary.dahengCameraLibrary import dahengCamera
@@ -67,6 +68,11 @@ def main():
     cv2.createTrackbar("Gain", CAMERA, int(camera.Gain.get()), int(gain["max"]), niets)
     maak_sliders()
 
+    live = False                 # False = trigger-modus, True = elk beeld analyseren
+    getriggerd_beeld = None      # het beeld van de laatste trigger
+    triggers = 0                 # aantal triggers tot nu toe
+    print("Druk op t (trigger) om het huidige beeld te analyseren, l = live, q = stoppen.")
+
     nummer = 0
     while True:
         belichting = max(cv2.getTrackbarPos("ExposureTime", CAMERA), int(exp["min"]))
@@ -77,20 +83,39 @@ def main():
         if beeld is None:
             print("Geen beeld ontvangen.")
             break
-
-        resultaat = verwerk(beeld)
         cv2.imshow(CAMERA, beeld)
-        cv2.imshow(RESULTAAT, resultaat)
 
         toets = cv2.waitKey(1) & 0xFF
+        if toets == ord("t"):
+            # Trigger: bewaar een kopie van dit beeld voor de analyse
+            getriggerd_beeld = beeld.copy()
+            live = False
+            triggers += 1
+            print("Trigger", triggers, ": huidig beeld wordt geanalyseerd.")
+        elif toets == ord("l"):
+            live = not live
+            print("Live analyse aan." if live else "Trigger-modus: druk op t.")
+        elif toets == ord("q"):
+            break
+
+        # Kies welk beeld we analyseren: live het nieuwste, anders het getriggerde
+        if live:
+            analyse_beeld = beeld
+        else:
+            analyse_beeld = getriggerd_beeld
+
+        if analyse_beeld is None:
+            continue             # nog geen trigger geweest: niets te analyseren
+
+        resultaat = verwerk(analyse_beeld)
+        cv2.imshow(RESULTAAT, resultaat)
+
         if toets == ord("s"):
             naam = f"opname_{nummer:03d}_exp{belichting}.png"
-            cv2.imwrite(naam, beeld)
+            cv2.imwrite(naam, analyse_beeld)
             cv2.imwrite("resultaat_" + naam, resultaat)
             print("Opgeslagen:", naam)
             nummer += 1
-        elif toets == ord("q"):
-            break
 
     camera.stopStream()
     camera.close()

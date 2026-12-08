@@ -42,7 +42,7 @@ Opdrachten met **(extra)** zijn verdieping. Je kiest zelf welke opdrachten je do
 
 ## Je schrijft zelf de code
 
-In het practicum schrijf je **zelf** de Python-code voor elke opdracht. Je begint elke keer met de [practicum template](practicum_template.md): een script dat de camera opent, het live beeld toont, sliders heeft voor ExposureTime en Gain, en met toets **s** beelden opslaat. Kopieer de template aan het begin van het practicum (bijvoorbeeld naar `practicum_2.py`) en schrijf je eigen code in twee functies:
+In het practicum schrijf je **zelf** de Python-code voor elke opdracht. Je begint elke keer met de [practicum template](practicum_template.md): een script dat de camera opent, het live beeld toont, sliders heeft voor ExposureTime en Gain, met toets **t** (trigger) de analyse start op het huidige beeld, en met toets **s** beelden opslaat. Kopieer de template aan het begin van het practicum (bijvoorbeeld naar `practicum_2.py`) en schrijf je eigen code in twee functies:
 
 - `maak_sliders()`: de sliders die je voor de opdracht nodig hebt;
 - `verwerk(beeld)`: je beeldbewerking. Het resultaat verschijnt in het venster *Resultaat*.
